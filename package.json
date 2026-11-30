@@ -1,0 +1,29 @@
+{
+  "name": "yonwork-sales-pack",
+  "version": "0.1.0",
+  "description": "YonWork Sales Pack: Quotation, Sharing and Cases for Yonyou Singapore sales (internal)",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/build.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc -p .",
+    "sync:cases": "node scripts/sync-cases.mjs",
+    "shots": "node scripts/screenshot.mjs",
+    "check:quote": "node scripts/compare-quote.mjs"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@fontsource/manrope": "^5.3.0",
+    "@fontsource/rubik": "^5.3.0",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^26.6.11",
+    "js-yaml": "^5.5.0",
+    "playwright": "^1.65.1",
+    "typescript": "^7.0.2",
+    "vite": "^6.4.6"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

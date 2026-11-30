@@ -1,0 +1,3 @@
+[submodule "sources/yonyou-ai-cases"]
+	path = sources/yonyou-ai-cases
+	url = https://github.com/chunnsshing/yonyou-ai-cases.git

@@ -1,0 +1,27 @@
+# pack.yaml — site-wide settings for the YonWork Sales Pack.
+
+name: { en: "YonWork Sales Pack", zh: "YonWork 销售资料包" }
+label: { en: "Internal · Yonyou Singapore sales", zh: "内部使用 · 用友新加坡销售团队" }
+default_lang: en
+
+cases:
+  # The case library is a pinned git submodule (read-only). Its data is read at build time.
+  source: sources/yonyou-ai-cases
+  # Demo videos and HTML dashboards are NOT copied into this repo: Play Demo opens them on the
+  # library's public site. Move the library to the company domain = change this one line.
+  public_url: "https://chunnsshing.github.io/yonyou-ai-cases/"
+
+# The three tools, in top-bar order. `key` is the keyboard shortcut on the home page.
+tools:
+  - id: quote
+    key: "1"
+    name: { en: "Quotation", zh: "报价" }
+    line: { en: "Estimate the price and send the Excel quote", zh: "估算价格，导出 Excel 报价单" }
+  - id: sharing
+    key: "2"
+    name: { en: "Sharing", zh: "分享" }
+    line: { en: "Build the client's sharing deck as PowerPoint or HTML", zh: "生成客户分享演示文稿（PowerPoint / HTML）" }
+  - id: cases
+    key: "3"
+    name: { en: "Cases", zh: "案例" }
+    line: { en: "Browse AI use cases by area, with flows and demos", zh: "按领域浏览 AI 场景、流程与演示" }

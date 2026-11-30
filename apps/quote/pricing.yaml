@@ -1,0 +1,340 @@
+# Quotation pricing, keyed by case id. The only place prices live in the Sales Pack.
+#
+# - Titles, summaries, descriptions, flows and areas come from the case library
+#   (sources/yonyou-ai-cases/cases/**) at build time. Only the price lives here.
+# - price: a number in SGD (excl. GST) = selectable in Quotation.
+#   price: null = known case, not priced yet: shown as "Not priced yet" and can't be ticked.
+# - tbc: true = indicative price (shown with ~), confirmed after scoping.
+# - Order = the order in the Quotation catalogue and on the Excel quote (same as the old estimator).
+# - The build FAILS if an id here is neither a library case nor an entry in `estimator_only`,
+#   and WARNS for a library case that is missing from this file.
+# - Values copied unchanged from yonwork-estimator (commit 190def2).
+
+workflows:
+  - { id: sales-po-email-to-do, price: 8075 }
+  - { id: ana-marketing-intelligence, price: 3800, tbc: true }
+  - { id: sc-replenishment-forecast, price: 4275 }
+  - { id: fin-ecommerce-settlement-recon, price: 4750 }
+  - { id: ana-management-brief, price: 3325, tbc: true }
+  - { id: fin-month-end-invoice, price: 5700 }   # estimator only (Q5): text below in estimator_only
+  - { id: ana-month-end-analysis, price: 3800, tbc: true }   # estimator only (Q5): text below in estimator_only
+  - { id: ana-product-sales-by-branch, price: 3800 }
+  - { id: fin-company-financial-overview, price: 3800, tbc: true }
+  - { id: fin-customer-credit-score, price: 5700 }
+  - { id: fin-finance-qa-assistant, price: 4750 }
+  - { id: sales-rate-card-quotation, price: 5225 }
+  - { id: fin-invoice-pdf-export, price: 6175 }   # confirm: the old estimator showed this price as "Batch Upload & Generate to System"; the library case with this id is "Invoice PDF Export & Upload"
+  - { id: sc-material-price-monitor, price: 5225 }
+  - { id: sc-procurement-analysis, price: 4275, tbc: true }
+  - { id: sc-agent-team-collaboration, price: 4750, tbc: true }
+  - { id: ana-document-query, price: null }   # estimator only (Q5): text below in estimator_only
+  - { id: ana-store-peak-heatmap, price: null }
+  - { id: fin-contract-gross-profit, price: null }   # estimator only (Q5): text below in estimator_only
+  - { id: fin-p2p-vendor-invoice, price: null }   # estimator only (Q5): text below in estimator_only
+  - { id: fin-soa-project-email, price: null }
+  - { id: fin-travel-expense-claim, price: null }
+  - { id: sales-cost-estimate-quotation, price: null }
+  - { id: sales-pdf-to-sales-order, price: 5225 }
+  - { id: sales-plate-lookup, price: null }
+  - { id: sc-batch-doc-capture, price: null }
+  - { id: sc-daily-fulfilment-queue, price: 3800 }
+  - { id: sc-po-from-photo, price: null }
+
+# The five workflows the estimator prices that are not in the public library (Q5: Quotation only, not in Cases).
+estimator_only:
+  - id: fin-month-end-invoice
+    visual: batch   # card picture, picked from the library table (HANDOFF §4); proposal
+    domain: finance
+    title:
+      en: Month-end Invoice Generation
+      zh: 月结发票自动生成
+    summary:
+      en: Each customer's usage is cut off on its own billing cycle, priced on its contract terms and drafted on the invoice template
+      zh: 按每个客户各自的账期截取用量，依合同条款计价，并生成发票草稿
+    description:
+      en: Customers bill on different cycles (15th to 14th, 25th to 24th), and leased RFID linen, customer-owned goods and COG each use their own calculation. Month-end means chasing unsubmitted DOs, merging three methods onto one invoice, applying each customer's pricing rules, surcharge and GST, then formatting it all by hand.
+      zh: 客户账期各不相同（如15日至14日、25日至24日），租赁RFID布草、客户自有物品和COG各有计算方式。每到月末，要追未提交的送货单，把三种计算合并到一张发票，再逐个套用客户的定价规则、附加费和消费税，最后手工排版。
+    flow:
+      - lane: user
+        step:
+          en: Month-end run
+          zh: 月末运行
+        note:
+          en: Per customer, on its own billing cycle
+          zh: 按客户各自的账期
+      - lane: erp
+        step:
+          en: Read usage data
+          zh: 读取用量数据
+        note:
+          en: Cut off by billing cycle
+          zh: 按账期截取
+      - lane: ai
+        step:
+          en: Check pending DOs
+          zh: 检查待提交送货单
+        note:
+          en: Flag DOs not yet submitted
+          zh: 标记尚未提交的送货单
+      - lane: ai
+        step:
+          en: Merge L / R / COG
+          zh: 合并 L / R / COG
+        note:
+          en: Each method calculated, then one invoice
+          zh: 分别计算后合并为一张发票
+      - lane: erp
+        step:
+          en: Read contract terms
+          zh: 读取合同条款
+        note:
+          en: Pricing rules via the API
+          zh: 通过API获取定价规则
+      - lane: ai
+        step:
+          en: Price, surcharge, GST
+          zh: 计价、附加费、消费税
+        note:
+          en: Surcharge before 9% GST, rounded per line
+          zh: 附加费先于9%消费税，逐行取整
+      - lane: user
+        step:
+          en: Draft invoice
+          zh: 发票草稿
+        note:
+          en: On the template, with a usage report
+          zh: 按发票模板生成，附用量报告
+  - id: ana-month-end-analysis
+    visual: forecast   # card picture, picked from the library table (HANDOFF §4); proposal
+    domain: analytics
+    title:
+      en: Month-End Analysis & Forecast
+      zh: 月结数据分析与预测
+    summary:
+      en: After the close, data becomes month-on-month comparison, commentary, budget and forecast
+      zh: 月结完成后，数据自动生成环比对比、分析说明、预算与预测
+    description:
+      en: 'Daily transactions (AP, AR, payroll) are reconciled against bank and collections and then closed. Today the output is system reports and Excel, and a set of analysis views is rebuilt by hand each month. There are two routes: YonWork reads the close directly, or reads from a BI layer loaded first. Outputs are the same; they differ in later flexibility and up-front build.'
+      zh: 日常交易（应付、应收、薪资）与银行及收款对账后完成月结。目前产出的是系统报表和Excel，每月还要手工重做一套分析视图。实施有两种路径：YonWork直接读取月结数据，或先加载到BI层再读取。两者产出相同，区别在于后续灵活性和前期搭建投入。
+    flow:
+      - lane: erp
+        step:
+          en: Transactions
+          zh: 日常交易
+        note:
+          en: AP, AR, payroll
+          zh: 应付、应收、薪资
+      - lane: erp
+        step:
+          en: Auto reconcile
+          zh: 自动对账
+        note:
+          en: Bank and collections
+          zh: 银行与收款
+      - lane: erp
+        step:
+          en: Month-end close
+          zh: 月末结账
+        note:
+          en: The closed data set
+          zh: 已结账数据集
+      - lane: ai
+        step:
+          en: Read the close
+          zh: 读取月结
+        note:
+          en: Directly, or via a BI layer
+          zh: 直接读取或经BI层
+      - lane: ai
+        step:
+          en: Organise & compare
+          zh: 整理对比
+        note:
+          en: Month on month
+          zh: 月度环比
+      - lane: ai
+        step:
+          en: Brief analysis
+          zh: 简要分析
+        note:
+          en: Explains variances; rolling forecast
+          zh: 解释差异；滚动预测
+      - lane: user
+        step:
+          en: Review analysis
+          zh: 审阅分析
+        note:
+          en: Comparison, commentary, forecast
+          zh: 对比、说明、预测
+  - id: ana-document-query
+    visual: graph   # card picture, picked from the library table (HANDOFF §4); proposal
+    domain: analytics
+    title:
+      en: Queryable Document Store
+      zh: 可关联查询的文档库
+    summary:
+      en: Files are classified and linked on arrival; one question returns the answer and linked records
+      zh: 文件到达即自动分类并建立关联；一个问题即可返回答案及所有关联记录
+    description:
+      en: Contracts, placements, invoices and payments arrive by email, scan and upload and sit in cloud storage. Finding anything means searching a file name, opening the file, then hunting for the related files yourself. How the documents relate lives only in someone's head.
+      zh: 合同、派遣单、发票和付款凭证通过邮件、扫描和上传进入，分散存放在云端。查找资料要先搜文件名、打开文件，再自己去找相关文件。文件之间的关联只存在于个别人的记忆中。
+    flow:
+      - lane: user
+        step:
+          en: Documents arrive
+          zh: 文件到达
+        note:
+          en: Email, scans, uploads
+          zh: 邮件、扫描件、上传
+      - lane: ai
+        step:
+          en: Read & classify
+          zh: 识别分类
+        note:
+          en: Type, client, contract, period
+          zh: 类型、客户、合同、期间
+      - lane: erp
+        step:
+          en: Store
+          zh: 存储归档
+        note:
+          en: In the client's own cloud tenancy
+          zh: 存于客户自有云租户
+      - lane: ai
+        step:
+          en: Index & link
+          zh: 索引关联
+        note:
+          en: Contract, placement, invoice, payment
+          zh: 合同、派遣、发票、付款
+      - lane: user
+        step:
+          en: Ask a question
+          zh: 提出问题
+        note:
+          en: In plain words
+          zh: 用日常语言提问
+      - lane: ai
+        step:
+          en: Query via API
+          zh: API查询
+        note:
+          en: Uses the index, not filenames
+          zh: 基于索引，而非文件名
+      - lane: user
+        step:
+          en: Get the answer
+          zh: 获取答案
+        note:
+          en: Plus every record it links to
+          zh: 附带所有关联记录
+  - id: fin-contract-gross-profit
+    visual: split   # card picture, picked from the library table (HANDOFF §4); proposal
+    domain: finance
+    title:
+      en: Contract Rate to Consultant GP
+      zh: 合同费率到顾问毛利
+    summary:
+      en: Reads contract rates, computes GP per placement, splits by rule and rolls up to company
+      zh: 读取合同费率，计算每个派遣毛利，按规则分摊并逐级汇总至公司
+    description:
+      en: Staff are placed with clients on different rates, and the rate sits in the contract. Each month gross profit is recalculated in a spreadsheet, split across departments such as BD, AM and DY, and credited to consultants. Credit shares are disputed, headline numbers don't tie back to entries, and teams only see where they stand at month-end.
+      zh: 员工以不同费率派驻客户，费率写在合同中。每月要在电子表格中重算毛利，分摊到BD、AM、DY等部门，并计入顾问业绩。业绩分成常有争议，汇总数字无法追溯到明细，团队要到月底才知道自己的业绩。
+    flow:
+      - lane: user
+        step:
+          en: Provide contract
+          zh: 提供合同
+        note:
+          en: Client terms and rates
+          zh: 客户条款与费率
+      - lane: ai
+        step:
+          en: Read contract terms
+          zh: 读取合同条款
+        note:
+          en: Client, placement, charge and pay rates
+          zh: 客户、派遣、收费与薪资费率
+      - lane: ai
+        step:
+          en: GP per placement
+          zh: 计算派遣毛利
+        note:
+          en: Formula runs off the contract
+          zh: 按合同自动套用公式
+      - lane: ai
+        step:
+          en: Split by rule
+          zh: 按规则分摊
+        note:
+          en: BD, AM, DY, even or by percentage
+          zh: BD、AM、DY，均分或按比例
+      - lane: ai
+        step:
+          en: Roll up
+          zh: 逐级汇总
+        note:
+          en: Consultant, team, department, company
+          zh: 顾问、团队、部门、公司
+      - lane: user
+        step:
+          en: View GP report
+          zh: 查看毛利报表
+        note:
+          en: Filter by period, drill to entries
+          zh: 按期间筛选，下钻至明细
+  - id: fin-p2p-vendor-invoice
+    visual: pay   # card picture, picked from the library table (HANDOFF §4); proposal
+    domain: finance
+    title:
+      en: Vendor Invoice to Payment File
+      zh: 供应商发票到付款文件
+    summary:
+      en: Vendor invoices read and posted; approve by reply; payment voucher and bank file follow
+      zh: 自动识别并录入供应商发票；回复即可审批；随后生成付款单和银行文件
+    description:
+      en: Vendor invoices arrive by email. Someone keys them into the system, chases an approver, then prepares the payment voucher and the bank payment file. Work is retyped, waited on and chased between steps, so most of the time is lost in the handoffs rather than inside any one step.
+      zh: 供应商发票通过邮件发来。有人手工录入系统，再催审批人审批，然后编制付款单和银行付款文件。工作在各环节之间被反复录入、等待和催办，大部分时间耗费在交接上，而非某个环节本身。
+    flow:
+      - lane: user
+        step:
+          en: Invoice arrives
+          zh: 收到发票
+        note:
+          en: Emailed by the vendor
+          zh: 供应商邮件发送
+      - lane: ai
+        step:
+          en: Read invoice
+          zh: 识别发票
+        note:
+          en: OCR vendor, amount and lines
+          zh: OCR识别供应商、金额与明细
+      - lane: erp
+        step:
+          en: Post to ERP
+          zh: 录入ERP
+        note:
+          en: AP entry created
+          zh: 生成应付记录
+      - lane: user
+        step:
+          en: Approve by reply
+          zh: 回复审批
+        note:
+          en: Approver replies to the alert
+          zh: 审批人回复提醒即可
+      - lane: erp
+        step:
+          en: Payment voucher
+          zh: 付款单
+        note:
+          en: ''
+          zh: ''
+      - lane: ai
+        step:
+          en: Bank payment file
+          zh: 银行付款文件
+        note:
+          en: In the bank's file format
+          zh: 符合银行文件格式

@@ -1,0 +1,51 @@
+# Demo playbook template · copy to apps/demo/content/playbooks/<case-id>.yaml
+# The file name and `id` must be a case id from the case library (the build fails otherwise).
+# Text is { zh, en } side by side; **bold** and `code` work. Images: put them in apps/demo/assets/<case-id>/
+# (WebP, max 1600 px wide) and reference them as assets/<case-id>/<file>.webp.
+# No secrets: passwords stay "********". No prices: prices live in Quotation only. Internal only: never link this from a deck.
+id: fin-example-case                 # = library case id
+domain: finance                      # finance | supply-chain | manufacturing | hr | sales | analytics
+title:   { zh: 示例标题, en: Example title }
+summary: { zh: 一句话说明, en: One line on what the demo shows }
+meta:
+  skill: Example Skill Demo          # the YonWork skill name, as shown in YonWork
+  tenant: YonBIP Global
+  time: { zh: 20–60 秒, en: 20–60 s }  # response time (optional)
+  au: '~10'                          # AU per run, as measured
+alert: { zh: 演示前要知道的一件事, en: The one thing to know before you start }
+prep:                                # Before the demo
+  - { zh: 准备步骤, en: A setup step }
+context:                             # Context · Pain · What AI does (three columns)
+  - { zh: 业务背景, en: Business context }
+pain:
+  - { zh: 痛点, en: The pain }
+ai:
+  - { zh: AI 做什么, en: What AI does }
+data:                                # Demo data: notes + where to check it in the system
+  notes:
+    - { zh: 数据说明, en: Where the demo data comes from }
+  table:
+    head: [{ zh: 项目, en: Item }, { zh: 值, en: Value }, { zh: 在系统哪里对, en: Where to check }]
+    rows:
+      - [{ zh: 收入, en: Revenue }, '10,140.00', { zh: 余额表, en: Balance report }]
+prompts:                             # Copy & paste: numbered; Copy copies `text` only
+  - text:   { zh: 提示词, en: The prompt }
+    expect: { zh: 预期结果, en: Expected result }
+  - tag: '↳'                         # optional label; copy: false for a click-through step
+    copy: false
+    text:   { zh: 在看板上点……, en: On the dashboard, click … }
+    expect: { zh: 预期结果, en: Expected result }
+au:                                  # Measured AU per step (optional)
+  title: { zh: 实测 AU（每段）, en: Measured AU (per step) }
+  head: [{ zh: 段, en: Step }, AU]
+  rows:
+    - [{ zh: 1 第一步, en: 1 First step }, 2–5]
+extra:                               # extra setup blocks (optional), with an optional code block + Copy
+  - title: { zh: 额外配置, en: Extra setup }
+    points:
+      - { zh: 配置说明, en: What to set up }
+    code: '{"password": "********"}'
+shots:                               # What the result looks like
+  - img: assets/fin-example-case/result-1.webp
+    cap: { zh: 结果截图, en: The result }
+updated: '2026-12-01'

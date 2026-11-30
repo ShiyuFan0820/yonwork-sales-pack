@@ -1,0 +1,181 @@
+# Imported from the AI Sales Kit by scripts/import_kit.mjs. This file is now the source: edit it here.
+# Text is { zh, en } side by side; **bold** is kept as written. Images live in apps/demo/assets/.
+domains:
+  - id: finance
+    name:
+      zh: 财务
+      en: Finance
+  - id: supply-chain
+    name:
+      zh: 供应链
+      en: Supply Chain
+  - id: manufacturing
+    name:
+      zh: 制造
+      en: Manufacturing
+  - id: hr
+    name:
+      zh: 人力
+      en: HR
+  - id: sales
+    name:
+      zh: 销售
+      en: Sales
+  - id: analytics
+    name:
+      zh: 经营分析
+      en: Analytics
+login:
+  one:
+    zh: 第一次打开先选新加坡数据中心，再用**海外友空间**扫码登录。
+    en: On first launch pick the Singapore data center, then scan with the **overseas YonZone** app.
+  cover: assets/login/cover.webp
+  steps:
+    - img: assets/login/step-1.webp
+      text:
+        zh: 登录页最下方点 **Config info**
+        en: Tap **Config info** at the bottom of the sign-in screen
+    - img: assets/login/step-2.webp
+      text:
+        zh: Data center 选 **Singapore** → Confirm
+        en: Data center → **Singapore** → Confirm
+    - img: assets/login/step-3.webp
+      text:
+        zh: 用**海外友空间**扫码（不是平时打卡的友空间），或邮箱 + 密码
+        en: Scan with the **overseas YonZone** app (not the one used for clock-in), or use email and password
+    - img: assets/login/step-4.webp
+      text:
+        zh: 选租户，演示一般用 **YonBIP Global**
+        en: Pick the tenant; demos usually use **YonBIP Global**
+tour:
+  one:
+    zh: 先分清智能体和技能，再看左边栏 7 个页面。
+    en: First tell agents and skills apart, then the seven screens in the left bar.
+  cover: assets/tour/cover.webp
+  concepts:
+    title:
+      zh: 智能体和技能有什么区别
+      en: Agents vs skills
+    items:
+      - name:
+          zh: 智能体 = 一个岗位
+          en: Agent = a role
+        what:
+          zh: 像公司里的一个岗位，有自己的职责，你直接跟它说要做什么。
+          en: Like a role in the company with its own duties; you tell it what you need.
+        eg:
+          zh: 例：「应收管理」智能体，就是一个应收会计岗位。在「团队」里管理，新建任务时可以切换。
+          en: e.g. the AR agent is an AR accountant role. Managed under Teams; switch to it in New Task.
+      - name:
+          zh: 技能 = 这个岗位需要的能力
+          en: Skill = what the role can do
+        what:
+          zh: 做这个岗位要会的一项本事，比如查报表、出看板、开单。
+          en: 'One ability the role needs: query a report, build a dashboard, create a document.'
+        eg:
+          zh: 例：「公司财务状况看板」是一项能力。装好后，问到相关的事就会用上它。
+          en: e.g. the financial dashboard is one ability. Once installed, it is used whenever the question fits.
+    note:
+      zh: 一句话：智能体是岗位，技能是这个岗位会的本事。
+      en: 'In short: the agent is the role; skills are what that role can do.'
+  pagesTitle:
+    zh: 左边栏 7 个页面
+    en: The seven screens
+  pages:
+    - name:
+        zh: 新建任务
+        en: New Task
+      label: New Task
+      one:
+        zh: 一句话说要做的事，再选模型、智能体和技能。
+        en: Say what you need, then pick the model, agent and skill.
+      shots:
+        - img: assets/tour/new-task-1.webp
+    - name:
+        zh: 团队
+        en: Team
+      label: Team
+      one:
+        zh: 装过的智能体都在这里管理。
+        en: Every agent you installed is managed here.
+      shots:
+        - img: assets/tour/team-1.webp
+    - name:
+        zh: 能力中心
+        en: Capacity Center
+      label: Capacity Center
+      one:
+        zh: 找智能体、团队、技能和 MCP，安装、停用。
+        en: Find agents, teams, skills and MCP; install or disable them.
+      shots:
+        - img: assets/tour/capacity-center-1.webp
+          cap:
+            zh: 智能体：浏览并安装
+            en: 'Agents: browse and install'
+        - img: assets/tour/capacity-center-2.webp
+          cap:
+            zh: Skills › 企业技能：组织统一提供
+            en: 'Skills › Enterprise skills: provided by the organisation'
+        - img: assets/tour/capacity-center-3.webp
+          cap:
+            zh: Skills › 我的技能：上传、停用或删除
+            en: 'Skills › My skills: upload, disable or remove'
+    - name:
+        zh: 定时任务
+        en: Scheduled Tasks
+      label: Scheduled Tasks
+      one:
+        zh: 让任务按时自己跑，可立即执行、暂停、看记录。
+        en: Tasks run on schedule; run now, pause, view history.
+      shots:
+        - img: assets/tour/scheduled-tasks-1.webp
+    - name:
+        zh: 工作流
+        en: Workflow
+      label: Workflow
+      one:
+        zh: 给智能体用的流程：把几个步骤按顺序串起来，交给智能体按流程跑。
+        en: 'Flows built for agents: chain steps in order and let agents run them.'
+      shots:
+        - img: assets/tour/workflow-1.webp
+    - name:
+        zh: 知识库
+        en: Knowledge Base
+      label: Knowledge Base
+      one:
+        zh: 和友空间文库联通，用来做知识问答。
+        en: Linked with the YonZone library for knowledge Q&A.
+      shots:
+        - img: assets/tour/knowledge-base-1.webp
+    - name:
+        zh: 设置
+        en: Settings
+      label: Settings
+      one:
+        zh: 切语言、看用量、配模型、连友空间，共 7 个页签（下面是常用的 6 个，另有 Diagnostics 诊断）。
+        en: 'Language, usage, models, YonZone link: 7 tabs (the 6 common ones below, plus Diagnostics).'
+      shots:
+        - img: assets/tour/settings-1.webp
+          cap:
+            zh: General：切界面语言、登出
+            en: 'General: interface language, sign out'
+        - img: assets/tour/settings-2.webp
+          cap:
+            zh: Display：字号、主题色、外观
+            en: 'Display: text size, theme colour, appearance'
+        - img: assets/tour/settings-3.webp
+          cap:
+            zh: Usage：自己的用量
+            en: 'Usage: your own usage'
+        - img: assets/tour/settings-4.webp
+          cap:
+            zh: Models：配置模型
+            en: 'Models: configure models'
+        - img: assets/tour/settings-5.webp
+          cap:
+            zh: Assistant：连友空间、微信、企业微信、飞书等收结果
+            en: 'Assistant: receive results in YonZone, WeChat, WeCom, Feishu and more'
+        - img: assets/tour/settings-6.webp
+          cap:
+            zh: About：版本和更新
+            en: 'About: version and updates'

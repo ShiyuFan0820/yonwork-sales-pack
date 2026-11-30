@@ -182,7 +182,7 @@ export function loadSharing(root, lib, today = new Date().toISOString().slice(0,
   // Exported decks are for clients: no link may point into the internal pack (brief §5.3).
   for (const [k, url] of Object.entries(facts.links || {})) {
     if (!/^https:\/\//.test(url)) err(`${APP}/content/facts.yaml: links.${k} must be a public https URL`);
-    if (/sales-pack/i.test(url)) err(`${APP}/content/facts.yaml: links.${k} points into the internal pack; decks go to clients`);
+    if (/sales-pack|#\/(sharing|quote|demo|cases)/i.test(url)) err(`${APP}/content/facts.yaml: links.${k} points into the internal pack; decks go to clients`);
   }
 
   const order = SECTIONS.flatMap(s => Object.values(modules).filter(m => m.section === s).map(m => m.id));

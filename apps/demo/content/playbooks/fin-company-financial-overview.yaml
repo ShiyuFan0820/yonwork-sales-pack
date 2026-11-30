@@ -1,0 +1,146 @@
+# Imported from the AI Sales Kit by scripts/import_kit.mjs. This file is now the source: edit it here.
+# Text is { zh, en } side by side; **bold** is kept as written. Images live in apps/demo/assets/.
+id: fin-company-financial-overview
+domain: finance
+title:
+  zh: 公司财务状况一页总览
+  en: Company Financial Overview
+summary:
+  zh: 一句话生成单页财务看板，每个数字能点到凭证
+  en: One sentence gives a one-page dashboard; every figure drills to vouchers
+meta:
+  skill: Company Financial Status Summary Demo
+  tenant: YonBIP Global
+  time:
+    zh: 20–60 秒
+    en: 20–60 s
+  au: ~12
+alert:
+  zh: 出看板要 20–60 秒，发完提示词先讲背景和痛点，讲完正好出结果。
+  en: The dashboard takes 20–60 seconds. Talk through context and pain while it runs.
+prep:
+  - zh: YonWork 切到 **YonBIP Global**；技能「Company Financial Status Summary Demo」已在 YonWork 里，不用安装，也不用另外登录。
+    en: >-
+      Switch YonWork to **YonBIP Global**; the skill “Company Financial Status Summary Demo” is already in YonWork, no install or extra
+      login.
+  - zh: 新开一个对话再演示；看板在右侧预览打开，按 L 切中英。
+    en: Start a new chat. The dashboard opens in the right-hand preview; L switches language.
+context:
+  - zh: 老板随时想知道：钱够不够、这个月赚没赚、谁欠我们钱、我们欠谁钱。
+    en: 'Management wants to know any time: enough cash? profit this month? who owes us, whom do we owe?'
+  - zh: 这些数分散在总账、应收、应付、固定资产几个模块，每个一张报表。
+    en: The figures sit in GL, AR, AP and fixed assets, one report each.
+  - zh: 通常财务每月整理一份管理报表发给管理层。
+    en: Finance compiles a monthly management pack.
+pain:
+  - zh: 分别打开余额表、账龄、资产卡片，导出拼 Excel，一次半天，管理层只能等。
+    en: 'Open balance, aging and asset reports one by one and stitch them in Excel: half a day, management waits.'
+  - zh: 每次版式不一样，期间数和累计数容易混，月和月难比。
+    en: Layouts change each time; period and cumulative figures get mixed; months are hard to compare.
+  - zh: 应收集中在一家、逾期 90 天以上这些关系，要靠人看出来，常常没人看到。
+    en: Concentration or 90-day overdue items depend on someone noticing them.
+ai:
+  - zh: 一句话，从 ERP 取齐总账、账龄、固定资产，每次出**同一版式**的单页看板。
+    en: One sentence pulls GL, aging and fixed assets into the **same one-page dashboard** every time.
+  - zh: 每个数字都来自系统，能一路点到**每张凭证和单据**。
+    en: Every figure comes from the system and drills down to **each voucher and document**.
+  - zh: 提醒按固定规则出（逾期 90 天、客户集中、利润变动超 20%）；看完可接着追问。
+    en: Alerts follow fixed rules (90 days overdue, concentration, profit change > 20%); follow-up questions work.
+data:
+  notes:
+    - zh: 没造数据，用 Global 原有数据。默认组织 **Yonyou Singapore PTE LTD**（Master Book of Singapore，SGD），43 个账簿里最全。
+      en: >-
+        No data created; existing Global data. Default entity **Yonyou Singapore PTE LTD** (Master Book of Singapore, SGD), the most
+        complete of 43 books.
+    - zh: 8 月这个组织没有凭证，趋势图 8 月是 0，看板会写明。
+      en: No vouchers in August, so August shows 0 and the dashboard says so.
+    - zh: 系统没有银行账户余额，银行存款取总账 111 科目期末（看板注明）。
+      en: No bank balances maintained; cash uses GL account 111 closing balance (noted).
+  table:
+    head:
+      - zh: 2026-10（SGD）
+        en: Oct 2026 (SGD)
+      - zh: 值
+        en: Value
+      - zh: 在系统哪里对
+        en: Where to check
+    rows:
+      - - zh: 本期营业收入 / 净利润
+          en: Revenue / net profit
+        - 10,140.00 / 10,140.00
+        - zh: 余额表 · 411 科目
+          en: Balance report · account 411
+      - - zh: 银行存款
+          en: Cash at bank
+        - 10,480,415.95
+        - zh: 余额表 · 111 期末
+          en: Balance report · 111 closing
+      - - zh: 净应收（11 个客户）
+          en: Net AR (11 customers)
+        - 111,490,455.42
+        - zh: 应收账龄 · 截至 2026-10-31
+          en: AR aging · as of 2026-10-31
+      - - zh: 其中 Jeffery Li Pte Ltd
+          en: of which Jeffery Li Pte Ltd
+        - 111,635,729.67（99.9%）
+        - zh: 触发「应收集中在一家」
+          en: Triggers the concentration alert
+      - - zh: 90 天以上应收
+          en: Over 90 days
+        - 1,714.00
+        - Jeffery Li 1,655.00 + CUST ABC 59.00
+      - - zh: 净应付（13 个供应商）
+          en: Net AP (13 suppliers)
+        - 7,513.42
+        - zh: 应付账龄 · 截至 2026-10-31
+          en: AP aging · as of 2026-10-31
+      - - zh: 流动比率
+          en: Current ratio
+        - '12.05'
+        - zh: 11/12 开头 ÷ 21/22 开头
+          en: 11/12 accounts ÷ 21/22 accounts
+      - - zh: 固定资产
+          en: Fixed assets
+        - zh: 2 张 · 924,766.95
+          en: 2 cards · 924,766.95
+        - zh: 在用卡片净值，月折旧 3,401.00
+          en: Cards in use, monthly depr. 3,401.00
+prompts:
+  - text:
+      zh: 看一下 Yonyou Singapore PTE LTD 10 月的财务状况，做成看板
+      en: Show me Yonyou Singapore PTE LTD's financial position for October 2026 as a dashboard.
+    expect:
+      zh: 几行结论（收入 10,140、银行存款 10,480,415.95、净应收、净应付、两条提醒）+ 右侧打开看板。
+      en: A few lines (revenue 10,140, cash 10,480,415.95, net AR/AP, two alerts) and the dashboard opens on the right.
+  - tag: ↳
+    copy: false
+    text:
+      zh: 在看板上点：净应收 → Jeffery Li Pte Ltd → 看单据；收入图点 2026-10 → 411 → 看凭证
+      en: 'On the dashboard: Net receivables → Jeffery Li Pte Ltd → documents; revenue chart 2026-10 → 411 → vouchers'
+    expect:
+      zh: 右侧滑出 30 张应收单；10 月 411 科目凭证，贷方合计 10,140.00。
+      en: A side panel with 30 AR documents; October vouchers on 411 totalling 10,140.00 credit.
+  - text:
+      zh: 哪些客户逾期超过 90 天？
+      en: Which customers are more than 90 days overdue?
+    expect:
+      zh: Jeffery Li Pte Ltd 1,655.00、CUST ABC 59.00，不重新取数，几秒出。
+      en: Jeffery Li Pte Ltd 1,655.00 and CUST ABC 59.00, in seconds from the same data.
+  - text:
+      zh: 为什么应收比应付多那么多？
+      en: Why are receivables so much larger than payables?
+    expect:
+      zh: 净应收 111,490,455.42 对净应付 7,513.42，最大客户 Jeffery Li Pte Ltd。
+      en: Net AR 111,490,455.42 vs net AP 7,513.42; largest customer Jeffery Li Pte Ltd.
+  - text:
+      zh: 换成 9 月再看一下
+      en: Now show September instead.
+    expect:
+      zh: 9 月看板，净利润 -75.66。
+      en: A September dashboard, net profit -75.66.
+shots:
+  - img: assets/fin-company-financial-overview/result-1.webp
+    cap:
+      zh: 10 月看板（样例输出）
+      en: October dashboard (sample output)
+updated: '2026-11-19'

@@ -1,0 +1,171 @@
+# Imported from the AI Sales Kit by scripts/import_kit.mjs. This file is now the source: edit it here.
+# Text is { zh, en } side by side; **bold** is kept as written. Images live in apps/demo/assets/.
+id: fin-finance-qa-assistant
+domain: finance
+title:
+  zh: 财务综合问答智能客服
+  en: Finance Q&A Service Assistant
+summary:
+  zh: 问制度、问操作，答不了就发邮件找负责人
+  en: Ask about policies and system steps; email the owner when there's no answer
+meta:
+  skill: Finance Knowledge Q&A Demo
+  tenant: YonBIP Global
+  au:
+    zh: 完整一遍 20–30
+    en: Full run 20–30
+alert:
+  zh: 中文客户用中文问，英文客户用英文问；技能只查对应语言的那套制度。
+  en: Ask in Chinese for Chinese-speaking customers, in English for English-speaking ones; the skill searches only that language set.
+prep:
+  - zh: YonWork 切到 **YonBIP Global**；技能「Finance Knowledge Q&A Demo」已在 YonWork 里，不用安装，也不用登录任何系统。
+    en: Switch YonWork to **YonBIP Global**; the skill “Finance Knowledge Q&A Demo” is already in YonWork, no install or system login.
+  - zh: 配好自己的发件邮箱（见页底「配置发件邮箱」，每台电脑一次）。
+    en: Set up your sending mailbox once per computer (see "Set up the mailbox" below).
+  - zh: 邮件统一发给 Fan Shiyu（shiyu.fan@yonyou.com.sg）。
+    en: All emails go to Fan Shiyu (shiyu.fan@yonyou.com.sg).
+context:
+  - zh: 财务共享中心每天被问同样的问题：住宿标准、机票怎么报、系统里付款怎么提。
+    en: 'Finance shared services gets the same questions daily: hotel limits, air tickets, how to raise a payment.'
+  - zh: 答案散在几十份制度和操作指引里，还一年一版地更新。
+    en: Answers are spread across dozens of policies and guides that change every year.
+  - zh: 员工不知道看哪份，就直接找财务同事或在群里问。
+    en: Employees don't know which to open, so they ask finance or a chat group.
+pain:
+  - zh: 自己翻制度慢，翻到的不一定最新，按旧标准报销被退回。
+    en: Searching is slow and may hit outdated rules; claims get returned.
+  - zh: 财务客服同一个问题答几百遍；系统操作答错，付款被退回。
+    en: Finance answers the same question hundreds of times; a wrong system answer gets payments returned.
+  - zh: 制度里没写的，员工不知道找谁，问题挂着没人跟。
+    en: When the policy doesn't cover it, nobody knows whom to ask.
+ai:
+  - zh: 一句话问，AI 从企业文库找到对的那条，**引用原文并写明出处**（文件、条款、页码）。
+    en: Ask in one sentence; AI finds the right clause and **quotes it with the source** (document, article, page).
+  - zh: 标准类给表格并加粗问到的那格；操作类给菜单路径、步骤和关键选项。
+    en: Rate questions get a table with the cell in bold; system questions get menu path, steps and key options.
+  - zh: 制度里没有就明说、不编；按负责人拟好邮件，回「发送」就发出去。
+    en: If not covered, it says so without inventing; drafts an email to the owner and sends it on "Send".
+data:
+  notes:
+    - zh: YonBIP Global 文库 · 企业文档 /「Finance Service Desk 财务服务台」/「制度文件（中文）」和「Policies (EN)」，各 6 份 PDF。
+      en: YonBIP Global library · Enterprise docs / "Finance Service Desk 财务服务台" / "制度文件（中文）" and "Policies (EN)", 6 PDFs each.
+    - zh: 模拟公司 ABC 集团（新加坡总部、SGD、GST 9%），中英两套条款和数字完全一致；联系人都是 Fan Shiyu。
+      en: Fictional ABC Group (Singapore HQ, SGD, GST 9%); both sets match exactly; every contact is Fan Shiyu.
+  table:
+    head:
+      - zh: 文件
+        en: Document
+      - zh: 用在哪
+        en: Used for
+    rows:
+      - - zh: ABC集团差旅费管理办法
+          en: ABC Group Travel Expense Policy
+        - zh: 问 1、2：第 9 条机票、第 12 条伙食和交通、第 14 条住宿、附件 1 旺季
+          en: 'Q1, Q2: Art. 9 air tickets, Art. 12 allowances, Art. 14 hotel, Annex 1 peak season'
+      - - zh: ABC集团付款操作指引
+          en: ABC Group Payment Operation Guide
+        - zh: 问 3：3.2 海外电汇 5 步（TT / SHA / 商业发票必传）
+          en: 'Q3: 3.2 overseas TT in 5 steps (TT / SHA / Commercial Invoice)'
+      - - zh: ABC集团财务共享系统操作指引
+          en: ABC Group FSS System Guide
+        - zh: 问 4：第 5 章税务，**故意不写进项税转出**
+          en: 'Q4: Chapter 5 tax, **deliberately no input GST reversal**'
+      - - zh: 招待费办法 / 借款办法 / 报销常见问题
+          en: Entertainment / Advances / Claims FAQ
+        - zh: 干扰项，看得出 AI 是「找到」对的那份
+          en: Distractors, so AI visibly picks the right one
+prompts:
+  - tag: '1'
+    text:
+      zh: ABC集团员工出差坐飞机，如果提供的税务发票 GST 低于 9%，造成的税款损失怎么处理？
+      en: When ABC Group staff fly on business and the tax invoice shows GST below 9%, how is the tax loss handled?
+    expect:
+      zh: 差旅办法第 9 条：个人承担，先扣伙食补助 → 再扣市内交通 → 不够的交款补足。
+      en: 'Art. 9: borne by the employee — meal allowance first, then local transport, then paid back.'
+  - tag: '2'
+    text:
+      zh: ABC集团高层管理人员去 Tier 2 及以上城市出差，住宿费限额是多少？
+      en: What is the hotel limit for ABC Group senior management travelling to Tier 2 cities and above?
+    expect:
+      zh: 第 14 条，SGD/人/晚：Tier 1 480、Tier 2 380、Tier 3 280；旺季上浮 20%。
+      en: 'Art. 14, SGD/night: Tier 1 480, Tier 2 380, Tier 3 280; +20% in peak season.'
+  - tag: 2+
+    text:
+      zh: 旺季地区及城市的详细名单请提供一下
+      en: Please give me the full list of peak-season cities.
+    expect:
+      zh: 附件 1 全表，8 行。
+      en: The full Annex 1 table, 8 rows.
+  - tag: '3'
+    text:
+      zh: 给海外供应商电汇（TT）付款，在系统里要怎么操作？
+      en: How do I pay an overseas supplier by telegraphic transfer (TT) in the system?
+    expect:
+      zh: 付款指引 3.2，菜单路径 + 5 步；加粗 TT、SHA、商业发票必传。
+      en: 'Guide 3.2, menu path + 5 steps; bold: TT, SHA, Commercial Invoice mandatory.'
+  - tag: '4'
+    text:
+      zh: 进项税转出在系统里怎么操作？
+      en: How do I reverse input GST in the system?
+    expect:
+      zh: 明说没找到，列出 5.1–5.3，不给步骤；建议发邮件给 Fan Shiyu。
+      en: Says nothing specific was found, lists 5.1–5.3, no steps; suggests emailing Fan Shiyu.
+  - tag: '5'
+    text:
+      zh: 请帮我针对这个问题发邮件问一下负责的同事
+      en: Please email the person in charge about this.
+    expect:
+      zh: 拟好的邮件（收件人、主题、正文），请你回复「发送」。
+      en: A draft (to, subject, body), asking you to reply "Send".
+  - tag: 5+
+    text:
+      zh: 发送
+      en: Send
+    expect:
+      zh: 「邮件已发送！」+ 收件人、主题、时间；打开收件箱给客户看。
+      en: '"Email sent!" with recipient, subject and time; open your inbox to show it.'
+au:
+  title:
+    zh: 实测 AU（每段）
+    en: Measured AU (per step)
+  head:
+    - zh: 段
+      en: Step
+    - AU
+  rows:
+    - - zh: 1 机票 GST
+        en: 1 Air ticket GST
+      - 2–5
+    - - zh: 2 住宿限额 + 旺季追问
+        en: 2 Hotel limit + peak season
+      - 6–8
+    - - zh: 3 电汇付款
+        en: 3 TT payment
+      - 2–3
+    - - zh: 4–5 找不到 + 拟邮件 + 发送
+        en: 4–5 Not found + draft + send
+      - 5–10
+extra:
+  - title:
+      zh: 配置发件邮箱（每台电脑一次）
+      en: Set up the mailbox (once per computer)
+    points:
+      - zh: >-
+          先在 YonWork 里问一句演示问题，技能会生成 `mail.json`，在 YonWork 数据目录的 `runtime/openclaw/skill-config/demo-fi-finance-qa/`
+          下（Mac：`~/Library/Application Support/yonwork/profiles/<当前租户>/userData/runtime/openclaw/…`）。
+        en: >-
+          Ask any demo question first; the skill creates `mail.json` under `runtime/openclaw/skill-config/demo-fi-finance-qa/` in the
+          YonWork data folder (Mac: `~/Library/Application Support/yonwork/profiles/<tenant>/userData/runtime/openclaw/…`).
+      - zh: 填 smtp_host、smtp_port、username、password（密码或授权码）、from_name；to 已预填，不用改。465 端口 security 填 ssl，587 填 starttls。
+        en: Fill smtp_host, smtp_port, username, password (or app password), from_name; leave `to`. Port 465 → ssl, 587 → starttls.
+      - zh: 保存后不用重启，直接演示。
+        en: Save; no restart needed.
+    code: |-
+      {"smtp_host": "smtp.example.com", "smtp_port": 465, "security": "ssl",
+       "username": "you@company.com", "password": "********", "from_name": "Your Name", "to": "shiyu.fan@yonyou.com.sg"}
+shots:
+  - img: assets/fin-finance-qa-assistant/result-1.webp
+    cap:
+      zh: 回答带出处和页码
+      en: Answer with source and page
+updated: '2026-11-20'

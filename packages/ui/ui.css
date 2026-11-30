@@ -62,7 +62,7 @@ a{color:inherit}
   color:var(--c,var(--ink2));background:color-mix(in srgb,var(--c,var(--ink2)) 11%,#fff);border:1px solid color-mix(in srgb,var(--c,var(--ink2)) 28%,#fff)}
 .tag.dot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
 .tag.lg{height:28px;padding:0 12px;font-size:13px;border-radius:14px}
-.chip-ex{font-size:11px;color:var(--ink3);border:1px dashed var(--ink3);border-radius:var(--r-xs);padding:1px 6px}
+.chip-ex{font-size:12px;color:var(--ink3);border:1px dashed var(--ink3);border-radius:var(--r-xs);padding:1px 6px}
 
 /* ---------- card pictures (the library's .vis drawings) ---------- */
 .vis{position:relative;aspect-ratio:16/9;background:#E9E9E9}

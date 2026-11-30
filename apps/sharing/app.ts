@@ -203,7 +203,7 @@ export default function createSharing(): PackApp {
       .row{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
       .t{position:relative;flex:none;width:120px;height:75px;padding:0;border:1px solid rgba(0,0,0,.08);border-radius:8px;background:#fff;overflow:hidden;cursor:pointer;box-shadow:var(--shadow-1)}
       .t:hover{box-shadow:var(--shadow-2)} .t.cur{outline:2px solid var(--brand);outline-offset:1px}
-      .t b{position:absolute;right:4px;bottom:3px;font:600 10px var(--font);color:var(--ink3);background:#fff;border-radius:4px;padding:0 4px}
+      .t b{position:absolute;right:4px;bottom:3px;font:600 12px var(--font);color:var(--ink3);background:#fff;border-radius:4px;padding:0 4px}
       .sc{position:absolute;left:0;top:0;width:1280px;height:800px;transform:scale(.09375);transform-origin:top left;pointer-events:none}
       .sc .deck{position:absolute;inset:0;display:block;font-family:var(--font);color:var(--ink);--gut:84px}
       .sc .slide{transition:none!important;animation:none!important;visibility:visible;opacity:1}

@@ -22,6 +22,7 @@ declare module "virtual:pack" {
     cases: Case[];
     visuals: Record<string, string>;
     workflows: Workflow[];
+    playbooks: string[];
   };
   export default data;
 }
@@ -48,4 +49,9 @@ declare module "virtual:sharing" {
 declare module "virtual:deck-assets" {
   const assets: { css: string; js: string; logo: string; tokens: any };
   export default assets;
+}
+declare module "virtual:demo" {
+  type T = { en: string; zh: string } | string;
+  const demo: { intro: any; playbooks: any[] };
+  export default demo;
 }

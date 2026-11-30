@@ -11,13 +11,19 @@ function packData() {
   const get = () => (cache ||= collect());
   return {
     name: "pack-data",
-    resolveId(id) { if (["virtual:pack", "virtual:tokens.css", "virtual:sharing", "virtual:deck-assets"].includes(id)) return "\0" + id; },
+    resolveId(id) { if (["virtual:pack", "virtual:tokens.css", "virtual:sharing", "virtual:deck-assets", "virtual:demo"].includes(id)) return "\0" + id; },
     async load(id) {
       if (id === "\0virtual:sharing") {
         const r = get();
         r.watch.forEach(f => this.addWatchFile(f));
         if (r.errors.length) this.error("Build data has errors:\n" + r.errors.join("\n"));
         return `export default ${JSON.stringify(r.sharing)};`;
+      }
+      if (id === "\0virtual:demo") {
+        const r = get();
+        r.watch.forEach(f => this.addWatchFile(f));
+        if (r.errors.length) this.error("Build data has errors:\n" + r.errors.join("\n"));
+        return `export default ${JSON.stringify(r.demo)};`;
       }
       if (id === "\0virtual:deck-assets") {
         const a = await deckAssets(process.cwd(), get().tokens);
@@ -35,7 +41,7 @@ function packData() {
     handleHotUpdate({ file, server }) {
       if (/\.(ya?ml|json)$/.test(file) || /apps\/sharing\/runtime\//.test(file)) {
         cache = null;
-        for (const id of ["\0virtual:pack", "\0virtual:sharing", "\0virtual:deck-assets"]) { const m = server.moduleGraph.getModuleById(id); if (m) server.moduleGraph.invalidateModule(m); }
+        for (const id of ["\0virtual:pack", "\0virtual:sharing", "\0virtual:deck-assets", "\0virtual:demo"]) { const m = server.moduleGraph.getModuleById(id); if (m) server.moduleGraph.invalidateModule(m); }
         server.ws.send({ type: "full-reload" });
       }
     },

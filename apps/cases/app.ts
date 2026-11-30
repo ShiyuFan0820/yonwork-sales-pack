@@ -27,11 +27,11 @@ const STATS = site.statuses.filter(s => s.public !== false && DATA.cases.some(c 
 const U = () => getLang() === "en"
   ? { desc: "Scenario", pains: "Pain Points", flow: "Standard Process · Where AI Fits", ai: "AI step (YonWork)", manual: "Exception / later phase",
       lanes: ["User", "YonWork"], types: { decision: "Decision", exception: "Exception", future: "Next phase" } as Record<string, string>,
-      industry: "Industry", systems: "Systems", play: "Play Demo", back: "All cases", clear: "Clear", none: "No use cases match this filter",
+      industry: "Industry", systems: "Systems", play: "Play Demo", playbook: "Playbook", run: "Run the demo →", back: "All cases", clear: "Clear", none: "No use cases match this filter",
       prev: "Previous case", next: "Next case", publicSite: "Public library ↗" }
   : { desc: "场景描述", pains: "业务痛点", flow: "标准流程 · AI 介入点", ai: "AI 环节（YonWork）", manual: "例外 / 后续阶段",
       lanes: ["使用者", "YonWork"], types: { decision: "判断", exception: "例外", future: "后续阶段" } as Record<string, string>,
-      industry: "行业", systems: "适用系统", play: "播放 Demo", back: "全部案例", clear: "清除筛选", none: "当前筛选下没有场景",
+      industry: "行业", systems: "适用系统", play: "播放 Demo", playbook: "演示手册", run: "照手册演示 →", back: "全部案例", clear: "清除筛选", none: "当前筛选下没有场景",
       prev: "上一个", next: "下一个", publicSite: "公开案例库 ↗" };
 
 const PLAY = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0.5 L9.5 5 L1 9.5 z"/></svg>';
@@ -61,7 +61,7 @@ export default function createCases(): PackApp {
       <div class="cs-legend">${STATS.filter(s => counts[s.id] || state.sel.has(s.id)).map(s => `<button class="tag dot ${state.sel.has(s.id) ? "on" : state.sel.size ? "dim" : ""}" style="--c:${s.color}" title="${esc(pick(s, "desc"))}" data-st="${s.id}" aria-pressed="${state.sel.has(s.id)}">${esc(pick(s, "name"))} <span>${counts[s.id] || 0}</span></button>`).join("")}${state.sel.size ? `<button class="cs-clear" data-clear>${U().clear}</button>` : ""}</div>
       <div class="cs-grid ${animate ? "anim" : ""}">${list.length ? list.map((c, i) => `
         <a class="cs-card" href="#/cases/${encodeURIComponent(c.id)}" style="animation-delay:${Math.min(i, 12) * 40}ms">
-          <div class="vis">${visualSvg(c.visual)}${c.demo ? `<span class="demo" data-demo="${esc(c.demo.href)}" title="${U().play}" role="button" aria-label="${U().play}">${PLAY}</span>` : ""}</div>
+          <div class="vis">${visualSvg(c.visual)}${DATA.playbooks.includes(c.id) ? `<span class="pbk">${U().playbook}</span>` : ""}${c.demo ? `<span class="demo" data-demo="${esc(c.demo.href)}" title="${U().play}" role="button" aria-label="${U().play}">${PLAY}</span>` : ""}</div>
           <div class="body">${state.domain === "all" ? `<div class="area">${esc(pick(DM[c.domain], "name"))}</div>` : ""}<h3>${esc(C(c).title)}</h3><div class="tags">${tags(c)}</div></div>
         </a>`).join("") : `<div class="cs-empty">${U().none}</div>`}</div>
     </div>`;
@@ -78,7 +78,7 @@ export default function createCases(): PackApp {
         <div class="cs-nav"><a class="btn" ${prev ? `href="#/cases/${prev.id}"` : 'aria-disabled="true"'} title="${u.prev} (←)">‹</a><span class="num">${i + 1} / ${list.length}</span><a class="btn" ${next ? `href="#/cases/${next.id}"` : 'aria-disabled="true"'} title="${u.next} (→)">›</a></div>
       </div>
       <div class="c-head">
-        <div><h1>${esc(t.title)} ${tags(c, "lg")}${c.demo ? `<a class="play-btn" href="${esc(c.demo.href)}" target="_blank" rel="noopener">${PLAY}${u.play}</a>` : ""}</h1><div class="c-sum">${esc(t.summary)}</div></div>
+        <div><h1>${esc(t.title)} ${tags(c, "lg")}${c.demo ? `<a class="play-btn" href="${esc(c.demo.href)}" target="_blank" rel="noopener">${PLAY}${u.play}</a>` : ""}${DATA.playbooks.includes(c.id) ? `<a class="run-btn" href="#/demo/${esc(c.id)}">${u.run}</a>` : ""}</h1><div class="c-sum">${esc(t.summary)}</div></div>
         <div class="c-meta">${t.industry || c.zh.industry ? `<span>${u.industry} <b>${esc(t.industry || c.zh.industry)}</b></span>` : ""}${c.systems.length ? `<span>${u.systems} <b>${c.systems.join(" · ")}</b></span>` : ""}</div>
       </div>
       <div class="c-mid">

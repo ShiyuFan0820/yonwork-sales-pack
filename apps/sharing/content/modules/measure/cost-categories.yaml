@@ -5,8 +5,8 @@ title: One-off and running cost categories
 title_zh: 一次性与持续费用类别
 layout: checklist
 minutes: 2
-origin: proposed
-confirm: true
+origin: approved
+confirm: false
 claim: "The cost categories match how Quotation prices (licences, AI Box or AI units, workflow build, agents, maintenance)"
 slide:
   eyebrow: What goes into the cost

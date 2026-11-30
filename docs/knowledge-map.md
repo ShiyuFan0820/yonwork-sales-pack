@@ -1,8 +1,8 @@
 # Sharing deck · knowledge map (draft for the owner, Q6 + Q8)
 
-> Status: **structure approved by the owner on 30 Nov 2026 (Q6).** The ⚑ claims (Q8, §9) are not ticked yet:
-> those modules carry `confirm: true` and can't be exported until they are. New text is `origin: proposed` until
-> approved in the builder's Review view (`#/sharing/review`).
+> Status: **structure approved by the owner on 30 Nov 2026 (Q6).** All 42 new or ⚑ slides approved by the owner
+> in Review on 30 Nov 2026 (Q8): `origin: approved`, `confirm: false`; each module keeps its `claim:` line as the record.
+> Chinese text stays `zh_status: draft` until reviewed.
 >
 > Built as mapped, with four small implementation changes:
 > - **T4:** the data-layer slide keeps its approved text (now a layer stack); the **MCP** mention moved to T4d

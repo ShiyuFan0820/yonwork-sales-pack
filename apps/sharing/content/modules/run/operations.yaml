@@ -5,8 +5,8 @@ title: Operations after go-live
 title_zh: 上线后的运维
 layout: checklist
 minutes: 2
-origin: proposed
-confirm: true
+origin: approved
+confirm: false
 claim: "What maintenance covers, as written in the Terms §5.2 (no prices on the slide)"
 slide:
   eyebrow: Operations

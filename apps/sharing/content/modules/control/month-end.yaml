@@ -5,8 +5,8 @@ title: Month-end and internal controls
 title_zh: 月结与内部控制
 layout: flow-checkpoints
 minutes: 2
-origin: proposed
-confirm: true
+origin: approved
+confirm: false
 claim: "Approval limits, chart of accounts and existing controls are unchanged"
 slide:
   eyebrow: Month-end

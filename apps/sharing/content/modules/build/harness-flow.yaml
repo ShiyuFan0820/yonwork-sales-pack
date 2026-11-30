@@ -5,8 +5,8 @@ title: One request through the harness
 title_zh: 一个请求如何经过 Harness
 layout: flow-checkpoints
 minutes: 2
-origin: proposed
-confirm: true
+origin: approved
+confirm: false
 claim: "Every tool call passes a guardrail check and is logged"
 slide:
   eyebrow: Inside the harness

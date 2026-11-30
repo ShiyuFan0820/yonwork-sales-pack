@@ -5,8 +5,8 @@ title: Exceptions go to a person, not into the books
 title_zh: 例外交给人，而不是进账
 layout: flow-checkpoints
 minutes: 2
-origin: proposed
-confirm: true
+origin: approved
+confirm: false
 claim: "A failed check sends the item to an exception queue with the reason, and nothing is saved"
 slide:
   eyebrow: When something doesn't fit

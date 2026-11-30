@@ -5,8 +5,8 @@ title: Where each check sits
 title_zh: 每项校验的位置
 layout: flow-checkpoints
 minutes: 2
-origin: proposed
-confirm: true
+origin: approved
+confirm: false
 claim: "The four checks run in order between reading a document and the draft; one failure stops the item"
 slide:
   eyebrow: Before anything is saved

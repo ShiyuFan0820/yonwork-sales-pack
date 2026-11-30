@@ -5,8 +5,8 @@ title: Reference architecture of the data layer
 title_zh: 数据层参考架构
 layout: architecture
 minutes: 4
-origin: proposed
-confirm: true
+origin: approved
+confirm: false
 claim: "Reference architecture: sync engine (read-only ERP copy), ontology layer, role-based data API (also offered as MCP), admin portal"
 slide:
   eyebrow: Reference architecture

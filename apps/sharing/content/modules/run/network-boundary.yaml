@@ -5,8 +5,8 @@ title: What crosses your network line
 title_zh: 哪些数据会跨出您的网络
 layout: boundary
 minutes: 3
-origin: proposed
-confirm: true
+origin: approved
+confirm: false
 claim: "What crosses the network line in each option (local: nothing; hybrid: the document or text taken from it; cloud: documents and the business data read)"
 slide:
   eyebrow: Where it runs

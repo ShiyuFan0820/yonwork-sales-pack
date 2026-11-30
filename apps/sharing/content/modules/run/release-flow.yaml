@@ -5,8 +5,8 @@ title: From change to release
 title_zh: 从变更到上线
 layout: flow-checkpoints
 minutes: 2
-origin: proposed
-confirm: true
+origin: approved
+confirm: false
 claim: "Changes are released only after the agreed test set passes a regression run and the owner signs off; a release can be rolled back"
 slide:
   eyebrow: Reliability

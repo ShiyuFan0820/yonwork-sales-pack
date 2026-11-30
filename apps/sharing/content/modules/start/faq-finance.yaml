@@ -5,8 +5,8 @@ title: Questions from finance
 title_zh: 财务常问的问题
 layout: faq
 minutes: 3
-origin: proposed
-confirm: true
+origin: approved
+confirm: false
 claim: "Answers: a person approves before anything posts; it never posts on its own; chart of accounts and approval limits unchanged; auditors see the full trail"
 slide:
   eyebrow: Questions we often hear

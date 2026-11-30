@@ -109,7 +109,7 @@ export function loadSharing(root, lib, today = new Date().toISOString().slice(0,
     if (!have(`${m.layout}.html.js`) || !have(`${m.layout}.pptx.js`)) err(`${rel}: layout '${m.layout}' needs layouts/${m.layout}.html.js and .pptx.js`);
     if (!ORIGINS.includes(m.origin)) err(`${rel}: origin must be ${ORIGINS.join(" | ")}`);
     if ("confirm" in m && typeof m.confirm !== "boolean") err(`${rel}: confirm must be true or false`);
-    if (m.confirm && !m.claim) err(`${rel}: confirm: true needs a claim: line (what the owner ticks in Review)`);
+    if ("confirm" in m && !m.claim) err(`${rel}: confirm: true needs a claim: line (what the owner ticks in Review)`);
     for (const b of ["notes", "inputs"]) if (b in m || b in (m.slide || {}) || b in (m.zh || {})) err(`${rel}: modules may not have '${b}'`);
     if (typeof m.minutes !== "number" || m.minutes <= 0) err(`${rel}: minutes must be a positive number`);
     let zhRaw = m.zh;

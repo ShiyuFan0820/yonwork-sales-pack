@@ -5,7 +5,7 @@ title_zh: 用日常语言问您的 ERP
 layout: questions
 minutes: 1.5
 origin: extracted
-confirm: true
+confirm: false
 claim: "Staff can ask the ERP in plain language, answered only from data their role allows"
 kp: M1a
 slide:

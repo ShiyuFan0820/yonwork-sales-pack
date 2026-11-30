@@ -5,8 +5,8 @@ title: Numbers are calculated by rules and the ERP
 title_zh: 数字由规则和 ERP 计算
 layout: equation
 minutes: 2
-origin: proposed
-confirm: true
+origin: approved
+confirm: false
 claim: "Tax, totals, rates and rounding are always calculated by rules / the ERP, never by the model"
 slide:
   eyebrow: The rule for numbers

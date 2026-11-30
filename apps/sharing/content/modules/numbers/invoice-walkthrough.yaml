@@ -5,8 +5,8 @@ title: One supplier invoice, step by step
 title_zh: 一张供应商发票，逐步拆解
 layout: flow-checkpoints
 minutes: 2
-origin: proposed
-confirm: true
+origin: approved
+confirm: false
 claim: "On a supplier invoice the model only reads; matching, tax and totals come from rules and the ERP; a person approves before the ERP posts"
 slide:
   eyebrow: Who does what

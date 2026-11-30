@@ -5,7 +5,7 @@ title: Agent = Model + Harness (the equation)
 title_zh: Agent = Model + Harness（公式）
 layout: equation
 minutes: 2
-origin: proposed
+origin: approved
 slide:
   eyebrow: What makes it trustworthy
   heading: The model is the engine. The harness makes it trustworthy.

@@ -5,8 +5,8 @@ title: Checks before anything is saved
 title_zh: 保存之前的校验
 layout: checklist
 minutes: 2
-origin: proposed
-confirm: true
+origin: approved
+confirm: false
 claim: "Checks before saving: master-data validation, totals and cross-checks, duplicate detection, tolerances"
 slide:
   eyebrow: Before anything is saved

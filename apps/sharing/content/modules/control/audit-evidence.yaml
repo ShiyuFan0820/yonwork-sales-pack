@@ -5,8 +5,8 @@ title: What an auditor can see and export
 title_zh: 审计人员能看到和导出什么
 layout: audit-timeline
 minutes: 2
-origin: proposed
-confirm: true
+origin: approved
+confirm: false
 claim: "An auditor can see and export the trail"
 slide:
   eyebrow: Audit and evidence

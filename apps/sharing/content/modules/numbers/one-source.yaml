@@ -5,7 +5,7 @@ title: One source of truth
 title_zh: 唯一的数据来源
 layout: compare-2
 minutes: 2
-origin: proposed
+origin: approved
 slide:
   eyebrow: Where the numbers live
   heading: 'One source of truth: read from the ERP, not retyped'

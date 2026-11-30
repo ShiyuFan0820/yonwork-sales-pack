@@ -5,7 +5,7 @@ title: Build the foundation once, add workflows on top
 title_zh: 数据底座建一次，工作流叠加其上
 layout: foundation
 minutes: 2
-origin: proposed
+origin: approved
 slide:
   eyebrow: Why the data layer matters
   heading: Build the foundation once, add workflows on top

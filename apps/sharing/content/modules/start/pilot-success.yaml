@@ -5,8 +5,8 @@ title: What success looks like in a pilot
 title_zh: 试点成功的标准
 layout: checklist
 minutes: 2
-origin: proposed
-confirm: true
+origin: approved
+confirm: false
 claim: "Success criteria (test set, per-field accuracy target, time per item, exception rate) are agreed before the build"
 slide:
   eyebrow: Agreed before we build

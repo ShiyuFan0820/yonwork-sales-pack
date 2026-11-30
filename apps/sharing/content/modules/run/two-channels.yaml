@@ -5,7 +5,7 @@ title_zh: 两个通道，一套规则（IT）
 layout: table
 minutes: 2
 origin: extracted
-confirm: true
+confirm: false
 claim: "Two channels (cloud assistant, local AI) share one set of permissions"
 kp: T7a
 slide:

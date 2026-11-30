@@ -5,8 +5,8 @@ title: Permissions and segregation of duties
 title_zh: 权限与职责分离
 layout: permission-matrix
 minutes: 2
-origin: proposed
-confirm: true
+origin: approved
+confirm: false
 claim: "The agent can never approve its own draft (maker–checker)"
 slide:
   eyebrow: Segregation of duties

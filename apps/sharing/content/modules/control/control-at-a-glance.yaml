@@ -5,8 +5,8 @@ title: Control at a glance
 title_zh: 一眼看清管控
 layout: checklist
 minutes: 2
-origin: proposed
-confirm: true
+origin: approved
+confirm: false
 claim: "A manager can see who approves what, what is logged, what is off-limits, and can pause a workflow"
 slide:
   eyebrow: For managers

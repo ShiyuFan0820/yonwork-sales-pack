@@ -5,8 +5,8 @@ title: Audit trail, from source to posting
 title_zh: 审计记录：从原始单据到过账
 layout: audit-timeline
 minutes: 2
-origin: proposed
-confirm: true
+origin: approved
+confirm: false
 claim: "The audit trail links every step back to the source document, including who approved"
 slide:
   eyebrow: Audit trail

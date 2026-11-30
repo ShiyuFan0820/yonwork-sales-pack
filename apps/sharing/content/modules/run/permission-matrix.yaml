@@ -5,8 +5,8 @@ title: Permission matrix (illustrative)
 title_zh: 权限矩阵（示意）
 layout: permission-matrix
 minutes: 2
-origin: proposed
-confirm: true
+origin: approved
+confirm: false
 claim: "Roles can be limited to read / draft / approve per document type"
 slide:
   eyebrow: Role-based access

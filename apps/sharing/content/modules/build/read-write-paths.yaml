@@ -5,8 +5,8 @@ title: Read paths vs write paths
 title_zh: 读取路径与写入路径
 layout: compare-2
 minutes: 2
-origin: proposed
-confirm: true
+origin: approved
+confirm: false
 claim: "Writes go to the ERP as drafts through the ERP's own interface; reads are read-only"
 slide:
   eyebrow: Into your ERP

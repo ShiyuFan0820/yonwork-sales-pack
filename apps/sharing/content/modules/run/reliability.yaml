@@ -5,8 +5,8 @@ title: Reliability
 title_zh: 可靠性
 layout: checklist
 minutes: 2
-origin: proposed
-confirm: true
+origin: approved
+confirm: false
 claim: "Regression checks run on every change; workflows are versioned; there is monitoring and a fallback to a person"
 slide:
   eyebrow: Reliability

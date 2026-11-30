@@ -5,8 +5,8 @@ title: How accuracy is proven in a pilot
 title_zh: 如何在试点中证明准确性
 layout: steps-5
 minutes: 2
-origin: proposed
-confirm: true
+origin: approved
+confirm: false
 claim: "Pilot accuracy is measured field by field against agreed expected results"
 slide:
   eyebrow: Proving it on your documents

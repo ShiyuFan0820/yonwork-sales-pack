@@ -5,8 +5,8 @@ title: Questions from IT
 title_zh: IT 常问的问题
 layout: faq
 minutes: 3
-origin: proposed
-confirm: true
+origin: approved
+confirm: false
 claim: "Answers: recovery by reinstall and re-sync; reads through the data layer and drafts through the ERP's interface; no inbound ports; model changes tested against the agreed cases"
 slide:
   eyebrow: Questions we often hear

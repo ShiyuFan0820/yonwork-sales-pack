@@ -5,8 +5,8 @@ title: Security by design
 title_zh: 安全设计
 layout: cards-6
 minutes: 2
-origin: proposed
-confirm: true
+origin: approved
+confirm: false
 claim: "Deny by default, least privilege, role-based access, hashed secrets with expiry and instant revoke, no open inbound ports (outbound tunnel only), admin portal on your network only"
 slide:
   eyebrow: Security

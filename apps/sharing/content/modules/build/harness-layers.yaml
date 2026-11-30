@@ -5,8 +5,8 @@ title: Inside the harness (five layers)
 title_zh: Harness 的内部（五层）
 layout: layer-stack
 minutes: 2
-origin: proposed
-confirm: true
+origin: approved
+confirm: false
 claim: "The harness has five layers: tools, context and memory, skills and workflows, guardrails, logging"
 slide:
   eyebrow: Inside the harness

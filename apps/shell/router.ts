@@ -3,7 +3,8 @@
 //   #/quote           Quotation  (#/quote/faq, #/quote/terms)
 //   #/sharing         Sharing    (old deck-builder links #/b?v=1&… are redirected here, query kept)
 //   #/cases           Cases      (#/cases?area=finance, #/cases/<id>)
-export type Tool = "home" | "quote" | "sharing" | "cases";
+//   #/demo            Demo       (#/demo/login, #/demo/tour, #/demo/<case id>)
+export type Tool = "home" | "quote" | "sharing" | "cases" | "demo";
 export interface Route { tool: Tool; path: string[]; query: URLSearchParams; hash: string }
 
 export function parse(hash = location.hash): Route {
@@ -14,7 +15,7 @@ export function parse(hash = location.hash): Route {
   const first = parts[0] || "";
   // Old yonwork-deck-builder builder links: #/b?v=1&lang=…&s=…&m=…
   if (first === "b") return { tool: "sharing", path: [], query: q, hash: `#/sharing${qi >= 0 ? h.slice(qi) : ""}` };
-  const tool: Tool = first === "quote" || first === "sharing" || first === "cases" ? first : "home";
+  const tool: Tool = first === "quote" || first === "sharing" || first === "cases" || first === "demo" ? first : "home";
   return { tool, path: parts.slice(1), query: q, hash: hash || "#/" };
 }
 

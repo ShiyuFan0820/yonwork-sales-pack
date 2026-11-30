@@ -33,6 +33,7 @@ export function tokensCss(tokens) {
   const f = tokens.font;
   v.push(`--cjk:${f.cjk}`, `--font:${f.body}`, `--display:${f.display}`);
   for (const [k, val] of Object.entries(tokens.radius)) v.push(`--r-${k}:${val}`);
+  for (const [k, val] of Object.entries(tokens.effect || {})) v.push(`--${k}:${val}`);
   for (const [k, val] of Object.entries(tokens.motion)) v.push(`--${k === "ease" ? "ease" : "t-" + k}:${val}`);
   return `:root{${v.join(";")}}\n`;
 }

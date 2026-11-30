@@ -1,4 +1,4 @@
-// Home: three cards, nothing else (brief §5.1). Keys 1 2 3 open the tools.
+// Home: four cards that fill the first screen, nothing else (round 2 §F.1). Keys 1–4 open the tools.
 import DATA from "virtual:pack";
 import { tr, getLang } from "../../packages/ui/lang";
 import { esc } from "../../packages/ui/util";
@@ -17,8 +17,14 @@ const ART: Record<string, string> = {
   // A grid of use-case cards; one has the red play button.
   cases: [[44, 24], [124, 24], [44, 74], [124, 74]].map(([x, y]) => `<rect class="g" x="${x}" y="${y}" width="72" height="40" rx="3"/><path class="w" d="M${x + 8} ${y + 30}h34"/>`).join("")
     + '<circle class="r" cx="182" cy="96" r="11"/><path d="M178.5 90.5l9 5.5-9 5.5z" fill="#fff"/>',
+  // A playbook clipboard: steps ticked off, the current one in red, next to a screen with a cursor.
+  demo: '<rect class="o" x="44" y="20" width="70" height="96" rx="5"/><rect class="g" x="66" y="14" width="26" height="10" rx="3"/>'
+    + '<circle class="g" cx="58" cy="44" r="5"/><path class="l" d="M70 44h34"/><circle class="g" cx="58" cy="64" r="5"/><path class="l" d="M70 64h34"/>'
+    + '<circle class="r" cx="58" cy="84" r="5"/><path class="l" d="M70 84h26"/><path class="w" d="M70 100h30"/>'
+    + '<rect class="o" x="128" y="34" width="78" height="52" rx="4"/><path class="l" d="M140 50h40M140 62h52M140 74h30"/><path class="l" d="M158 86v10M146 98h24"/>'
+    + '<path d="M178 64l12 30 4-11 11-4z" fill="#fff" stroke="#9A9A9A" stroke-width="1.5" stroke-linejoin="round"/>',
 };
-const art = (k: string) => `<svg viewBox="0 0 240 135" aria-hidden="true"><rect class="p" x="24" y="14" width="192" height="107" rx="6"/>${ART[k]}</svg>`;
+const art = (k: string) => `<svg viewBox="32 8 180 116" aria-hidden="true">${ART[k]}</svg>`;
 
 export function createHome(): PackApp {
   let root: HTMLElement;

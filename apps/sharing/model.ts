@@ -83,13 +83,29 @@ export function waiting(st: State) {
 
 export function cleanClient(s: string) { return String(s || "").replace(/\s+/g, " ").trim().slice(0, 60); }
 
+/** §G.6: how much of the exported main deck each selected package actually covers. */
+export function shares(st: State) {
+  const s = selection(st), P = points(st), min = (C.site as any).min_share ?? 0.5;
+  const out: Record<string, { own: number; total: number; share: number; ok: boolean; waiting: number }> = {};
+  for (const k of st.packages) {
+    const own = s.main.filter(id => P.get(id)?.from.includes(k)).length;
+    const waiting = merge([k]).filter(p => !FRAME.includes(p.id) && p.from.includes(k) && included(p, st.depth) && !exportable(p.id)).length;
+    const share = s.main.length ? own / s.main.length : 0;
+    out[k] = { own, total: s.main.length, share, ok: share >= min, waiting };
+  }
+  const shared = s.main.filter(id => !(P.get(id)?.from || []).some(f => f !== "shared")).length;
+  return { per: out, shared, min };
+}
+
 export function deckCfg(st: State, lang: "en" | "zh", date?: string) {
   const s = selection(st), first = C.site.packages[st.packages[0]];
+  const honest = Object.values(shares(st).per).every(x => x.ok);
+  const site = C.site as any;
   const pts = points(st), sec: Record<string, string> = {};
   for (const [id, p] of pts) sec[id] = p.sec;
   for (const id of [...s.main, ...s.appendix]) if (!exportable(id)) throw new Error(`'${id}' is waiting for review and can't be exported`);
   return { lang, packages: st.packages.slice(), depth: st.depth, main: s.main, appendix: s.appendix, client: cleanClient(st.client),
-    title: first?.title, subtitle: first?.subtitle, sec, date };
+    title: honest ? first?.title : site.neutral_title, subtitle: honest ? first?.subtitle : site.neutral_subtitle, sec, date };
 }
 
 /** Package stats for the cards: slides and minutes at each depth (exportable now), and how many are waiting. */

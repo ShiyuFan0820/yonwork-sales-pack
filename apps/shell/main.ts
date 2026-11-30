@@ -14,6 +14,7 @@ const loaders: Record<Exclude<Tool, "home">, () => Promise<{ default: () => Pack
   quote: () => import("../quote/app"),
   sharing: () => import("../sharing/app"),
   cases: () => import("../cases/app"),
+  demo: () => import("../demo/app"),
 };
 
 const topbar = document.getElementById("topbar")!;

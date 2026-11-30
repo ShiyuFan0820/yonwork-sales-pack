@@ -16,7 +16,7 @@ quote:
   # never a page inside this internal pack. Default: the existing public estimator's Terms (Q3/Q4).
   terms_url: "https://chunnsshing.github.io/yonwork-estimator/#terms"
 
-# The three tools, in top-bar order. `key` is the keyboard shortcut on the home page.
+# The four tools, in top-bar order (Q11: default order kept). `key` is the keyboard shortcut on the home page.
 tools:
   - id: quote
     key: "1"
@@ -30,3 +30,7 @@ tools:
     key: "3"
     name: { en: "Cases", zh: "案例" }
     line: { en: "Browse AI use cases by area, with flows and demos", zh: "按领域浏览 AI 场景、流程与演示" }
+  - id: demo
+    key: "4"
+    name: { en: "Demo", zh: "演示" }
+    line: { en: "Sign in, learn YonWork, run a playbook live", zh: "登录、认识 YonWork、照手册现场演示" }

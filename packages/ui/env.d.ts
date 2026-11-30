@@ -17,7 +17,7 @@ declare module "virtual:pack" {
   export interface Domain { id: string; name: string; name_en: string }
   const data: {
     pack: { name: Txt; label: Txt; default_lang: "en" | "zh"; cases_public_url: string; quote_terms_url: string;
-      tools: { id: "quote" | "sharing" | "cases"; key: string; name: Txt; line: Txt }[] };
+      tools: { id: "quote" | "sharing" | "cases" | "demo"; key: string; name: Txt; line: Txt }[] };
     site: { title: string; title_en: string; bold_owner: string; domains: Domain[]; statuses: Status[] };
     cases: Case[];
     visuals: Record<string, string>;
@@ -32,7 +32,7 @@ declare module "virtual:sharing" {
   export type Depth = "core" | "detail" | "appendix";
   export type Entry = [string, Depth] | [string, Depth, string];
   export interface Module { id: string; section: string; kp: string; title: string; title_zh: string; layout: string; minutes: number;
-    origin: "extracted" | "approved" | "proposed"; confirm: boolean; claim: string; zh_status: string; exportable: boolean; stale: string[];
+    origin: "extracted" | "approved" | "proposed"; confirm: boolean; claim: string; zh_status: string; exportable: boolean; stale: string[]; facts: string[];
     slide: { en: any; zh: any } }
   export interface Pkg { key: string; name: Txt; blurb: Txt; title: Txt; subtitle: Txt; points: Entry[] }
   const content: {

@@ -121,6 +121,12 @@ packages:
       - [audit-evidence, appendix]
       - [faq-finance, appendix]
 
+# §G.6: each selected package must make up at least this share of the exported main deck (cover, agenda and
+# thank-you not counted). Below it the builder warns, and the cover uses the neutral title instead of the package's.
+min_share: 0.5
+neutral_title: { en: "AI at work, explained", zh: "一次讲清：AI 如何为企业工作" }
+neutral_subtitle: { en: "What AI can do for your business, and how it stays under control", zh: "AI 能为企业做什么，又如何做到安全可控" }
+
 # Old deck-builder links (#/b?v=1&s=<stage>&it=<0|1>&…) open the closest package (knowledge map §6).
 # Any other package that holds a module from the link is added, so the old selection is kept.
 legacy_stages: { "1": management, "2": management, "3": technical, it: technical }

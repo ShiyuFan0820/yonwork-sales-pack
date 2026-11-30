@@ -17,6 +17,13 @@ pkg:
   waiting:      { en: "waiting for review", zh: "待审阅" }
   confirm:      { en: "Changing the packages or the depth replaces your topic selection. Continue?", zh: "更改资料包或深度会替换当前的主题选择，是否继续？" }
   need_one:     { en: "Keep at least one package.", zh: "请至少保留一个资料包。" }
+  this_deck:    { en: "This deck", zh: "本演示" }
+  topics_of:    { en: "topics", zh: "主题" }
+  shared:       { en: "shared", zh: "共享" }
+  low_share:    { en: "Only {own} of {total} slides are {pkg} topics.", zh: "{total} 页中只有 {own} 页是{pkg}主题。" }
+  low_waiting:  { en: "{n} {pkg} slides are waiting for review.", zh: "还有 {n} 页{pkg}内容待审阅。" }
+  low_more:     { en: "Tick more {pkg} topics below, or switch to Detailed. The cover uses a neutral title until then.", zh: "请在下方勾选更多{pkg}主题，或切换到“详细”。在此之前封面使用中性标题。" }
+  open_review:  { en: "Open Review", zh: "打开审阅" }
 depth:
   overview:     { en: "Overview", zh: "概览" }
   overview_d:   { en: "Core slides only", zh: "只含核心页" }
@@ -42,6 +49,9 @@ topics:
   detail:       { en: "Detail", zh: "详解" }
   from:         { en: "From package", zh: "来自资料包" }
   up:           { en: "Move up", zh: "上移" }
+  menu:         { en: "More actions", zh: "更多操作" }
+  show_waiting: { en: "Show {n} waiting for review", zh: "显示 {n} 个待审阅主题" }
+  hide_waiting: { en: "Hide the {n} waiting for review", zh: "隐藏 {n} 个待审阅主题" }
   down:         { en: "Move down", zh: "下移" }
 time:
   label:        { en: "Speaking time", zh: "讲解时长" }
@@ -59,6 +69,9 @@ export:
   copied:       { en: "Link copied", zh: "链接已复制" }
   working:      { en: "Creating…", zh: "正在生成…" }
   slide:        { en: "Slide", zh: "第" }
+  larger:       { en: "Larger preview", zh: "放大预览" }
+  close:        { en: "Close", zh: "关闭" }
+  popup:        { en: "The browser blocked the new tab. Allow pop-ups for this site, or use Download HTML.", zh: "浏览器拦截了新标签页。请允许本站弹出窗口，或使用“下载 HTML”。" }
   drafts_out:   { en: "slides are waiting for review and are left out of the export.", zh: "页正在等待审阅，不会导出。" }
 recent:
   title:        { en: "Recent decks (this browser only)", zh: "最近的演示文稿（仅限此浏览器）" }
@@ -71,14 +84,31 @@ recent:
   bad_link:     { en: "That link couldn't be read; showing the default selection.", zh: "无法读取该链接，已显示默认选择。" }
   forget:       { en: "Remove", zh: "删除" }
 review:
-  title:        { en: "Review drafts", zh: "审阅草稿" }
-  intro:        { en: "Every slide that is new or makes a claim about the product. Tick the ones you approve, then copy the list and send it back. Nothing is saved from this page.", zh: "所有新内容或涉及产品说法的页面。勾选您批准的页面，复制清单发回即可。本页不会保存任何内容。" }
+  title:        { en: "Review", zh: "审阅" }
+  intro:        { en: "Every slide that is new, makes a claim about the product, or has Chinese not yet reviewed. Tick what you approve, then copy the list or download approvals.yaml and send it back. Nothing is saved from this page.", zh: "所有新内容、涉及产品说法或中文尚未审阅的页面。勾选您批准的内容，复制清单或下载 approvals.yaml 发回即可。本页不会保存任何内容。" }
   new:          { en: "New content", zh: "新内容" }
   claim:        { en: "Claim to confirm", zh: "待确认的说法" }
   packages:     { en: "Used in", zh: "用于" }
+  sources:      { en: "Sources", zh: "来源" }
+  kmap:         { en: "knowledge map", zh: "知识点地图" }
   approve:      { en: "Approve", zh: "批准" }
-  picked:       { en: "approved", zh: "项已批准" }
+  zh_ok:        { en: "Chinese reviewed", zh: "中文已审" }
+  all:          { en: "All", zh: "全部" }
+  f_package:    { en: "Package", zh: "资料包" }
+  f_section:    { en: "Section", zh: "章节" }
+  f_state:      { en: "State", zh: "状态" }
+  s_draft:      { en: "Draft", zh: "草稿" }
+  s_confirm:    { en: "To confirm", zh: "待确认" }
+  s_zh:         { en: "Chinese not reviewed", zh: "中文未审" }
+  tick_shown:   { en: "Tick all shown", zh: "勾选当前全部" }
+  tick_section: { en: "Tick section", zh: "勾选本章节" }
+  tick_package: { en: "Tick package", zh: "勾选本资料包" }
+  clear:        { en: "Clear ticks", zh: "清除勾选" }
+  picked:       { en: "ticked", zh: "项已勾选" }
+  exportable:   { en: "would become exportable", zh: "页将可导出" }
+  share:        { en: "{pkg} Overview: {a} → {b} of its own topics", zh: "{pkg}概览：自身主题 {a} → {b}" }
   copy:         { en: "Copy the list", zh: "复制清单" }
-  none:         { en: "Tick slides above to build the list.", zh: "勾选上方页面即可生成清单。" }
-  all_clear:    { en: "Nothing is waiting for review.", zh: "没有待审阅的内容。" }
-  zh_note:      { en: "Chinese text is draft until reviewed; it can be exported meanwhile.", zh: "中文在审阅前为草稿，期间仍可导出。" }
+  download:     { en: "Download approvals.yaml", zh: "下载 approvals.yaml" }
+  none:         { en: "Tick items above to build the list.", zh: "勾选上方条目即可生成清单。" }
+  all_clear:    { en: "Nothing matches these filters.", zh: "没有符合筛选条件的内容。" }
+  count:        { en: "{n} shown", zh: "显示 {n} 项" }

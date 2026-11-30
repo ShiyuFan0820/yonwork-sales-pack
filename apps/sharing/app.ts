@@ -19,7 +19,8 @@ export default function createSharing(): PackApp {
   let root: HTMLElement, builder: HTMLElement, reviewEl: HTMLElement;
   const st = M.newState();
   M.applyDefaults(st);
-  let slide = 0, last: any = null, rt = 0, booted = false, view: "builder" | "review" = "builder";
+  let slide = 0, last: any = null, rt = 0, booted = false, view: "builder" | "review" = "builder", showWaiting = false;
+  const fill = (str: string, o: Record<string, string | number>) => str.replace(/\{(\w+)\}/g, (_, k) => String(o[k] ?? ""));
   const review = createReview();
   const lang = () => getLang() as Lang;
   const t = (key: string) => { const [g, k] = key.split("."); const v = C.i18n[g]?.[k]; return v ? (lang() === "zh" ? v.zh : v.en) : key; };
@@ -35,17 +36,18 @@ export default function createSharing(): PackApp {
         <a class="btn" id="sh-review" href="#/sharing/review"><span data-t="top.review"></span> <span class="n" id="sh-nrev"></span></a></header>
       <div class="sh-grid">
         <div class="sh-left">
-          <section class="step"><h2><b>1</b><span data-t="steps.room"></span></h2><p class="hint" data-t="steps.room_hint"></p><div id="sh-pkgs" class="pkgs" role="group"></div></section>
+          <section class="step"><h2><b>1</b><span data-t="steps.room"></span></h2><p class="hint" data-t="steps.room_hint"></p><div id="sh-pkgs" class="pkgs" role="group"></div><div id="sh-honest" class="honest"></div></section>
           <section class="step"><h2><b>2</b><span data-t="steps.depth"></span></h2><div class="seg depth" id="sh-depth" role="radiogroup"></div></section>
           <section class="step"><h2><b>3</b><span data-t="steps.client"></span></h2>
             <input id="sh-client" class="field" maxlength="60" autocomplete="off" spellcheck="false">
             <p class="hint"><span data-t="client.privacy"></span> <span data-t="client.generic"></span></p></section>
-          <section class="step"><h2><b>4</b><span data-t="steps.topics"></span></h2><div id="sh-timebar" class="timebar"></div><div id="sh-topics" class="topics"></div></section>
+          <section class="step"><h2><b>4</b><span data-t="steps.topics"></span><button class="link wtoggle" id="sh-wtoggle" hidden></button></h2><div id="sh-timebar" class="timebar"></div><div id="sh-topics" class="topics"></div></section>
         </div>
         <aside class="sh-right">
           <section class="step pv"><h2><b>5</b><span data-t="steps.export"></span></h2>
             <div class="pv-frame" id="sh-frame"><iframe id="sh-pv" title="Preview" tabindex="-1"></iframe></div>
-            <div class="pv-nav"><button class="btn sm" id="sh-prev" aria-label="Previous">‹</button><span class="num" id="sh-pg"></span><span class="pgt" id="sh-pgt"></span><button class="btn sm" id="sh-next" aria-label="Next">›</button></div>
+            <div class="pv-nav"><button class="btn sm" id="sh-prev" aria-label="Previous">‹</button><span class="num" id="sh-pg"></span><span class="pgt" id="sh-pgt"></span><button class="btn sm" id="sh-big" data-t="export.larger"></button><button class="btn sm" id="sh-next" aria-label="Next">›</button></div>
+            <div class="strip" id="sh-strip"></div>
             <div class="exports">
               <button class="btn primary" id="sh-pptx" data-t="export.pptx"></button>
               <button class="btn" id="sh-html" data-t="export.html"></button>
@@ -58,6 +60,8 @@ export default function createSharing(): PackApp {
         </aside>
       </div>
       <div class="thumb" id="sh-thumb" aria-hidden="true"><iframe tabindex="-1" title=""></iframe></div>
+      <div class="modal" id="sh-modal" hidden role="dialog" aria-modal="true"><div class="m-in"><div class="m-frame" id="sh-mframe"><iframe id="sh-mpv" title="Preview" tabindex="-1"></iframe></div>
+        <div class="m-nav"><button class="btn sm" id="sh-mprev" aria-label="Previous">‹</button><span class="num" id="sh-mpg"></span><button class="btn sm" id="sh-mnext" aria-label="Next">›</button><button class="btn sm" id="sh-mclose" data-t="export.close"></button></div></div></div>
     </div>`;
     wire();
   }
@@ -84,6 +88,20 @@ export default function createSharing(): PackApp {
     $("depth").innerHTML = (["overview", "detailed"] as const).map(d =>
       `<button data-d="${d}" class="${st.depth === d ? "on" : ""}" role="radio" aria-checked="${st.depth === d}"><b>${t("depth." + d)}</b><small>${t("depth." + d + "_d")}</small></button>`).join("");
   }
+  /* §G.6: what this deck really covers, per package, with a stacked bar by section */
+  function paintHonest() {
+    const sh = M.shares(st), sel = M.selection(st), P = pts(), pk = (k: string) => C.site.packages[k].name[lang()];
+    const n = sel.main.length + M.FRAME.length;
+    const parts = st.packages.map(k => `<b class="num">${sh.per[k].own}</b> ${esc(pk(k))} ${t("pkg.topics_of")}`).concat(`<b class="num">${sh.shared}</b> ${t("pkg.shared")}`);
+    const bar = sel.main.map(id => `<i style="background:${SEC_COL[P.get(id)?.sec || C.modules[id].section]}" title="${esc(title(id))}"></i>`).join("");
+    let warn = "";
+    for (const k of st.packages) {
+      const x = sh.per[k]; if (x.ok) continue;
+      warn += `<p class="low">${esc(fill(t("pkg.low_share"), { own: x.own, total: x.total, pkg: pk(k) }))} ` +
+        (x.waiting ? `${esc(fill(t("pkg.low_waiting"), { n: x.waiting, pkg: pk(k) }))} <a href="#/sharing/review?p=${k}">${t("pkg.open_review")} →</a>` : esc(fill(t("pkg.low_more"), { pkg: pk(k) }))) + `</p>`;
+    }
+    $("honest").innerHTML = `<div class="h-line"><span>${t("pkg.this_deck")}: <b class="num">${n}</b> ${t("pkg.slides")} · ${parts.join(" · ")}</span></div><div class="h-bar">${bar}</div>${warn}`;
+  }
 
   const pts = () => M.points(st);
   function rowHtml(id: string, sec: string, P: Map<string, M.Point>) {
@@ -95,6 +113,7 @@ export default function createSharing(): PackApp {
     if (m.confirm) tags += `<span class="tg confirm" title="${esc(t("topics.confirm_tip"))}">${t("topics.confirm")}</span>`;
     if (lang() === "zh" && m.zh_status !== "reviewed") tags += `<span class="tg zh">${t("topics.zh_draft")}</span>`;
     if (m.stale.length) tags += `<span class="tg stale" title="${esc(t("topics.stale_tip"))}">${t("topics.stale")}</span>`;
+    if (st.apx.has(id) && on) tags += `<span class="tg apxt">${t("topics.in_appendix")}</span>`;
     const from = (p?.from || []).filter(f => f !== "shared").map(f => `<i title="${esc(t("topics.from"))}: ${esc(C.site.packages[f].name[lang()])}">${esc(C.site.packages[f].key)}</i>`).join("");
     const canMove = sec !== "frame";
     return `<div class="row${on ? "" : " off"}${draft ? " is-draft" : ""}" data-id="${esc(id)}" data-sec="${sec}"${canMove ? ' draggable="true"' : ""}>
@@ -102,15 +121,17 @@ export default function createSharing(): PackApp {
       <input type="checkbox" aria-label="${esc(title(id))}"${on ? " checked" : ""}${pinned || draft ? " disabled" : ""}>
       <div class="tt"><span class="nm">${esc(title(id))}</span><span class="tags">${tags}</span></div>
       <div class="r"><span class="from">${from}</span><span class="min num">${mins(m.minutes)} ${t("pkg.min")}</span>
-        ${canMove ? `<span class="mv"><button class="ic" data-mv="-1" aria-label="${esc(t("topics.up"))}" title="${esc(t("topics.up"))}">↑</button><button class="ic" data-mv="1" aria-label="${esc(t("topics.down"))}" title="${esc(t("topics.down"))}">↓</button></span>
-        <button class="apx${st.apx.has(id) ? " on" : ""}"${on ? "" : " disabled"} aria-pressed="${st.apx.has(id)}">${st.apx.has(id) ? t("topics.in_appendix") : t("topics.appendix")}</button>` : ""}</div></div>`;
+        ${canMove ? `<button class="ic dots" data-menu aria-label="${esc(t("topics.menu"))}" title="${esc(t("topics.menu"))}">⋯</button><span class="ctl"><span class="mv"><button class="ic" data-mv="-1" aria-label="${esc(t("topics.up"))}" title="${esc(t("topics.up"))}">↑</button><button class="ic" data-mv="1" aria-label="${esc(t("topics.down"))}" title="${esc(t("topics.down"))}">↓</button></span>
+        <button class="apx${st.apx.has(id) ? " on" : ""}"${on ? "" : " disabled"} aria-pressed="${st.apx.has(id)}">${st.apx.has(id) ? t("topics.in_appendix") : t("topics.appendix")}</button></span>` : ""}</div></div>`;
   }
   const openSecs: Record<string, boolean> = { frame: false };
   function paintTopics() {
     const P = pts();
+    const nWait = Object.values(st.order).flat().filter(id => !C.modules[id].exportable).length;
+    const wt = $("wtoggle"); wt.hidden = !nWait; wt.textContent = fill(t(showWaiting ? "topics.hide_waiting" : "topics.show_waiting"), { n: nWait });
     let h = "";
     for (const sec of ["frame", ...M.SECTIONS]) {
-      const ids = st.order[sec] || [];
+      const ids = (st.order[sec] || []).filter(id => showWaiting || C.modules[id].exportable);
       if (!ids.length) continue;
       const n = ids.filter(id => (st.on.has(id) && C.modules[id].exportable) || M.FRAME.includes(id)).length;
       const name = sec === "frame" ? t("topics.frame") : C.site.sections[sec][lang()];
@@ -140,6 +161,7 @@ export default function createSharing(): PackApp {
     tb.className = "timebar " + cls;
     tb.innerHTML = `<div class="lbl2">${t("time.label")} <b class="num">${mins(total)}</b> ${t("time.of")} <span class="num">${mins(target)} ${t("pkg.min")}</span> ${t("time.target")}<span class="st">${status}</span></div>
       <div class="track">${segs}<div class="target" style="left:${target / scale * 100}%"></div></div><div class="legend">${legend}</div>`;
+    paintHonest();
     const w = M.waiting(st), out = $("out");
     out.hidden = !w;
     out.textContent = w ? `${w} ${t("export.drafts_out")}` : "";
@@ -160,12 +182,61 @@ export default function createSharing(): PackApp {
       if (focus) { const i = last.plan.all.indexOf(focus); if (i >= 0) slide = i; }
       paintPg();
       $<HTMLIFrameElement>("pv").srcdoc = last.html.replace("<script>window.DECK=", `<script>location.hash="#${lang()}-${slide + 1}";window.DECK=`);
+      paintStrip();
     }, 140);
   }
+  /* thumbnail strip: the real slides, final state, in a shadow root with the deck's own CSS */
+  let stripRoot: ShadowRoot | null = null;
+  function paintStrip() {
+    if (!last) return;
+    const host = $("strip");
+    if (!stripRoot) stripRoot = host.attachShadow({ mode: "open" });
+    const doc = new DOMParser().parseFromString(last.html, "text/html");
+    const slides = Array.from(doc.querySelectorAll<HTMLElement>(`.deck[lang="${lang()}"] .slide`));
+    const css = YW.ASSETS.css.replace(/:root\{/g, ":host{").replace(/@font-face\{[^}]*\}/g, "");
+    const items = slides.map((sl, i) => {
+      sl.classList.add("active", "in"); sl.querySelector(".foot")?.remove();
+      return `${i === last.plan.appendixFrom ? '<span class="div"></span>' : ""}<button class="t${i === slide ? " cur" : ""}" data-i="${i}" title="${i + 1}. ${esc(title(last.plan.all[i]))}"><span class="sc"><div class="deck on" lang="${lang()}">${sl.outerHTML}</div></span><b>${i + 1}</b></button>`;
+    }).join("");
+    stripRoot.innerHTML = `<style>${css}
+      :host{display:block}
+      .row{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+      .t{position:relative;flex:none;width:120px;height:75px;padding:0;border:1px solid rgba(0,0,0,.08);border-radius:8px;background:#fff;overflow:hidden;cursor:pointer;box-shadow:var(--shadow-1)}
+      .t:hover{box-shadow:var(--shadow-2)} .t.cur{outline:2px solid var(--brand);outline-offset:1px}
+      .t b{position:absolute;right:4px;bottom:3px;font:600 10px var(--font);color:var(--ink3);background:#fff;border-radius:4px;padding:0 4px}
+      .sc{position:absolute;left:0;top:0;width:1280px;height:800px;transform:scale(.09375);transform-origin:top left;pointer-events:none}
+      .sc .deck{position:absolute;inset:0;display:block;font-family:var(--font);color:var(--ink);--gut:84px}
+      .sc .slide{transition:none!important;animation:none!important;visibility:visible;opacity:1}
+      .sc *{transition:none!important;animation:none!important}
+      .div{flex:none;width:2px;margin:6px 2px;background:var(--line);border-radius:2px}
+    </style><div class="row">${items}</div>`;
+    stripRoot.querySelector(".row")!.addEventListener("click", e => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>(".t"); if (b) goSlide(+b.dataset.i!);
+    });
+    stripRoot.querySelector(".t.cur")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+  function markStrip() {
+    stripRoot?.querySelectorAll<HTMLElement>(".t").forEach(b => b.classList.toggle("cur", +b.dataset.i! === slide));
+    stripRoot?.querySelector(".t.cur")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+  /* larger preview: a modal at ~90% of the window, ← → to move, Esc to close */
+  function openModal() {
+    if (!last) return;
+    const m = $("modal"); m.hidden = false;
+    $<HTMLIFrameElement>("mpv").srcdoc = last.html.replace("<script>window.DECK=", `<script>location.hash="#${lang()}-${slide + 1}";window.DECK=`);
+    fitModal(); paintMpg();
+  }
+  function fitModal() {
+    const f = $("mframe"), s = Math.min((innerWidth * 0.9) / 1280, (innerHeight * 0.9 - 60) / 800);
+    f.style.width = 1280 * s + "px"; f.style.height = 800 * s + "px"; $("mpv").style.transform = `scale(${s})`;
+  }
+  const paintMpg = () => { if (last) $("mpg").textContent = `${slide + 1} / ${last.plan.all.length} · ${title(last.plan.all[slide])}`; };
+  const closeModal = () => { $("modal").hidden = true; $<HTMLIFrameElement>("mpv").srcdoc = ""; };
   function goSlide(n: number) {
     if (!last) return;
-    slide = Math.max(0, Math.min(last.plan.all.length - 1, n)); paintPg();
+    slide = Math.max(0, Math.min(last.plan.all.length - 1, n)); paintPg(); markStrip();
     $<HTMLIFrameElement>("pv").contentWindow?.postMessage({ yw: "go", n: slide }, "*");
+    if (!$("modal").hidden) { $<HTMLIFrameElement>("mpv").contentWindow?.postMessage({ yw: "go", n: slide }, "*"); paintMpg(); }
   }
 
   function paintAll() { paintText(); paintPkgs(); $<HTMLInputElement>("client").value = st.client; paintTopics(); paintTime(); paintRecent(); refresh(); }
@@ -198,6 +269,7 @@ export default function createSharing(): PackApp {
       const id = row.dataset.id!, sec = row.dataset.sec!;
       const apx = tg.closest(".apx");
       if (apx) { if (st.apx.has(id)) st.apx.delete(id); else st.apx.add(id); st.dirty = true; paintTopics(); paintTime(); refresh(id); return; }
+      if (tg.closest("[data-menu]")) { const open = row.classList.toggle("menu"); topics.querySelectorAll(".row.menu").forEach(r => { if (r !== row) r.classList.remove("menu"); }); if (open) row.querySelector<HTMLElement>(".ctl button")?.focus(); return; }
       const mv = tg.closest<HTMLElement>("[data-mv]");
       if (mv) { move(sec, id, +mv.dataset.mv!); return; }
       if (tg.closest(".tt")) jumpTo(id);
@@ -243,10 +315,26 @@ export default function createSharing(): PackApp {
     function hideThumb() { clearTimeout(thumbT); $("thumb").classList.remove("on"); }
 
     if ("ResizeObserver" in window) new ResizeObserver(fitPreview).observe($("frame")); else addEventListener("resize", fitPreview);
+    $("wtoggle").onclick = () => { showWaiting = !showWaiting; paintTopics(); };
+    $("big").onclick = openModal;
+    $("mprev").onclick = () => goSlide(slide - 1);
+    $("mnext").onclick = () => goSlide(slide + 1);
+    $("mclose").onclick = closeModal;
+    $("modal").addEventListener("click", e => { if (e.target === $("modal")) closeModal(); });
+    addEventListener("resize", () => { if (!$("modal").hidden) fitModal(); });
     $("prev").onclick = () => goSlide(slide - 1);
     $("next").onclick = () => goSlide(slide + 1);
     $("html").onclick = () => { const c = cfg(), r = YW.assemble(c); download(new Blob([r.html], { type: "text/html" }), r.filename); remember("html", c); };
-    $("present").onclick = () => { const c = cfg(), r = YW.assemble(c); window.open(URL.createObjectURL(new Blob([r.html], { type: "text/html" })), "_blank", "noopener"); remember("present", c); };
+    // Present now: open the tab synchronously in the click (pop-up blockers allow it), then write the deck into it.
+    // No blob URL and no download attribute, so no browser can turn it into a file download.
+    $("present").onclick = () => {
+      const w = window.open("", "_blank");
+      if (!w) { toast(t("export.popup")); return; }
+      const c = cfg(), r = YW.assemble(c);
+      w.document.open(); w.document.write(r.html); w.document.close();
+      try { w.opener = null; } catch { /* ignore */ }
+      remember("present", c);
+    };
     $("pptx").onclick = async () => {
       const b = $<HTMLButtonElement>("pptx"), c = cfg(); b.disabled = true; b.textContent = t("export.working");
       try {
@@ -345,7 +433,7 @@ export default function createSharing(): PackApp {
     show(r: Route) {
       view = r.path[0] === "review" ? "review" : "builder";
       builder.hidden = view !== "builder"; reviewEl.hidden = view !== "review";
-      if (view === "review") { review.show(); return; }
+      if (view === "review") { review.show(r.query); return; }
       if (r.query.has("v")) { fromLink(r.query); history.replaceState(null, "", "#/sharing"); booted = true; paintAll(); return; }
       if (!booted) { booted = true; paintAll(); }
       else fitPreview();
@@ -353,6 +441,11 @@ export default function createSharing(): PackApp {
     lang() { if (view === "review") review.paint(); thumbCache.clear(); if (booted) paintAll(); },
     key(e: KeyboardEvent) {
       if (view !== "builder") return review.key?.(e) || false;
+      if (!$("modal").hidden) {
+        if (e.key === "Escape") { closeModal(); return true; }
+        if (e.key === "ArrowRight") { goSlide(slide + 1); return true; }
+        if (e.key === "ArrowLeft") { goSlide(slide - 1); return true; }
+      }
       if (e.key === "ArrowRight" && !(e.target as HTMLElement).closest?.("input,button,select,textarea")) { goSlide(slide + 1); return true; }
       if (e.key === "ArrowLeft" && !(e.target as HTMLElement).closest?.("input,button,select,textarea")) { goSlide(slide - 1); return true; }
       return false;

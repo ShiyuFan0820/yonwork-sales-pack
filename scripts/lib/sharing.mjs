@@ -142,6 +142,7 @@ export function loadSharing(root, lib, today = new Date().toISOString().slice(0,
       id: m.id, section: m.section, kp: m.kp || "", title: m.title, title_zh: m.title_zh || m.title, layout: m.layout, minutes: m.minutes,
       origin: m.origin, confirm: !!m.confirm, claim: m.claim || "", zh_status: m.zh == null ? "missing" : m.zh_status,
       exportable: m.origin !== "proposed" && !m.confirm,
+      facts: [...used].sort(),
       stale: [...used].filter(f => [...stale].some(s => f === s || f.startsWith(s + "."))).sort(),
       slide: { en, zh },
     };

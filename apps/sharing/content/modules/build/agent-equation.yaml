@@ -1,0 +1,27 @@
+id: agent-equation
+section: build
+kp: T1
+title: Agent = Model + Harness (the equation)
+title_zh: Agent = Model + Harness（公式）
+layout: equation
+minutes: 2
+origin: proposed
+slide:
+  eyebrow: What makes it trustworthy
+  heading: The model is the engine. The harness makes it trustworthy.
+  parts:
+  - {cap: AGENT, title: Agent, body: Does real work in your systems, tone: dark}
+  - {cap: MODEL, title: Model, body: 'Reads, writes and reasons. Everyone can use the same ones.', tone: muted}
+  - {cap: HARNESS, title: Harness, body: 'Tools, rules, memory and records around the model. This is the difference.', tone: hot}
+  ops: ['=', '+']
+  band: {tag: So the question is, text: 'Not "which model?", but "how is it managed?"'}
+zh_status: draft
+zh:
+  eyebrow: 是什么让它值得信赖
+  heading: 模型是引擎，Harness 让它值得信赖。
+  parts:
+  - {cap: AGENT, title: Agent, body: 在您的系统里做真实的工作, tone: dark}
+  - {cap: MODEL, title: Model, body: 负责读、写和推理。每家公司都能用同样的模型。, tone: muted}
+  - {cap: HARNESS, title: Harness, body: 围绕模型的工具、规则、记忆和记录，差别就在这里。, tone: hot}
+  ops: ['=', '+']
+  band: {tag: 所以要问的是, text: 不是“用哪个模型？”，而是“它是怎么被管起来的？”}

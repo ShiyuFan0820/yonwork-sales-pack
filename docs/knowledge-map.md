@@ -1,7 +1,18 @@
 # Sharing deck · knowledge map (draft for the owner, Q6 + Q8)
 
-> Status: **draft, waiting for approval.** No slides are built until this map is approved (brief §5.5.5).
-> Reply with changes, or "approved", and tick or strike the ⚑ items in §7.
+> Status: **structure approved by the owner on 30 Nov 2026 (Q6).** The ⚑ claims (Q8, §9) are not ticked yet:
+> those modules carry `confirm: true` and can't be exported until they are. New text is `origin: proposed` until
+> approved in the builder's Review view (`#/sharing/review`).
+>
+> Built as mapped, with four small implementation changes:
+> - **T4:** the data-layer slide keeps its approved text (now a layer stack); the **MCP** mention moved to T4d
+>   (`private-data-layer`, already ⚑), so T4 stays exportable.
+> - **qa** layout = the existing `faq` layout (same look); FAQ sets are `faq` (shared, unchanged) + `faq-management`,
+>   `faq-technical`, `faq-finance` (new questions only, no repeats of the shared set).
+> - **M7d cost categories** use the checklist layout with two groups (one-off / running); **soft benefits** use
+>   `cards-5`, which now sizes its grid to the number of cards.
+> - Cover titles per package are in `apps/sharing/site.yaml` (Technical reuses the old approved stage 3 title;
+>   Management and Finance titles are new; please check them). A combined deck takes the first package's title.
 
 How to read the tables:
 

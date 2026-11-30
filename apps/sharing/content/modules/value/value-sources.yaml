@@ -1,0 +1,31 @@
+id: value-sources
+section: value
+kp: M1
+title: Where the value comes from
+title_zh: 价值来自哪里
+layout: value-tree
+minutes: 2
+origin: proposed
+slide:
+  eyebrow: Where the value is
+  heading: Five places the value shows up
+  root: {title: 'One task, done by an agent', body: 'Same work, same rules. Less of it done by hand.'}
+  leaves:
+  - {title: Time back, body: 'Hours of retyping, copying and chasing go back to your team.'}
+  - {title: Fewer errors, body: 'Rules check every item, so mistakes are caught before they go out.'}
+  - {title: Faster cycles, body: 'Documents move when they arrive, not when someone is free.'}
+  - {title: Fresher information, body: "Decisions use today's numbers, not last month's report."}
+  - {title: Growth without extra headcount, body: More volume handled by the same team.}
+  band: {tag: Measure it, text: 'Each one can be counted on your own data. That is how ROI is built.'}
+zh_status: draft
+zh:
+  eyebrow: 价值在哪里
+  heading: 价值体现在五个地方
+  root: {title: 一项任务，交给智能体, body: 同样的工作、同样的规则，手工的部分更少。}
+  leaves:
+  - {title: 省下时间, body: 重复录入、复制和催办的时间还给团队。}
+  - {title: 差错更少, body: 规则逐项检查，错误在发出之前就被发现。}
+  - {title: 周期更短, body: 单据一到就处理，而不是等有人空下来。}
+  - {title: 信息更及时, body: 决策用的是今天的数字，而不是上个月的报表。}
+  - {title: 业务增长不必增加人手, body: 同一个团队处理更多业务量。}
+  band: {tag: 用数字衡量, text: 每一项都能用您自己的数据来计算，投资回报（ROI）就是这样算出来的。}

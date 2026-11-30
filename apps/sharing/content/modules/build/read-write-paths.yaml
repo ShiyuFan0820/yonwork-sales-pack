@@ -1,0 +1,33 @@
+id: read-write-paths
+section: build
+kp: T5
+title: Read paths vs write paths
+title_zh: 读取路径与写入路径
+layout: compare-2
+minutes: 2
+origin: proposed
+confirm: true
+claim: "Writes go to the ERP as drafts through the ERP's own interface; reads are read-only"
+slide:
+  eyebrow: Into your ERP
+  heading: Reading and writing take different paths
+  left:
+    cap: READING
+    title: Role-based and read-only
+    points: ["Reads only what the user's role allows", 'Through the data layer, not straight from ERP tables', Every read is logged]
+  right:
+    cap: WRITING
+    title: A draft, checked and approved
+    points: ["Prepared as a draft through the ERP's own interface", 'Checked by your rules before it is saved', 'Approved by a person, then logged']
+zh_status: draft
+zh:
+  eyebrow: 进入您的 ERP
+  heading: 读取和写入走不同的路径
+  left:
+    cap: 读取
+    title: 按角色授权，只读
+    points: [只读取该用户角色允许的内容, 通过数据层读取，不直接读 ERP 数据表, 每次读取都有记录]
+  right:
+    cap: 写入
+    title: 草稿，经检查和批准
+    points: [通过 ERP 自身的接口生成草稿, 保存之前先经过您的规则检查, 由人批准，然后记录]

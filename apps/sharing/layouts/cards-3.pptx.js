@@ -9,7 +9,7 @@ YW.P['cards-3'] = function(slide, s, ctx){
   cards.forEach(function(c, i){
     var x = 84 + i * (w + gap);
     d.card(slide, { x: x, y: y, w: w, h: h });
-    d.rect(slide, { x: x + 28, y: y + 30, w: 46, h: 46, fill: T.red_tint, radius: 14 });
+    d.rect(slide, { x: x + 28, y: y + 30, w: 46, h: 46, fill: T.red_tint, radius: 8 });
     d.text(slide, c.icon || String(i + 1), { x: x + 28, y: y + 30, w: 46, h: 46, size: 20, bold: true, color: T.red, align: 'center', valign: 'middle' });
     var th = d.height(c.title, 25, inner, true, 1.0);   // body follows its own title, like the HTML card
     d.text(slide, c.title, { x: x + 28, y: y + 94, w: inner, h: th, size: 25, bold: true, lh: 1.0 });

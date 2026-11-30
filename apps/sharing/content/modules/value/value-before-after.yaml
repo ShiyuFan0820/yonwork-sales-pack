@@ -1,0 +1,31 @@
+id: value-before-after
+section: value
+kp: M1d
+title: One supplier invoice, before and after
+title_zh: 一张供应商发票：之前与之后
+layout: before-after
+minutes: 2
+origin: proposed
+slide:
+  eyebrow: Where the time goes
+  heading: One supplier invoice, before and after
+  lede: 'The work moves from typing to deciding. Your own numbers come from the pilot.'
+  caps: {before: Today, after: With an agent}
+  rows:
+  - {label: It arrives, before: Someone opens the email and saves the file, after: The agent picks it up from the inbox}
+  - {label: Reading, before: Every field is retyped into the ERP, after: 'Fields are read and filled in as a draft'}
+  - {label: Checking, before: 'Spot checks, when there is time', after: Every line checked against the order and master data}
+  - {label: Problems, before: 'Found at month-end, or by the supplier', after: 'Flagged at once, with the reason'}
+  - {label: The person's job, before: Typing and chasing, after: Checking and deciding}
+zh_status: draft
+zh:
+  eyebrow: 时间花在哪里
+  heading: 一张供应商发票：之前与之后
+  lede: 工作从录入转向判断。具体数字在试点中用您的数据得出。
+  caps: {before: 现在, after: 有了智能体}
+  rows:
+  - {label: 收到单据, before: 有人打开邮件，保存附件, after: 智能体从邮箱中自动取件}
+  - {label: 读取, before: 每个字段都要重新录入 ERP, after: 字段自动读取，填成草稿}
+  - {label: 检查, before: 有空时抽查, after: 每一行都与订单和主数据核对}
+  - {label: 发现问题, before: 到月底才发现，或由供应商指出, after: 当场标出，并说明原因}
+  - {label: 员工的工作, before: 录入和催办, after: 检查和决定}

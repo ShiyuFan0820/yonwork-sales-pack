@@ -1,0 +1,33 @@
+id: one-source
+section: numbers
+kp: F3
+title: One source of truth
+title_zh: 唯一的数据来源
+layout: compare-2
+minutes: 2
+origin: proposed
+slide:
+  eyebrow: Where the numbers live
+  heading: 'One source of truth: read from the ERP, not retyped'
+  left:
+    cap: SYNCED
+    title: Read from your ERP
+    points: ['Customers, suppliers, items and open orders', 'Kept current on a schedule, never retyped']
+  right:
+    cap: STATIC
+    title: Kept in one place
+    points: ['Rates, tolerances and approval limits', 'Changed once in a settings screen, used everywhere']
+  question: 'No second copy in a spreadsheet: every number has one home.'
+zh_status: draft
+zh:
+  eyebrow: 数字存放在哪里
+  heading: 唯一的数据来源：从 ERP 读取，而不是重新录入
+  left:
+    cap: 同步数据
+    title: 从您的 ERP 读取
+    points: [客户、供应商、物料和未结订单, 按计划保持更新，从不重新录入]
+  right:
+    cap: 静态数据
+    title: 集中在一处维护
+    points: [费率、容差和审批限额, 在设置页面改一次，处处生效]
+  question: 不在表格里另存一份：每个数字只有一个出处。

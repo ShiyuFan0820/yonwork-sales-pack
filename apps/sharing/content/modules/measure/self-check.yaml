@@ -1,0 +1,19 @@
+id: self-check
+section: measure
+kp: M8d
+title: Signs of a good first task (interactive)
+title_zh: 好的第一项任务有哪些特征（互动）
+layout: self-check
+minutes: 3
+origin: proposed
+slide:
+  eyebrow: Your turn
+  heading: Signs of a good first task
+  lines: ['It happens often, every day or every week', 'It is repetitive: the same steps each time', 'It follows rules you could write down', 'You can measure it: items, time, errors', The data it needs is already in your ERP]
+  banner: {threshold: 3, title: That is a strong first project., body: Three or more ticks usually means it can be proven in a short pilot.}
+zh_status: draft
+zh:
+  eyebrow: 轮到您了
+  heading: 好的第一项任务有这些特征
+  lines: [经常发生：每天或每周都有, 重复：每次步骤都一样, 有规则：规则可以写下来, 可衡量：件数、时间、差错, 所需数据已经在您的 ERP 里]
+  banner: {threshold: 3, title: 这是一个很好的第一个项目。, body: 勾选三项或以上，通常就能在短期试点中验证。}

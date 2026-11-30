@@ -1,42 +1,54 @@
-# Builder UI strings (EN / 中文). The deck's own words live in content/; this file is only the builder.
+# Sharing builder UI strings (EN / 中文). The deck's own words live in content/ and site.yaml.
 top:
-  back:         { en: "Back", zh: "返回" }
-  title:        { en: "Deck builder", zh: "演示文稿生成" }
-  sub:          { en: "Client-ready decks on how enterprise AI works", zh: "为客户生成讲解企业 AI 原理的演示文稿" }
+  title:        { en: "Sharing", zh: "分享" }
+  sub:          { en: "Build the client's sharing deck as PowerPoint or HTML", zh: "生成客户分享演示文稿（PowerPoint / HTML）" }
+  review:       { en: "Review drafts", zh: "审阅草稿" }
+  builder:      { en: "Back to the builder", zh: "返回生成器" }
 steps:
   room:         { en: "Who's in the room", zh: "听众是谁" }
-  client:       { en: "Client name", zh: "客户名称" }
+  room_hint:    { en: "Pick one package, or combine them (e.g. Management + Finance for a CFO meeting).", zh: "选择一个资料包，或组合多个（例如管理层 + 财务，适合与 CFO 会面）。" }
+  depth:        { en: "Depth", zh: "深度" }
+  client:       { en: "Client name (optional)", zh: "客户名称（可选）" }
   topics:       { en: "Topics", zh: "主题" }
   export:       { en: "Preview and export", zh: "预览与导出" }
-stage:
-  label:        { en: "Stage", zh: "阶段" }
-  with_it:      { en: "with IT", zh: "含 IT" }
-  it:           { en: "IT in the room", zh: "有 IT 参会" }
-  it_hint:      { en: "Adds the architecture and security slides", zh: "加入架构与安全相关页面" }
+pkg:
+  slides:       { en: "slides", zh: "页" }
   min:          { en: "min", zh: "分钟" }
-  confirm:      { en: "Switching stage replaces your current topic selection. Continue?", zh: "切换听众类型会替换当前已选主题，是否继续？" }
+  waiting:      { en: "waiting for review", zh: "待审阅" }
+  confirm:      { en: "Changing the packages or the depth replaces your topic selection. Continue?", zh: "更改资料包或深度会替换当前的主题选择，是否继续？" }
+  need_one:     { en: "Keep at least one package.", zh: "请至少保留一个资料包。" }
+depth:
+  overview:     { en: "Overview", zh: "概览" }
+  overview_d:   { en: "Core slides only", zh: "只含核心页" }
+  detailed:     { en: "Detailed", zh: "详细" }
+  detailed_d:   { en: "Core + detail slides", zh: "核心页 + 详解页" }
 client:
   placeholder:  { en: "e.g. Acme Trading", zh: "例如：Acme Trading" }
   privacy:      { en: "Nothing you type leaves this browser.", zh: "您输入的内容不会离开此浏览器。" }
-  required:     { en: "Enter the client name to export.", zh: "请输入客户名称后再导出。" }
+  generic:      { en: "Left blank, the deck is generic: “Prepared by Yonyou Singapore”.", zh: "留空则生成通用版：“由 Yonyou Singapore 准备”。" }
 topics:
   frame:        { en: "Opening and close", zh: "开场与结尾" }
   appendix:     { en: "Move to appendix", zh: "移到附录" }
   in_appendix:  { en: "Appendix", zh: "附录" }
   draft:        { en: "Draft", zh: "草稿" }
-  draft_tip:    { en: "New content, waiting for approval. It can't be exported yet.", zh: "新内容，待审批，暂不能导出。" }
+  draft_tip:    { en: "New content, waiting for the owner's approval in Review. It can't be exported yet.", zh: "新内容，等待负责人在“审阅”中批准，暂不能导出。" }
+  confirm:      { en: "To confirm", zh: "待确认" }
+  confirm_tip:  { en: "A claim about the product, waiting for the owner to confirm it. It can't be exported yet.", zh: "关于产品的说法，等待负责人确认，暂不能导出。" }
   zh_draft:     { en: "Chinese pending review", zh: "中文待审" }
   stale:        { en: "Check before use", zh: "使用前请核对" }
   stale_tip:    { en: "A fact on this slide is past its review date.", zh: "此页中有数据已过核对日期。" }
-  it:           { en: "IT", zh: "IT" }
   pinned:       { en: "Always included", zh: "固定包含" }
   drag:         { en: "Drag to reorder", zh: "拖动以调整顺序" }
+  detail:       { en: "Detail", zh: "详解" }
+  from:         { en: "From package", zh: "来自资料包" }
+  up:           { en: "Move up", zh: "上移" }
+  down:         { en: "Move down", zh: "下移" }
 time:
+  label:        { en: "Speaking time", zh: "讲解时长" }
+  of:           { en: "of", zh: "/" }
   target:       { en: "planned", zh: "计划" }
   ok:           { en: "On time", zh: "时间合适" }
   under:        { en: "Room to spare", zh: "时间宽裕" }
-  label:        { en: "Speaking time", zh: "讲解时长" }
-  of:           { en: "of", zh: "/" }
   over:         { en: "Over the planned length", zh: "超出计划时长" }
 export:
   pptx:         { en: "Download PowerPoint (.pptx)", zh: "下载 PowerPoint (.pptx)" }
@@ -47,12 +59,26 @@ export:
   copied:       { en: "Link copied", zh: "链接已复制" }
   working:      { en: "Creating…", zh: "正在生成…" }
   slide:        { en: "Slide", zh: "第" }
+  drafts_out:   { en: "slides are waiting for review and are left out of the export.", zh: "页正在等待审阅，不会导出。" }
 recent:
   title:        { en: "Recent decks (this browser only)", zh: "最近的演示文稿（仅限此浏览器）" }
   empty:        { en: "Decks you export appear here.", zh: "导出的演示文稿会显示在这里。" }
   open:         { en: "Open", zh: "打开" }
   clear:        { en: "Clear", zh: "清除" }
-  stage_n:      { en: "Stage", zh: "阶段" }
+  generic:      { en: "Generic deck", zh: "通用版" }
   restored:     { en: "Opened the shared selection", zh: "已打开共享的选择" }
+  legacy:       { en: "Opened an older deck-builder link: same topics, now in packages", zh: "已打开旧版生成器链接：主题相同，现按资料包组织" }
   bad_link:     { en: "That link couldn't be read; showing the default selection.", zh: "无法读取该链接，已显示默认选择。" }
   forget:       { en: "Remove", zh: "删除" }
+review:
+  title:        { en: "Review drafts", zh: "审阅草稿" }
+  intro:        { en: "Every slide that is new or makes a claim about the product. Tick the ones you approve, then copy the list and send it back. Nothing is saved from this page.", zh: "所有新内容或涉及产品说法的页面。勾选您批准的页面，复制清单发回即可。本页不会保存任何内容。" }
+  new:          { en: "New content", zh: "新内容" }
+  claim:        { en: "Claim to confirm", zh: "待确认的说法" }
+  packages:     { en: "Used in", zh: "用于" }
+  approve:      { en: "Approve", zh: "批准" }
+  picked:       { en: "approved", zh: "项已批准" }
+  copy:         { en: "Copy the list", zh: "复制清单" }
+  none:         { en: "Tick slides above to build the list.", zh: "勾选上方页面即可生成清单。" }
+  all_clear:    { en: "Nothing is waiting for review.", zh: "没有待审阅的内容。" }
+  zh_note:      { en: "Chinese text is draft until reviewed; it can be exported meanwhile.", zh: "中文在审阅前为草稿，期间仍可导出。" }

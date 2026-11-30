@@ -9,7 +9,10 @@
     "typecheck": "tsc -p .",
     "sync:cases": "node scripts/sync-cases.mjs",
     "shots": "node scripts/screenshot.mjs",
-    "check:quote": "node scripts/compare-quote.mjs"
+    "check:quote": "node scripts/compare-quote.mjs",
+    "shots:deck": "node scripts/deck-shots.mjs",
+    "check:pptx": "node scripts/export-decks.mjs --all && .venv/bin/python scripts/check_pptx.py",
+    "test:sharing": "node scripts/test-sharing.mjs"
   },
   "type": "module",
   "devDependencies": {
@@ -17,6 +20,7 @@
     "@fontsource/rubik": "^5.3.0",
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^26.6.11",
+    "esbuild": "^0.25.12",
     "js-yaml": "^5.5.0",
     "playwright": "^1.65.1",
     "typescript": "^7.0.2",

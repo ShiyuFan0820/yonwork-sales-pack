@@ -7,7 +7,7 @@ YW.P.thanks = function(slide, s, ctx){
   links.forEach(function(l, i){
     var x = x0 + i * (w + gap);
     d.card(slide, { x: x, y: y, w: w, h: h });
-    d.rect(slide, { x: x + 22, y: y + 22, w: 150, h: 150, fill: 'FFFFFF', line: 'E3E3E8', radius: 14 });
+    d.rect(slide, { x: x + 22, y: y + 22, w: 150, h: 150, fill: 'FFFFFF', line: 'E5E5E5', radius: 8 });
     d.image(slide, YW.qrImage(l.url), { x: x + 30, y: y + 30, w: 134, h: 134 });
     var tx = x + 194, tw = w - 194 - 22;
     var lh = d.height(l.label, 24, tw, true, 1.0);

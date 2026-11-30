@@ -1,23 +1,15 @@
-# CLAUDE.md
+# CLAUDE.md · Sharing (inside the YonWork Sales Pack)
 
-This repo is the **YonWork Deck Builder**, one of three tools in the YonWork Starter Pack
-(scenario library · deck builder · AI estimator). Read `HANDOFF.md` fully before any work.
+This folder was the YonWork Deck Builder (imported with history). It is now the **Sharing** tool of the Sales Pack.
+`HANDOFF.md` and `README.md` here describe the original stand-alone builder: read them for background and its rules,
+but the build, scripts and structure below replace theirs. The pack's brief and `docs/knowledge-map.md` win where they differ.
 
-Most important rules:
-- **Scope:** decks explain technical + theory only. No pricing (that's the estimator), no scenarios
-  (that's the library), no speaker notes, no grant content. The only user input is the client name.
-- **Public repo, public site.** No client names, people, client figures, emails or phone numbers
-  anywhere: content, commit messages, file names, tests. Use "Acme Trading" for tests.
-- The denylist is `raw/denylist.txt` (gitignored). Never commit it or repeat its terms.
-- `raw/` holds the original client decks for reference only. Strip anything you take from them (HANDOFF §10).
-- Model names, hardware, policies and statistics live in `content/facts.yaml` with source and review date.
-  No prices anywhere in this repo.
-- Every module has EN (`slide:`) and ZH (`zh:`) with identical shape. New Chinese text is `zh_status: draft`.
-  Harness, Prompt engineering, Context engineering and Harness engineering stay in English in Chinese text.
-- Every layout has two renderers: HTML and PPTX (PptxGenJS, native editable shapes, not images).
-- Never invent figures or claim anything is deployed or measured. New content is `origin: proposed` until approved.
-- Don't edit `yonyou-ai-cases` or `yonwork-estimator`. Propose changes in `docs/integration.md`.
-- No CDN, external requests or analytics. The HTML export is one self-contained offline file.
-- Before every push: `python scripts/build.py --strict` (0 errors, 0 warnings), `python scripts/screenshot.py`
-  and `python scripts/check_pptx.py`, then look at the screenshots of every changed layout in EN and ZH.
-- Show the user a local preview before pushing to `main`: Pages goes live about a minute after a push.
+- Content: `site.yaml` (sections, shared core, **packages**, deck labels), `content/modules/<section>/<id>.yaml`,
+  `content/facts.yaml`. Packages and knowledge points live only there: adding a package needs no code.
+- Layouts: `layouts/<name>.html.js` + `layouts/<name>.pptx.js` (plain JS on the global `YW`, one data shape, native
+  editable PPTX shapes). Deck runtime: `runtime/deck.ts`, `runtime/motion.ts`, `runtime/scenes.ts`, `runtime/deck.css`.
+- Builder UI: `app.ts` (packages → depth → optional client → topics → preview/export), `model.ts`, `review.ts`.
+- Rules that still apply: no client data, no prices, no cases or industries in a deck, no invented figures, EN/ZH with
+  the same shape (`zh_status: draft`), facts with review dates, `origin: proposed` and `confirm: true` modules never
+  export, nothing in an exported deck points into the internal pack, no network requests.
+- Checks (pack root): `npm run build -- --strict`, `npm run test:sharing`, `npm run check:pptx`, `npm run shots:deck`.

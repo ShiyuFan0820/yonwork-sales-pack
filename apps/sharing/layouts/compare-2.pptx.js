@@ -12,7 +12,7 @@ YW.P['compare-2'] = function(slide, s, ctx){
     if (c.title) { d.text(slide, c.title, { x: x + 26, y: yy, w: iw, h: th - 10, size: 24, bold: true, lh: 1 }); }
     yy += th;
     d.list(slide, c.points, { x: x + 26, y: yy, w: iw, size: 16.5, kind: i ? 'yes' : '' }); yy += lh;
-    if (c.note) { d.line(slide, x + 26, yy + 12, x + w - 26, yy + 12, { color: 'E3E3E8', w: 1 }); d.text(slide, c.note, { x: x + 26, y: yy + 24, w: iw, h: nh - 28, size: 15, bold: true, color: T.ink2, lh: 1.1 }); }
+    if (c.note) { d.line(slide, x + 26, yy + 12, x + w - 26, yy + 12, { color: 'E5E5E5', w: 1 }); d.text(slide, c.note, { x: x + 26, y: yy + 24, w: iw, h: nh - 28, size: 15, bold: true, color: T.ink2, lh: 1.1 }); }
   });
   if (s.question) d.qband(slide, s.question, y + h + 20);
 };

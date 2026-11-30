@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 declare module "*.css";
 declare module "virtual:tokens.css";
 declare module "*.png" { const url: string; export default url; }
@@ -23,4 +24,28 @@ declare module "virtual:pack" {
     workflows: Workflow[];
   };
   export default data;
+}
+
+declare module "*?raw" { const src: string; export default src; }
+declare module "virtual:sharing" {
+  export type Txt = { en: string; zh: string };
+  export type Depth = "core" | "detail" | "appendix";
+  export type Entry = [string, Depth] | [string, Depth, string];
+  export interface Module { id: string; section: string; kp: string; title: string; title_zh: string; layout: string; minutes: number;
+    origin: "extracted" | "approved" | "proposed"; confirm: boolean; claim: string; zh_status: string; exportable: boolean; stale: string[];
+    slide: { en: any; zh: any } }
+  export interface Pkg { key: string; name: Txt; blurb: Txt; title: Txt; subtitle: Txt; points: Entry[] }
+  const content: {
+    version: string; built: string; contentHash: string; order: string[];
+    site: { org: Txt; sections: Record<string, Txt & { summary: Txt }>; shared: Entry[]; packages: Record<string, Pkg>;
+      legacy_stages: Record<string, string>; deck_labels: Record<string, Txt> };
+    i18n: Record<string, Record<string, Txt>>;
+    modules: Record<string, Module>;
+    links: Record<string, string>;
+  };
+  export default content;
+}
+declare module "virtual:deck-assets" {
+  const assets: { css: string; js: string; logo: string; tokens: any };
+  export default assets;
 }

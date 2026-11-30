@@ -35,7 +35,8 @@
                          : (+m[3]) + ' ' + MONTHS[+m[2] - 1] + ' ' + m[1];
   };
   YW.fileName = function(cfg, ext, langSuffix){
-    return (cfg.date || YW.today()) + '_' + YW.fileSafe(cfg.client) + '_YonWork_AI' +
+    var c = YW.cleanClient(cfg.client);
+    return (cfg.date || YW.today()) + (c ? '_' + YW.fileSafe(c) : '') + '_YonWork_AI' +
       (langSuffix ? '_' + String(cfg.lang || 'en').toUpperCase() : '') + '.' + ext;
   };
 
@@ -45,7 +46,7 @@
     var n = q.getModuleCount(), m = 2, d = '';
     for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) d += 'M' + (c + m) + ' ' + (r + m) + 'h1v1h-1z';
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + (n + 2 * m) + ' ' + (n + 2 * m) +
-      '" shape-rendering="crispEdges" role="img" aria-label="QR code"><path fill="#1C1C1E" d="' + d + '"/></svg>';
+      '" shape-rendering="crispEdges" role="img" aria-label="QR code"><path fill="#2D2D2D" d="' + d + '"/></svg>';
   };
 
   /* ── deck plan: which modules, in which order ── */
@@ -63,11 +64,13 @@
     return o;
   };
 
-  YW.agendaRows = function(plan, lang){
+  /* the section a module sits in for this deck (a package may move it: site.yaml [id, depth, section]) */
+  YW.secOf = function(id, cfg){ return ((cfg || {}).sec || {})[id] || YW.CONTENT.modules[id].section; };
+  YW.agendaRows = function(plan, lang, cfg){
     var C = YW.CONTENT, rows = [];
     Object.keys(C.site.sections).forEach(function(sec){
       var mins = 0, any = false;
-      plan.main.forEach(function(id){ var m = C.modules[id]; if (m.section === sec) { any = true; mins += m.minutes || 0; } });
+      plan.main.forEach(function(id){ var m = C.modules[id]; if (YW.secOf(id, cfg) === sec) { any = true; mins += m.minutes || 0; } });
       if (!any) return;
       var S = C.site.sections[sec], whole = Math.max(1, Math.round(mins));
       rows.push({ id: sec, name: S[lang] || S.en, summary: (S.summary || {})[lang] || (S.summary || {}).en || '', minutes: whole,
@@ -83,13 +86,20 @@
     if (v && typeof v === 'object') { var o = {}; for (var k in v) o[k] = fill(v[k], vars); return o; }
     return v;
   }
+  YW.org = function(lang){ return (YW.CONTENT.site.org || {})[lang] || 'Yonyou Singapore'; };
+  /* "Acme Trading × Yonyou Singapore", or "Prepared by Yonyou Singapore" when the client name is blank (Q7) */
+  YW.byline = function(cfg, lang){
+    var c = YW.cleanClient(cfg.client);
+    return c ? c + ' × ' + YW.org(lang) : YW.labels(lang).prepared;
+  };
   YW.slideData = function(id, lang, cfg){
-    var C = YW.CONTENT, m = C.modules[id], P = C.site.presets[cfg.stage] || {};
+    var C = YW.CONTENT, m = C.modules[id];
     var data = m.slide[lang] || m.slide.en;
     return fill(data, {
-      client: YW.cleanClient(cfg.client) || 'Client',
-      'preset.title': (P.title || {})[lang] || '',
-      'preset.subtitle': (P.subtitle || {})[lang] || ''
+      client: YW.cleanClient(cfg.client) || YW.org(lang),
+      byline: YW.byline(cfg, lang),
+      'preset.title': (cfg.title || {})[lang] || '',
+      'preset.subtitle': (cfg.subtitle || {})[lang] || ''
     });
   };
   YW.title = function(id, lang){ var m = YW.CONTENT.modules[id]; return (lang === 'zh' && m.title_zh) || m.title; };
@@ -100,10 +110,10 @@
     if (fn) out = fn(s, ctx);
     else out = { cls: 'l-pending', html: YW.eyebrow(s.eyebrow, 0) + YW.head(s.heading || m.title, 1) +
                  '<div class="box">Layout “' + esc(m.layout) + '” arrives in a later milestone.</div>' };
-    var org = (YW.CONTENT.site.brand.org || {})[lang] || 'Yonyou Singapore';
+    var org = YW.org(lang), c = YW.cleanClient(cfg.client);
     return '<section class="slide l-' + esc(m.layout) + (out.cls ? ' ' + out.cls : '') + '" data-id="' + esc(id) + '"' +
       (out.scene ? ' data-scene="' + esc(out.scene) + '"' : '') + '>' + out.html +
-      '<div class="foot"><span class="who">' + esc(YW.cleanClient(cfg.client) || 'Client') + ' × ' + esc(org) + '</span>' +
+      '<div class="foot"><span class="who">' + (c ? esc(c) + ' × ' : '') + esc(org) + '</span>' +
       (isApx ? '<span class="apx">' + YW.UI_DECK[lang].appendix + '</span>' : '') +
       '<img src="' + ctx.logo + '" alt="">' +
       '<span class="pg">' + (i + 1) + ' / ' + total + '</span></div></section>';
@@ -112,31 +122,32 @@
   /* ── the whole deck ── */
   YW.assemble = function(cfg){
     var C = YW.CONTENT, A = YW.ASSETS;
-    cfg = Object.assign({ lang: 'en', stage: 1, it: false, main: [], appendix: [], client: '', date: YW.today() }, cfg);
+    cfg = Object.assign({ lang: 'en', packages: [], depth: 'overview', main: [], appendix: [], client: '', date: YW.today() }, cfg);
     var plan = YW.plan(cfg), total = plan.all.length;
     var decks = '', titles = {}, missing = [];
     plan.all.forEach(function(id){ var l = C.modules[id].layout; if (!YW.L[l] && missing.indexOf(l) < 0) missing.push(l); });
     LANGS.forEach(function(lang){
-      var ctx = { lang: lang, labels: YW.labels(lang), logo: A.logo, date: YW.dateStr(cfg.date, lang), agenda: YW.agendaRows(plan, lang),
-                  client: YW.cleanClient(cfg.client), stage: cfg.stage };
+      var ctx = { lang: lang, labels: YW.labels(lang), logo: A.logo, date: YW.dateStr(cfg.date, lang), agenda: YW.agendaRows(plan, lang, cfg),
+                  client: YW.cleanClient(cfg.client) };
       titles[lang] = plan.all.map(function(id){ return esc(YW.title(id, lang)); });
       decks += '<div class="deck" lang="' + lang + '">' + plan.all.map(function(id, i){
         return renderSlide(id, i, total, i >= plan.appendixFrom, lang, cfg, ctx);
       }).join('') + '</div>';
     });
-    var hashCfg = { v: C.version, lang: cfg.lang, s: cfg.stage, it: !!cfg.it, m: plan.main, a: plan.appendix };
+    var hashCfg = { v: C.version, lang: cfg.lang, p: cfg.packages, d: cfg.depth, m: plan.main, a: plan.appendix };
     var hash = YW.fnv(JSON.stringify(hashCfg) + '|' + C.contentHash);
-    var DECK = { lang: cfg.lang, n: total, appendixFrom: plan.appendixFrom < total ? plan.appendixFrom : -1, titles: titles, ui: YW.UI_DECK };
+    var DECK = { lang: cfg.lang, n: total, appendixFrom: plan.appendixFrom < total ? plan.appendixFrom : -1, titles: titles, ui: YW.UI_DECK, still: !!cfg.still };
     var js = function(o){ return JSON.stringify(o).replace(/</g, '\\u003c').replace(new RegExp('[\\u2028\\u2029]', 'g'), function(c){ return '\\u' + c.charCodeAt(0).toString(16); }); };
-    var client = YW.cleanClient(cfg.client) || 'Client';
-    var html = '<!DOCTYPE html>\n<html class="yw-deck" lang="' + (cfg.lang === 'zh' ? 'zh-Hans' : 'en') + '"><head><meta charset="utf-8">' +
+    var client = YW.cleanClient(cfg.client);
+    var html = '<!DOCTYPE html>\n<html class="yw-deck' + (cfg.still ? ' still' : '') + '" lang="' + (cfg.lang === 'zh' ? 'zh-Hans' : 'en') + '"><head><meta charset="utf-8">' +
       '<meta name="viewport" content="width=device-width,initial-scale=1">' +
-      '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'">' +
-      '<meta name="generator" content="yonwork-deck-builder v' + esc(C.version) + ' · ' + hash + '">' +
-      '<title>' + esc(client) + ' × Yonyou Singapore · YonWork AI</title>' +
+      '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; font-src data:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'">' +
+      '<meta name="robots" content="noindex">' +
+      '<meta name="generator" content="YonWork deck v' + esc(C.version) + ' · ' + hash + '">' +
+      '<title>' + (client ? esc(client) + ' × ' : '') + 'Yonyou Singapore · YonWork AI</title>' +
       '<style>' + A.css + '</style></head><body>' +
       '<div id="fit"><div id="stage">' + decks + '</div></div>' +
-      '<div id="bar"><div id="barfill"></div></div><div id="scrim"></div><div id="idx" class="pane" role="dialog"></div>' +
+      '<div id="bar"><div id="barfill"></div></div><div id="ov" role="dialog" aria-modal="true"></div>' +
       '<script>window.DECK=' + js(DECK) + ';</script>' +
       '<script>' + (A.scenes || '') + '</script>' +
       '<script>' + A.js + '</script></body></html>';

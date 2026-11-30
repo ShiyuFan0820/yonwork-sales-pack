@@ -1,0 +1,27 @@
+id: faq-finance
+section: start
+kp: F10b
+title: Questions from finance
+title_zh: 财务常问的问题
+layout: faq
+minutes: 3
+origin: proposed
+confirm: true
+claim: "Answers: a person approves before anything posts; it never posts on its own; chart of accounts and approval limits unchanged; auditors see the full trail"
+slide:
+  eyebrow: Questions we often hear
+  heading: Questions from finance
+  items:
+  - {q: Who is accountable for a wrong number?, a: "Your team approves before anything posts, and the trail shows each value's source."}
+  - {q: Can it post to the ledger on its own?, a: 'No. It prepares drafts, a person approves, and the ERP posts.'}
+  - {q: Does it change our accounts or approval limits?, a: It works within the chart of accounts and limits you already have.}
+  - {q: What can our auditors see?, a: 'The full trail for each document: source, checks, approval and posting.'}
+zh_status: draft
+zh:
+  eyebrow: 我们常听到的问题
+  heading: 财务常问的问题
+  items:
+  - {q: 数字错了由谁负责？, a: 任何过账之前都由您的团队批准，记录会显示每个数值的来源。}
+  - {q: 它能自己过账吗？, a: 不能。它只准备草稿，由人批准，再由 ERP 过账。}
+  - {q: 会改变我们的科目或审批限额吗？, a: 不会。它在您现有的会计科目和限额之内工作。}
+  - {q: 审计人员能看到什么？, a: 每张单据的完整记录：来源、校验、批准和过账。}

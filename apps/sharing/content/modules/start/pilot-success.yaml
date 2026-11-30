@@ -1,0 +1,29 @@
+id: pilot-success
+section: start
+kp: M9
+title: What success looks like in a pilot
+title_zh: 试点成功的标准
+layout: checklist
+minutes: 2
+origin: proposed
+confirm: true
+claim: "Success criteria (test set, per-field accuracy target, time per item, exception rate) are agreed before the build"
+slide:
+  eyebrow: Agreed before we build
+  heading: What success looks like in a pilot
+  items:
+  - {title: The test set, body: 'Sample documents, with the expected result for each one.'}
+  - {title: An accuracy target per field, body: 'For each field, how many must be right to pass.'}
+  - {title: Time per item, body: 'How long a person spends on one item, before and after.'}
+  - {title: The exception rate, body: 'How many items go to a person, and for what reasons.'}
+  - {title: Who signs off, body: The person on your side who says it passed.}
+zh_status: draft
+zh:
+  eyebrow: 在搭建之前约定
+  heading: 试点成功的标准
+  items:
+  - {title: 测试集, body: 一批样本单据，每份都附有预期结果。}
+  - {title: 每个字段的准确率目标, body: 每个字段要对多少才算通过。}
+  - {title: 每件耗时, body: 处理一件所需的人工时间，之前与之后。}
+  - {title: 例外比例, body: 多少件需要转给人处理，原因是什么。}
+  - {title: 谁来签字确认, body: 由您这边的负责人确认是否通过。}

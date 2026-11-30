@@ -1,0 +1,27 @@
+id: faq-technical
+section: start
+kp: T11a
+title: Questions from IT
+title_zh: IT 常问的问题
+layout: faq
+minutes: 3
+origin: proposed
+confirm: true
+claim: "Answers: recovery by reinstall and re-sync; reads through the data layer and drafts through the ERP's interface; no inbound ports; model changes tested against the agreed cases"
+slide:
+  eyebrow: Questions we often hear
+  heading: Questions from IT
+  items:
+  - {q: What if the server fails?, a: 'Nothing is lost: the ERP still holds everything, so recovery is a reinstall and re-sync.'}
+  - {q: How does it connect to our ERP?, a: "It reads through the data layer and writes drafts through the ERP's own interface."}
+  - {q: Do we need to open firewall ports?, a: 'No. Cloud access uses an outbound encrypted tunnel.'}
+  - {q: How are model changes handled?, a: A new model runs against the agreed test cases before it is released.}
+zh_status: draft
+zh:
+  eyebrow: 我们常听到的问题
+  heading: IT 常问的问题
+  items:
+  - {q: 服务器出故障怎么办？, a: 不会丢失数据：ERP 仍保存着一切，恢复只需重装并重新同步。}
+  - {q: 它如何连接我们的 ERP？, a: 通过数据层读取，通过 ERP 自身的接口写入草稿。}
+  - {q: 需要开放防火墙端口吗？, a: 不需要。云端访问使用出站加密隧道。}
+  - {q: 模型更换怎么处理？, a: 新模型先用约定的测试用例验证，通过后才上线。}

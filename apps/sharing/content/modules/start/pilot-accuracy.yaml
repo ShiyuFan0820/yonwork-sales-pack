@@ -1,0 +1,29 @@
+id: pilot-accuracy
+section: start
+kp: F10
+title: How accuracy is proven in a pilot
+title_zh: 如何在试点中证明准确性
+layout: steps-5
+minutes: 2
+origin: proposed
+confirm: true
+claim: "Pilot accuracy is measured field by field against agreed expected results"
+slide:
+  eyebrow: Proving it on your documents
+  heading: How accuracy is proven in a pilot
+  steps:
+  - {title: Agree the samples, body: 'Documents and expected results, before the build.', highlight: true}
+  - {title: Run, body: The workflow processes every sample.}
+  - {title: Compare, body: 'Field by field, against the expected result.'}
+  - {title: Report, body: 'Accuracy and exceptions, per field.'}
+  - {title: Decide, body: 'You decide on the results, not on a demo.'}
+zh_status: draft
+zh:
+  eyebrow: 用您的单据来证明
+  heading: 如何在试点中证明准确性
+  steps:
+  - {title: 约定样本, body: 搭建之前，先确定单据和预期结果。, highlight: true}
+  - {title: 运行, body: 工作流处理每一份样本。}
+  - {title: 对比, body: 逐字段与预期结果对比。}
+  - {title: 报告, body: 按字段报告准确率和例外。}
+  - {title: 决定, body: 根据结果做决定，而不是根据演示。}

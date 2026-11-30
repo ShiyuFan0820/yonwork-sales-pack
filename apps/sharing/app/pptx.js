@@ -8,15 +8,21 @@
   YW.in = function(px){ return Math.round(px * PX * 10000) / 10000; };
   YW.pt = function(px){ return Math.round(px * 0.75 * 10) / 10; };
 
+  /* colours from packages/tokens/tokens.json (YW.TOKENS), hex without '#', plus the names older renderers use */
   function tok(){
-    var t = YW.CONTENT.site.brand.tokens, o = {};
-    Object.keys(t).forEach(function(k){ o[k] = String(t[k]).replace('#', '').toUpperCase(); });
+    var c = (YW.TOKENS || {}).color || {}, o = {};
+    Object.keys(c).forEach(function(k){ o[k.replace(/-/g, '_')] = String(c[k]).replace('#', '').toUpperCase(); });
+    var alias = { ink: 'ink', ink2: 'ink2', muted: 'ink3', line: 'line', bg: 'page', card: 'card', red: 'brand', red_deep: 'brand_deep', red_tint: 'brand_tint',
+      teal: 'green', teal_tint: 'green_tint', teal_ink: 'green', amber_ink: 'amber', hot: 'brand_tint', dark: 'ink', node: 'node_line' };
+    Object.keys(alias).forEach(function(k){ o[k] = o[alias[k]]; });
     return o;
   }
+  YW.tok = tok;
 
   /* drawing kit handed to every renderer as ctx.d */
   function kit(pptx, lang){
-    var F = YW.CONTENT.site.brand.fonts, T = tok(), font = lang === 'zh' ? F.pptx_zh : F.pptx_en;
+    var FF = (YW.TOKENS || {}).font || {}, F = { pptx_en: FF['pptx-en'] || 'Arial', pptx_zh: FF['pptx-zh'] || 'Microsoft YaHei' };
+    var T = tok(), font = lang === 'zh' ? F.pptx_zh : F.pptx_en;
     var CJK = /[\u2E80-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFFEF]/;
     function faceFor(t){ return lang === 'en' && CJK.test(t) ? F.pptx_zh : font; }   // Arial has no Chinese glyphs
     var langTag = lang === 'zh' ? 'zh-CN' : 'en-US';
@@ -30,6 +36,7 @@
       r.lineSpacingMultiple = o.lh || d.LH;
       if (o.charSpacing) r.charSpacing = o.charSpacing;
       if (o.fit) r.fit = o.fit;
+      if (o.vert) r.vert = 'vert270';
       if (o.paraSpaceAfter) r.paraSpaceAfter = o.paraSpaceAfter;
       r.wrap = o.wrap !== false;
       return r;
@@ -62,7 +69,8 @@
       slide.addShape(o.radius ? 'roundRect' : (o.shape || 'rect'), r);
     };
     d.ellipse = function(slide, o){ o.shape = 'ellipse'; o.radius = 0; d.rect(slide, o); };
-    d.card = function(slide, o){ d.rect(slide, { x: o.x, y: o.y, w: o.w, h: o.h, fill: o.fill || T.card, line: o.line || 'E6E6EB', radius: o.radius || 22, shadow: true }); };
+    d.card = function(slide, o){ d.rect(slide, { x: o.x, y: o.y, w: o.w, h: o.h, fill: o.fill || T.card, line: o.line || T.line, lineW: o.lineW || 0.75, radius: o.radius || 8 }); };
+    d.F = F;
     d.image = function(slide, data, o){ var r = box(o); r.data = data; slide.addImage(r); };
 
     /* rough text metrics so layouts can stack blocks (PowerPoint has no auto-layout) */
@@ -92,7 +100,10 @@
     /* shared slide furniture: eyebrow + heading (+ lede), returns the y where content starts */
     d.header = function(slide, s, opt){
       opt = opt || {}; var x = 84, w = opt.w || 1080, y = opt.y || 72;
-      if (s.eyebrow) { d.text(slide, String(s.eyebrow).toUpperCase(), { x: x, y: y, w: w, h: 22, size: 14, bold: true, color: opt.hot ? T.red : T.muted, charSpacing: 2 }); y += 34; }
+      if (s.eyebrow) {
+        d.rect(slide, { x: x, y: y + 9, w: 26, h: 3, fill: T.red });
+        d.text(slide, String(s.eyebrow).toUpperCase(), { x: x + 38, y: y, w: w - 38, h: 22, size: 14, bold: true, color: opt.hot ? T.red : T.muted, charSpacing: 2 }); y += 34;
+      }
       var hs = opt.size || 46, hl = lang === 'zh' ? 1.1 : 0.95, hh = d.height(s.heading, hs, w, true, hl);
       d.text(slide, s.heading, { x: x, y: y, w: w, h: hh, size: hs, bold: true, lh: hl });
       y += hh + 6;
@@ -103,7 +114,7 @@
       if (!b) return y;
       var th = d.height(b.text, 18, 900, false, 1.15);
       var h = Math.max(56, th + 26);
-      d.card(slide, { x: 84, y: y, w: 1112, h: h, radius: 16 });
+      d.card(slide, { x: 84, y: y, w: 1112, h: h, fill: T.soft });
       var tw = d.width(String(b.tag).toUpperCase(), 12, true) + 30;
       d.rect(slide, { x: 106, y: y + h / 2 - 15, w: tw, h: 30, fill: T.red, radius: 15 });
       d.text(slide, String(b.tag).toUpperCase(), { x: 106, y: y + h / 2 - 15, w: tw, h: 30, size: 12, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', charSpacing: 1 });
@@ -143,7 +154,8 @@
     d.cap = function(slide, text, x, y, w, color){ d.text(slide, String(text || '').toUpperCase(), { x: x, y: y, w: w, h: 18, size: 12, bold: true, color: color || T.red, charSpacing: 1.2, lh: 1 }); return 18; };
     d.qband = function(slide, text, y){
       var h = d.height(text, 18, 1068, true, 1.1) + 24;
-      d.rect(slide, { x: 84, y: y, w: 1112, h: h, fill: T.red_tint, radius: 16 });
+      d.rect(slide, { x: 84, y: y, w: 1112, h: h, fill: T.red_tint, radius: 8 });
+      d.rect(slide, { x: 84, y: y, w: 4, h: h, fill: T.red });
       d.text(slide, text, { x: 106, y: y + 12, w: 1068, h: h - 24, size: 18, bold: true, color: T.red_deep, lh: 1.1, valign: 'middle' });
       return h;
     };
@@ -158,15 +170,16 @@
   };
 
   function footerText(cfg, lang){
-    var org = (YW.CONTENT.site.brand.org || {})[lang] || 'Yonyou Singapore';
-    var c = YW.cleanClient(cfg.client) || 'Client', s = c + ' × ' + org;
+    var org = (YW.CONTENT.site.org || {})[lang] || 'Yonyou Singapore';
+    var c = YW.cleanClient(cfg.client); if (!c) return org;
+    var s = c + ' × ' + org;
     if (YW.vlen(s) > 84) { while (YW.vlen(c + '… × ' + org) > 84) c = c.slice(0, -1); s = c.trim() + '… × ' + org; }
     return s;
   }
 
   /* Layouts draw top-down from y = 72. Like the HTML (flex-centred), shift the finished slide down so its content
      block sits in the middle of the content area (72 → 720 px). Calls are recorded first, then replayed shifted. */
-  var FIXED = ['cover', 'thanks', 'statement'];
+  var FIXED = ['cover', 'thanks'];
   function centred(slide, draw){
     var calls = [], rec = {
       addText: function(t, o){ calls.push(['addText', t, o]); },
@@ -194,30 +207,28 @@
 
   YW.buildPptx = function(cfg){
     var C = YW.CONTENT;
-    cfg = Object.assign({ lang: 'en', stage: 1, main: [], appendix: [], client: '', date: YW.today() }, cfg);
+    cfg = Object.assign({ lang: 'en', packages: [], main: [], appendix: [], client: '', date: YW.today() }, cfg);
     var lang = cfg.lang === 'zh' ? 'zh' : 'en';
     var plan = YW.plan(cfg);
     var pptx = new G.PptxGenJS();
     pptx.defineLayout({ name: 'YW1610', width: 13.3333, height: 8.3333 });
     pptx.layout = 'YW1610';
     pptx.author = 'Yonyou Singapore'; pptx.company = 'Yonyou Singapore';
-    pptx.title = (YW.cleanClient(cfg.client) || 'Client') + ' × Yonyou Singapore · YonWork AI';
+    pptx.title = (YW.cleanClient(cfg.client) ? YW.cleanClient(cfg.client) + ' × ' : '') + 'Yonyou Singapore · YonWork AI';
     pptx.subject = 'YonWork AI'; pptx.theme = { headFontFace: kit(pptx, lang).font, bodyFontFace: kit(pptx, lang).font };
     var d = kit(pptx, lang), T = d.T, logo = YW.ASSETS.logo;
 
-    var wash = [
-      { ellipse: { x: YW.in(-260), y: YW.in(-300), w: YW.in(720), h: YW.in(620), fill: { color: 'FFD9D2', transparency: 55 }, line: { type: 'none' } } },
-      { ellipse: { x: YW.in(820), y: YW.in(520), w: YW.in(760), h: YW.in(560), fill: { color: 'DDE1EE', transparency: 40 }, line: { type: 'none' } } }
-    ];
+    var top = [{ rect: { x: 0, y: 0, w: YW.in(1280), h: YW.in(4), fill: { color: T.red }, line: { type: 'none' } } }];
     var ft = footerText(cfg, lang);
-    var foot = { text: { text: ft, options: { x: YW.in(84), y: YW.in(752), w: YW.in(860), h: YW.in(22), fontFace: lang === 'en' && /[\u2E80-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFFEF]/.test(ft) ? C.site.brand.fonts.pptx_zh : d.font, fontSize: 9.5, bold: true, color: T.muted, margin: 0, valign: 'middle' } } };
+    var rule = { line: { x: YW.in(84), y: YW.in(742), w: YW.in(1112), h: 0, line: { color: T.line, width: 0.75 } } };
+    var foot = { text: { text: ft, options: { x: YW.in(84), y: YW.in(752), w: YW.in(860), h: YW.in(22), fontFace: lang === 'en' && /[\u2E80-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFFEF]/.test(ft) ? d.F.pptx_zh : d.font, fontSize: 9.5, color: T.muted, margin: 0, valign: 'middle' } } };
     var logoObj = { image: { x: YW.in(1196 - 60 - 74), y: YW.in(752), w: YW.in(74), h: YW.in(74 * 120 / 591), data: logo } };
-    pptx.defineSlideMaster({ title: 'YW_CONTENT', background: { color: 'F5F5F7' }, objects: wash.concat([foot, logoObj]),
-      slideNumber: { x: YW.in(1136), y: YW.in(752), w: YW.in(60), h: YW.in(22), fontFace: d.font, fontSize: 9.5, color: T.muted, bold: true, align: 'right', margin: 0 } });
-    pptx.defineSlideMaster({ title: 'YW_COVER', background: { color: 'F5F5F7' }, objects: wash.concat([foot]) });
+    pptx.defineSlideMaster({ title: 'YW_CONTENT', background: { color: 'FFFFFF' }, objects: top.concat([rule, foot, logoObj]),
+      slideNumber: { x: YW.in(1136), y: YW.in(752), w: YW.in(60), h: YW.in(22), fontFace: d.font, fontSize: 9.5, color: T.muted, align: 'right', margin: 0 } });
+    pptx.defineSlideMaster({ title: 'YW_COVER', background: { color: 'FFFFFF' }, objects: top.concat([rule, foot]) });
 
-    var ctx = { lang: lang, labels: YW.labels(lang), d: d, T: T, logo: logo, date: YW.dateStr(cfg.date, lang), agenda: YW.agendaRows(plan, lang),
-                client: YW.cleanClient(cfg.client), stage: cfg.stage };
+    var ctx = { lang: lang, labels: YW.labels(lang), d: d, T: T, logo: logo, date: YW.dateStr(cfg.date, lang), agenda: YW.agendaRows(plan, lang, cfg),
+                client: YW.cleanClient(cfg.client) };
     var missing = [];
     function add(id){
       var m = C.modules[id], s = YW.slideData(id, lang, cfg), fn = YW.P[m.layout];

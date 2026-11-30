@@ -1,0 +1,27 @@
+id: checks-before-save
+section: control
+kp: F4
+title: Checks before anything is saved
+title_zh: 保存之前的校验
+layout: checklist
+minutes: 2
+origin: proposed
+confirm: true
+claim: "Checks before saving: master-data validation, totals and cross-checks, duplicate detection, tolerances"
+slide:
+  eyebrow: Before anything is saved
+  heading: Four checks before anything is saved
+  items:
+  - {title: Master data, body: 'Supplier, customer, item and account must exist and match.'}
+  - {title: Totals and cross-checks, body: 'Lines add up, and tax and totals agree with the document.'}
+  - {title: Duplicates, body: "The same invoice can't be entered twice."}
+  - {title: Tolerances, body: Price and quantity differences stay within the limits you set.}
+zh_status: draft
+zh:
+  eyebrow: 保存之前
+  heading: 保存之前的四项校验
+  items:
+  - {title: 主数据, body: 供应商、客户、物料和科目必须存在且一致。}
+  - {title: 合计与交叉核对, body: 明细相加正确，税额和合计与单据一致。}
+  - {title: 重复, body: 同一张发票不能录入两次。}
+  - {title: 容差, body: 价格和数量差异在您设定的范围之内。}

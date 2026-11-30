@@ -1,0 +1,31 @@
+id: harness-layers
+section: build
+kp: T3
+title: Inside the harness (five layers)
+title_zh: Harness 的内部（五层）
+layout: layer-stack
+minutes: 2
+origin: proposed
+confirm: true
+claim: "The harness has five layers: tools, context and memory, skills and workflows, guardrails, logging"
+slide:
+  eyebrow: Inside the harness
+  heading: Five layers around the model
+  lede: Each layer answers one question the business would ask before trusting it.
+  layers:
+  - {title: Logging, body: 'Every input, step and decision is recorded.', tag: What happened?}
+  - {title: Guardrails, body: 'Role, data and approval rules are checked before any action.', tag: Is it allowed?}
+  - {title: Skills and workflows, body: 'Your process, written down as steps it follows.', tag: How is it done here?}
+  - {title: Context and memory, body: 'The business facts and history it needs for this task.', tag: What does it know?}
+  - {title: Tools, body: 'The actions it may take: read the ERP, draft a document, ask for approval.', tag: What can it do?, hot: true}
+zh_status: draft
+zh:
+  eyebrow: Harness 的内部
+  heading: 围绕模型的五层
+  lede: 每一层都回答一个企业在托付之前会问的问题。
+  layers:
+  - {title: 日志, body: 每个输入、步骤和决定都有记录。, tag: 发生了什么？}
+  - {title: 护栏, body: 任何操作之前，先检查角色、数据和审批规则。, tag: 允许吗？}
+  - {title: 技能与工作流, body: 您的流程，写成它照着执行的步骤。, tag: 这里怎么做？}
+  - {title: 上下文与记忆, body: 完成这项任务所需的业务信息和历史。, tag: 它知道什么？}
+  - {title: 工具, body: 它可以做的操作：读取 ERP、起草单据、请求审批。, tag: 它能做什么？, hot: true}

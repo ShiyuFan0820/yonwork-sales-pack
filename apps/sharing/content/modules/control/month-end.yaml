@@ -1,0 +1,31 @@
+id: month-end
+section: control
+kp: F9
+title: Month-end and internal controls
+title_zh: 月结与内部控制
+layout: flow-checkpoints
+minutes: 2
+origin: proposed
+confirm: true
+claim: "Approval limits, chart of accounts and existing controls are unchanged"
+slide:
+  eyebrow: Month-end
+  heading: Where it fits in your month-end close
+  steps:
+  - {title: During the month, body: Documents matched and checked as they arrive, kind: ai}
+  - {title: Exceptions cleared, body: 'Handled day by day, not at the close', kind: person}
+  - {title: Close checklist, body: Your existing controls and approval limits, kind: check}
+  - {title: Review, body: Finance reviews the close, kind: person}
+  - {title: Closed, body: 'Books closed as today, with fewer surprises', kind: end}
+  band: {tag: Unchanged, text: 'Your approval limits, chart of accounts and controls stay as they are.'}
+zh_status: draft
+zh:
+  eyebrow: 月结
+  heading: 它在您的月结中处于什么位置
+  steps:
+  - {title: 月中, body: 单据一到就匹配和校验, kind: ai}
+  - {title: 例外清零, body: 每天处理，而不是留到月结, kind: person}
+  - {title: 月结清单, body: 沿用您现有的控制和审批限额, kind: check}
+  - {title: 复核, body: 财务复核月结, kind: person}
+  - {title: 结账, body: 照常结账，意外更少, kind: end}
+  band: {tag: 保持不变, text: 您的审批限额、会计科目和内部控制都保持原样。}

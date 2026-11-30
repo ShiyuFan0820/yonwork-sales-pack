@@ -8,5 +8,5 @@ YW.L.agenda = function(s, ctx){
       '<div><h4>' + esc(r.name) + '</h4><p>' + esc(r.summary) + '</p></div>' +
       '<div class="min">' + esc(r.minLabel) + '</div></div>';
   });
-  return { html: h + '</div>', cls: rows.length > 4 ? 'dense' : '' };
+  return { html: h + '</div>', cls: rows.length > 6 ? 'dense denser' : rows.length > 4 ? 'dense' : '' };
 };

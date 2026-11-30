@@ -14,9 +14,9 @@ YW.P['hub-compare'] = function(slide, s, ctx){
       var tw = (iw - 20) / 3;
       (c.apps || []).forEach(function(a, k){
         var ax = x + 24 + (k % 3) * (tw + 10), ay = yy + 34 + Math.floor(k / 3) * 56;
-        d.rect(slide, { x: ax, y: ay, w: tw, h: 46, fill: 'FFFFFF', line: 'E3E3E8', radius: 12 });
+        d.rect(slide, { x: ax, y: ay, w: tw, h: 46, fill: 'FFFFFF', line: 'E5E5E5', radius: 8 });
         d.text(slide, a, { x: ax, y: ay, w: tw, h: 46, size: 14.5, bold: true, color: T.ink2, align: 'center', valign: 'middle', lh: 1 });
-        d.rect(slide, { x: ax + tw - 22, y: ay - 8, w: 28, h: 17, fill: 'A1A1A6', radius: 8.5 });
+        d.rect(slide, { x: ax + tw - 22, y: ay - 8, w: 28, h: 17, fill: '9A9A9A', radius: 8.5 });
         d.text(slide, 'AI', { x: ax + tw - 22, y: ay - 8, w: 28, h: 17, size: 9.5, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', lh: 1 });
       });
     } else {
@@ -25,7 +25,7 @@ YW.P['hub-compare'] = function(slide, s, ctx){
       pos.forEach(function(p){ d.line(slide, cx, cy, p[0], p[1], { color: T.red, dash: 'dash', w: 1.25, alpha: 40 }); });
       nodes.forEach(function(n, k){
         var nw = Math.max(64, d.width(n, 12.5, true) + 22), p = pos[k];
-        d.rect(slide, { x: p[0] - nw / 2, y: p[1] - 13, w: nw, h: 26, fill: 'FFFFFF', line: 'D9D9DE', radius: 13 });
+        d.rect(slide, { x: p[0] - nw / 2, y: p[1] - 13, w: nw, h: 26, fill: 'FFFFFF', line: 'E5E5E5', radius: 8 });
         d.text(slide, n, { x: p[0] - nw / 2, y: p[1] - 13, w: nw, h: 26, size: 12.5, bold: true, color: T.ink2, align: 'center', valign: 'middle', lh: 1 });
       });
       d.ellipse(slide, { x: cx - 38, y: cy - 38, w: 76, h: 76, fill: T.red });

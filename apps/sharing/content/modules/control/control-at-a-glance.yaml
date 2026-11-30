@@ -1,0 +1,29 @@
+id: control-at-a-glance
+section: control
+kp: M4
+title: Control at a glance
+title_zh: 一眼看清管控
+layout: checklist
+minutes: 2
+origin: proposed
+confirm: true
+claim: "A manager can see who approves what, what is logged, what is off-limits, and can pause a workflow"
+slide:
+  eyebrow: For managers
+  heading: Control at a glance
+  lede: Four things a manager can always see and switch.
+  items:
+  - {title: Who approves what, body: 'Each workflow names the person who says yes, and at which step.'}
+  - {title: What is logged, body: 'Every step: what it read, what it did, who approved.'}
+  - {title: What is off-limits, body: Data and actions outside its role are closed by default.}
+  - {title: How to pause it, body: 'A workflow can be paused at any time. The work goes back to people.'}
+zh_status: draft
+zh:
+  eyebrow: 写给管理者
+  heading: 管控，一目了然
+  lede: 管理者随时能看到、也能调整的四件事。
+  items:
+  - {title: 谁批准什么, body: 每个工作流都写明由谁确认，以及在哪一步确认。}
+  - {title: 记录了什么, body: 每一步都有记录：读了什么、做了什么、谁批准的。}
+  - {title: 哪些不能碰, body: 角色范围以外的数据和操作，默认关闭。}
+  - {title: 如何暂停, body: 工作流可随时暂停，工作交还给人来处理。}

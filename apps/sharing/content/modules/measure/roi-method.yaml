@@ -1,0 +1,43 @@
+id: roi-method
+section: measure
+kp: M7
+title: How to measure ROI
+title_zh: 如何衡量投资回报
+layout: roi-board
+minutes: 3
+origin: proposed
+slide:
+  eyebrow: The method
+  heading: How to measure ROI, before you spend
+  rows:
+  - result: {label: Hours today, unit: per month}
+    terms: [{label: Items, unit: per month}, {label: Time per item, unit: hours}]
+    ops: ['×']
+  - result: {label: Hours after, unit: per month}
+    terms: [{label: Items, unit: per month}, {label: Check time per item, unit: hours}, {label: Exceptions, unit: per month}, {label: Fix time each, unit: hours}]
+    ops: ['×', '+', '×']
+  - result: {label: Monthly saving, unit: your currency}
+    terms: [{label: Hours saved, unit: today − after}, {label: Cost per hour, unit: your rate}, {label: Running cost, unit: per month}]
+    ops: ['×', '−']
+  - result: {label: Payback, unit: months}
+    terms: [{label: One-off cost, unit: from the quotation}, {label: Monthly saving, unit: from above}]
+    ops: ['÷']
+  note: We fill this in together with your numbers. No result is promised before the pilot measures it.
+zh_status: draft
+zh:
+  eyebrow: 方法
+  heading: 投入之前，先算清投资回报
+  rows:
+  - result: {label: 现在的工时, unit: 每月}
+    terms: [{label: 件数, unit: 每月}, {label: 每件耗时, unit: 小时}]
+    ops: ['×']
+  - result: {label: 之后的工时, unit: 每月}
+    terms: [{label: 件数, unit: 每月}, {label: 每件核对耗时, unit: 小时}, {label: 例外件数, unit: 每月}, {label: 每件处理耗时, unit: 小时}]
+    ops: ['×', '+', '×']
+  - result: {label: 每月节省, unit: 金额}
+    terms: [{label: 节省的工时, unit: 现在 − 之后}, {label: 每小时成本, unit: 您的费率}, {label: 持续费用, unit: 每月}]
+    ops: ['×', '−']
+  - result: {label: 回收期, unit: 月}
+    terms: [{label: 一次性费用, unit: 见报价单}, {label: 每月节省, unit: 见上一行}]
+    ops: ['÷']
+  note: 我们和您一起用您的数字填写。在试点测量之前，不承诺任何结果。

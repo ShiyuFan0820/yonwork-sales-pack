@@ -1,0 +1,27 @@
+id: month-end-before-after
+section: control
+kp: F9d
+title: What changes for finance at month-end
+title_zh: 月结时财务团队的变化
+layout: before-after
+minutes: 2
+origin: proposed
+slide:
+  eyebrow: Month-end
+  heading: What changes for the finance team at month-end
+  caps: {before: Today, after: With an agent}
+  rows:
+  - {label: Matching, before: Done in a rush at the close, after: Done as documents arrive}
+  - {label: Chasing, before: Missing details chased at month-end, after: Chased when the exception is raised}
+  - {label: The close, before: Long days finding problems, after: Mostly reviewing exceptions already explained}
+  - {label: Evidence, before: Gathered by hand for the auditor, after: 'Already in the trail, per document'}
+zh_status: draft
+zh:
+  eyebrow: 月结
+  heading: 月结时财务团队有什么变化
+  caps: {before: 现在, after: 有了智能体}
+  rows:
+  - {label: 匹配, before: 月结时匆忙完成, after: 单据一到就完成}
+  - {label: 催办, before: 月底才催要缺失信息, after: 一出现例外就催办}
+  - {label: 月结, before: 连续多天查找问题, after: 主要是复核已说明原因的例外}
+  - {label: 证据, before: 为审计手工整理, after: 已在审计记录中，逐张单据可查}

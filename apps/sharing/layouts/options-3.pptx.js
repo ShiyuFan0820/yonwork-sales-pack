@@ -9,7 +9,7 @@ YW.P['options-3'] = function(slide, s, ctx){
     var x = 84 + i * (w + 18), yy = y + 22;
     d.card(slide, { x: x, y: y, w: w, h: h });
     d.text(slide, o.title, { x: x + 22, y: yy, w: iw, h: 30, size: 24, bold: true, lh: 1 }); yy += 42;
-    d.rect(slide, { x: x + 22, y: yy, w: iw, h: 24 + lvh + 14, fill: i === 0 ? T.teal_tint : T.red_tint, radius: 12 });
+    d.rect(slide, { x: x + 22, y: yy, w: iw, h: 24 + lvh + 14, fill: i === 0 ? T.teal_tint : T.red_tint, radius: 8 });
     d.text(slide, L.leaves.toUpperCase(), { x: x + 36, y: yy + 10, w: iw - 28, h: 16, size: 10.5, bold: true, color: i === 0 ? T.teal_ink : T.red_deep, charSpacing: 1, lh: 1 });
     d.text(slide, o.leaves, { x: x + 36, y: yy + 30, w: iw - 28, h: lvh, size: 15.5, bold: true, lh: 1.1 }); yy += 24 + lvh + 14 + 14;
     d.text(slide, L.pros.toUpperCase(), { x: x + 22, y: yy, w: iw, h: 16, size: 11.5, bold: true, color: T.muted, charSpacing: 1, lh: 1 }); yy += 22;

@@ -1,0 +1,27 @@
+id: day-before-after
+section: control
+kp: M6d
+title: A working day, before and after
+title_zh: 一个工作日：之前与之后
+layout: before-after
+minutes: 2
+origin: proposed
+slide:
+  eyebrow: For the person who owns the task
+  heading: A working day, before and after
+  caps: {before: Today, after: With an agent}
+  rows:
+  - {label: Morning, before: Clear the inbox and retype what came in, after: Review the drafts that are ready}
+  - {label: During the day, before: Chase missing details by email and phone, after: Answer the exceptions the agent raised}
+  - {label: End of day, before: Check what might have been missed, after: 'Approve, and see what is still open'}
+  - {label: Month-end, before: Long days reconciling, after: 'Fewer surprises: problems came up during the month'}
+zh_status: draft
+zh:
+  eyebrow: 写给任务负责人
+  heading: 一个工作日：之前与之后
+  caps: {before: 现在, after: 有了智能体}
+  rows:
+  - {label: 上午, before: 清理邮箱，重新录入收到的单据, after: 审核已经准备好的草稿}
+  - {label: 白天, before: 通过邮件和电话催要缺失信息, after: 处理智能体提出的例外}
+  - {label: 下班前, before: 检查有没有漏掉什么, after: 审批，并查看还有哪些未完成}
+  - {label: 月底, before: 连续多天对账, after: 意外更少：问题在月中就已提出}

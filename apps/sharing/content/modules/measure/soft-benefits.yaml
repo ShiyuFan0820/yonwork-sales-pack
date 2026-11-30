@@ -1,0 +1,25 @@
+id: soft-benefits
+section: measure
+kp: M7d
+title: The benefits that don't fit the formula
+title_zh: 公式之外的收益
+layout: cards-5
+minutes: 2
+origin: proposed
+slide:
+  eyebrow: Beyond the formula
+  heading: "What doesn't fit the formula, but still counts"
+  cards:
+  - {title: Fewer errors reach customers, body: 'Wrong prices, quantities or addresses are caught before they go out.'}
+  - {title: Faster answers, body: 'Customers and suppliers hear back sooner, because the details are ready.'}
+  - {title: Audit-ready records, body: 'Every step is already recorded, so evidence is quick to find.'}
+  - {title: Staff on better work, body: 'Less copying, more judgement. Easier to hire for and to keep.'}
+zh_status: draft
+zh:
+  eyebrow: 公式之外
+  heading: 算不进公式，但同样重要
+  cards:
+  - {title: 送到客户手上的错误更少, body: 价格、数量或地址的错误，在发出前就被发现。}
+  - {title: 回复更快, body: 信息都已备好，客户和供应商能更快得到答复。}
+  - {title: 随时可审计的记录, body: 每一步都已有记录，找证据很快。}
+  - {title: 员工做更有价值的工作, body: 少复制粘贴，多运用判断，更容易招人和留人。}

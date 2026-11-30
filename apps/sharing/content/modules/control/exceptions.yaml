@@ -1,0 +1,29 @@
+id: exceptions
+section: control
+kp: F5
+title: Exceptions go to a person, not into the books
+title_zh: 例外交给人，而不是进账
+layout: flow-checkpoints
+minutes: 2
+origin: proposed
+confirm: true
+claim: "A failed check sends the item to an exception queue with the reason, and nothing is saved"
+slide:
+  eyebrow: When something doesn't fit
+  heading: Exceptions go to a person, not into the books
+  steps:
+  - {title: Document, body: Read and filled in, kind: ai}
+  - {title: Checks, body: Every check passed?, kind: check}
+  - {title: Draft, body: Waits for a person's yes, kind: person}
+  - {title: Posted, body: The ERP posts it, kind: end}
+  branch: {from: 1, cap: Fails a check, title: Exception queue, body: 'A person sees the reason and fixes it. Nothing is saved.'}
+zh_status: draft
+zh:
+  eyebrow: 遇到不符合的情况
+  heading: 例外交给人处理，而不是记入账簿
+  steps:
+  - {title: 单据, body: 读取并填写, kind: ai}
+  - {title: 校验, body: 全部通过了吗？, kind: check}
+  - {title: 草稿, body: 等待人工确认, kind: person}
+  - {title: 过账, body: 由 ERP 过账, kind: end}
+  branch: {from: 1, cap: 校验未通过, title: 例外队列, body: 由人查看原因并处理，不会保存任何内容。}

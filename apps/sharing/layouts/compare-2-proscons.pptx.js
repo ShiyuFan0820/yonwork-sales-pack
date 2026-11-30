@@ -16,7 +16,7 @@ YW.P['compare-2-proscons'] = function(slide, s, ctx){
     d.text(slide, L.limits.toUpperCase(), { x: x + 26, y: yy, w: iw, h: 16, size: 11.5, bold: true, color: T.muted, charSpacing: 1, lh: 1 }); yy += 22;
     d.list(slide, c.cons, { x: x + 26, y: yy, w: iw, size: 15, kind: 'no' }); yy += ch + 12;
     if (s.suits && s.suits[p[0]]) {
-      d.rect(slide, { x: x + 26, y: yy, w: iw, h: sh, fill: 'F1F1F4', radius: 12 });
+      d.rect(slide, { x: x + 26, y: yy, w: iw, h: sh, fill: 'F1F1F4', radius: 8 });
       d.text(slide, L.suits.toUpperCase(), { x: x + 40, y: yy + 10, w: iw - 28, h: 14, size: 10.5, bold: true, color: T.muted, charSpacing: 1, lh: 1 });
       d.text(slide, s.suits[p[0]], { x: x + 40, y: yy + 30, w: iw - 28, h: sh - 40, size: 14.5, lh: 1.1 });
     }

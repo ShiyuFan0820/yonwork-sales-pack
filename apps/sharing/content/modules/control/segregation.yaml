@@ -1,0 +1,31 @@
+id: segregation
+section: control
+kp: F8
+title: Permissions and segregation of duties
+title_zh: 权限与职责分离
+layout: permission-matrix
+minutes: 2
+origin: proposed
+confirm: true
+claim: "The agent can never approve its own draft (maker–checker)"
+slide:
+  eyebrow: Segregation of duties
+  heading: The agent prepares. People approve.
+  columns: ['', Prepares the draft, Approves it, Posts it]
+  rows:
+  - {label: AI agent, cells: ['yes', 'no', 'no']}
+  - {label: Accounts clerk, cells: ['yes', 'no', 'no']}
+  - {label: Finance manager, cells: ['no', 'yes', 'no']}
+  - {label: 'ERP, after approval', cells: ['no', 'no', 'yes']}
+  band: {tag: Maker and checker, text: 'It never approves its own work, and it sees only what its role allows.'}
+zh_status: draft
+zh:
+  eyebrow: 职责分离
+  heading: 智能体负责准备，人负责批准。
+  columns: ['', 准备草稿, 批准, 过账]
+  rows:
+  - {label: AI 智能体, cells: ['yes', 'no', 'no']}
+  - {label: 会计专员, cells: ['yes', 'no', 'no']}
+  - {label: 财务经理, cells: ['no', 'yes', 'no']}
+  - {label: ERP（批准后）, cells: ['no', 'no', 'yes']}
+  band: {tag: 制单与审核分离, text: 它从不批准自己的工作，也只能看到其角色允许的内容。}

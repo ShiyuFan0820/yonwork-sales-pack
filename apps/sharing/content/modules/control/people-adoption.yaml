@@ -1,0 +1,31 @@
+id: people-adoption
+section: control
+kp: M6
+title: People and adoption
+title_zh: 人员与推广
+layout: compare-2
+minutes: 2
+origin: proposed
+slide:
+  eyebrow: People and adoption
+  heading: Who owns it, and what changes for your staff
+  left:
+    cap: WHO OWNS IT
+    title: Three named roles
+    points: ['A business owner: decides what the workflow should do', "An exception reviewer: handles what the rules don't pass", 'An IT contact: access, network and accounts']
+  right:
+    cap: WHAT CHANGES FOR STAFF
+    title: Less typing, more deciding
+    points: [Less retyping and chasing, 'More checking, deciding and time with customers', 'The agent works in the systems they already use']
+zh_status: draft
+zh:
+  eyebrow: 人员与推广
+  heading: 谁来负责，员工的工作有什么变化
+  left:
+    cap: 谁来负责
+    title: 三个明确的角色
+    points: [业务负责人：决定工作流要做什么, 例外处理人：处理规则未通过的事项, IT 联系人：权限、网络和账号]
+  right:
+    cap: 员工的变化
+    title: 少录入，多判断
+    points: [更少的重复录入和催办, 更多时间用于检查、决策和服务客户, 智能体在他们已经在用的系统里工作]

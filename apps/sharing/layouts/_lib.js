@@ -12,10 +12,14 @@ YW.esc = function(s){
 };
 var esc = YW.esc;
 
-/* staggered reveal attribute */
-YW.anim = function(i, kind){
-  return ' data-anim' + (kind ? '="' + kind + '"' : '') + ' style="--d:' + (0.08 + i * 0.09).toFixed(2) + 's"';
+/* staggered reveal attribute (motion tokens: 70 ms stagger; every delay ≤ 0.75 s so a slide settles within 1.2 s) */
+YW.delay = function(i){ return Math.min(0.75, 0.05 + i * 0.07).toFixed(2) + 's'; };
+YW.anim = function(i, kind, style){
+  return ' data-anim' + (kind ? '="' + kind + '"' : '') + ' style="--d:' + YW.delay(i) + (style ? ';' + style : '') + '"';
 };
+/* SVG path that draws in (stroke-dashoffset); pathLength=1 so CSS needs no lengths */
+YW.draw = function(d, i, cls){ return '<path' + (cls ? ' class="' + cls + '"' : '') + ' d="' + d + '" pathLength="1" data-draw style="--d:' + YW.delay(i) + '"/>'; };
+YW.nl = function(s){ return YW.esc(s); };
 
 /* visual width: CJK counts as 2 */
 YW.vlen = function(s){
@@ -29,10 +33,10 @@ YW.head = function(t, i){ return '<h2 class="head"' + YW.anim(i || 1) + '>' + es
 YW.lede = function(t, i){ return t ? '<p class="lede"' + YW.anim(i || 2) + '>' + esc(t) + '</p>' : ''; };
 YW.band = function(b, i){
   if (!b) return '';
-  return '<div class="band glass"' + YW.anim(i || 6) + '><span class="pilltag">' + esc(b.tag) + '</span><span class="t">' + esc(b.text) + '</span></div>';
+  return '<div class="band"' + YW.anim(i || 6) + '><span class="pilltag">' + esc(b.tag) + '</span><span class="t">' + esc(b.text) + '</span></div>';
 };
 YW.ul = function(items, cls){
-  return '<ul class="ul' + (cls ? ' ' + cls : '') + '">' + (items || []).map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+  return '<ul class="ul' + (cls ? ' ' + cls : '') + '">' + (items || []).map(function(t, k){ return '<li style="--k:' + k + '">' + esc(t) + '</li>'; }).join('') + '</ul>';
 };
 YW.cardHtml = function(c, i, opt){
   opt = opt || {};

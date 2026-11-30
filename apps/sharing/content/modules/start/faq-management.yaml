@@ -1,0 +1,25 @@
+id: faq-management
+section: start
+kp: M9a
+title: Questions from management
+title_zh: 管理层常问的问题
+layout: faq
+minutes: 3
+origin: proposed
+slide:
+  eyebrow: Questions we often hear
+  heading: Questions from management
+  items:
+  - {q: How long does a first project take?, a: 'A pilot runs on one task, in weeks rather than months. We agree the plan first.'}
+  - {q: What do we need to provide?, a: 'Sample documents, your rules, and one owner on your side.'}
+  - {q: Who decides if it worked?, a: 'You do, against the success criteria agreed before the build.'}
+  - {q: Can we stop after the pilot?, a: 'Yes. A pilot is one task, and you decide on its results.'}
+zh_status: draft
+zh:
+  eyebrow: 我们常听到的问题
+  heading: 管理层常问的问题
+  items:
+  - {q: 第一个项目需要多长时间？, a: 试点只针对一项任务，以周计而不是以月计。我们会先约定计划。}
+  - {q: 我们需要提供什么？, a: 样本单据、您的规则，以及您这边的一位负责人。}
+  - {q: 由谁判断是否成功？, a: 由您判断，依据是搭建前约定的成功标准。}
+  - {q: 试点之后可以不继续吗？, a: 可以。试点只涉及一项任务，是否继续由您根据结果决定。}

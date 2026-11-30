@@ -1,0 +1,31 @@
+id: permission-matrix
+section: run
+kp: T9d
+title: Permission matrix (illustrative)
+title_zh: 权限矩阵（示意）
+layout: permission-matrix
+minutes: 2
+origin: proposed
+confirm: true
+claim: "Roles can be limited to read / draft / approve per document type"
+slide:
+  eyebrow: Role-based access
+  heading: Roles decide what it can read, draft or approve
+  lede: 'An illustration. Your admin sets the real roles and document types.'
+  columns: ['', Sales orders, Supplier invoices, Payments, Cost and margin]
+  rows:
+  - {label: Sales staff, cells: [read+draft, none, none, none]}
+  - {label: Accounts payable, cells: [read, read+draft, draft, none]}
+  - {label: Finance manager, cells: [read, approve, approve, read]}
+  - {label: AI agent for payables, cells: [none, draft, none, none]}
+zh_status: draft
+zh:
+  eyebrow: 基于角色的访问
+  heading: 由角色决定它能读、能起草还是能批准
+  lede: 仅为示意。实际的角色和单据类型由您的管理员设置。
+  columns: ['', 销售订单, 供应商发票, 付款, 成本与毛利]
+  rows:
+  - {label: 销售人员, cells: [read+draft, none, none, none]}
+  - {label: 应付会计, cells: [read, read+draft, draft, none]}
+  - {label: 财务经理, cells: [read, approve, approve, read]}
+  - {label: 应付智能体, cells: [none, draft, none, none]}

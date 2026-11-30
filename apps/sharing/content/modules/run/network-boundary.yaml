@@ -1,0 +1,29 @@
+id: network-boundary
+section: run
+kp: T6d
+title: What crosses your network line
+title_zh: 哪些数据会跨出您的网络
+layout: boundary
+minutes: 3
+origin: proposed
+confirm: true
+claim: "What crosses the network line in each option (local: nothing; hybrid: the document or text taken from it; cloud: documents and the business data read)"
+slide:
+  eyebrow: Where it runs
+  heading: Draw the network line first
+  labels: {net: Your network, out: Cloud AI model}
+  cols:
+  - {title: Fully local, inside: [Documents, Business data, AI model], crosses: Nothing}
+  - {title: Hybrid, inside: [Business data, Prices and rates], crosses: 'The document being read, or text taken from it'}
+  - {title: Cloud, inside: [Your ERP], crosses: Documents and the business data the AI reads}
+  band: {tag: First step, text: We draw this line with your IT team before anything is built.}
+zh_status: draft
+zh:
+  eyebrow: 部署在哪里
+  heading: 先画出您的网络边界
+  labels: {net: 您的网络, out: 云端 AI 模型}
+  cols:
+  - {title: 本地部署, inside: [文档, 业务数据, AI 模型], crosses: 无}
+  - {title: 混合部署, inside: [业务数据, 价格和费率], crosses: 只有正在读取的文档，或从中提取的文字}
+  - {title: 云端部署, inside: [您的 ERP], crosses: 文档以及 AI 读取的业务数据}
+  band: {tag: 第一步, text: 在搭建任何东西之前，我们先和您的 IT 团队一起画出这条线。}

@@ -1,0 +1,33 @@
+id: checks-flow
+section: control
+kp: F4d
+title: Where each check sits
+title_zh: 每项校验的位置
+layout: flow-checkpoints
+minutes: 2
+origin: proposed
+confirm: true
+claim: "The four checks run in order between reading a document and the draft; one failure stops the item"
+slide:
+  eyebrow: Before anything is saved
+  heading: Where each check sits on the way to a draft
+  lede: The checks run in order. One failure stops the item.
+  steps:
+  - {title: Document, body: Read and filled in, kind: ai}
+  - {title: Master data, body: 'Supplier, item, account', kind: check}
+  - {title: Totals, body: Lines and tax add up, kind: check}
+  - {title: Duplicates, body: Not entered before, kind: check}
+  - {title: Tolerances, body: Within your limits, kind: check}
+  - {title: Draft, body: Ready for approval, kind: person}
+zh_status: draft
+zh:
+  eyebrow: 保存之前
+  heading: 生成草稿之前，每项校验在哪里
+  lede: 校验按顺序进行，任一项不通过即停止。
+  steps:
+  - {title: 单据, body: 读取并填写, kind: ai}
+  - {title: 主数据, body: 供应商、物料、科目, kind: check}
+  - {title: 合计, body: 明细和税额相符, kind: check}
+  - {title: 重复, body: 之前未录入过, kind: check}
+  - {title: 容差, body: 在您的限额之内, kind: check}
+  - {title: 草稿, body: 等待批准, kind: person}

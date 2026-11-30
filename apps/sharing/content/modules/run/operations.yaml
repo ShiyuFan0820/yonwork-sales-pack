@@ -1,0 +1,33 @@
+id: operations
+section: run
+kp: T11
+title: Operations after go-live
+title_zh: 上线后的运维
+layout: checklist
+minutes: 2
+origin: proposed
+confirm: true
+claim: "What maintenance covers, as written in the Terms §5.2 (no prices on the slide)"
+slide:
+  eyebrow: Operations
+  heading: What maintenance covers after go-live
+  items:
+  - {title: Fixes, body: A delivered workflow that stops working as accepted is fixed.}
+  - {title: ERP upgrades, body: 'Changes needed when a YonSuite, YonBIP or NC Cloud upgrade affects a workflow.'}
+  - {title: Model changes, body: 'Re-testing and adjusting when the AI model in use is retired or replaced.'}
+  - {title: Connected services, body: 'Changes when a connected service changes its format or login, within a yearly limit.'}
+  - {title: New document layouts, body: "Tuning when a new layout of a supported document type isn't read correctly."}
+  - {title: How-to questions, body: Raised by ticket.}
+  band: {tag: Quoted separately, text: 'New documents, fields, features or channels are scoped on their own.'}
+zh_status: draft
+zh:
+  eyebrow: 运维
+  heading: 上线后运维包含什么
+  items:
+  - {title: 故障修复, body: 已交付的工作流不再按验收时那样运行时，予以修复。}
+  - {title: ERP 升级, body: YonSuite、YonBIP 或 NC Cloud 升级影响工作流时，进行必要调整。}
+  - {title: 模型更换, body: 所用 AI 模型下线或被替换时，重新测试并调整。}
+  - {title: 外部服务变化, body: 已连接的服务更改格式或登录方式时进行调整，每年有上限。}
+  - {title: 新的单据版式, body: 已支持的单据类型出现新版式、未能正确读取时进行调优。}
+  - {title: 使用问题, body: 通过工单提出。}
+  band: {tag: 另行报价, text: 新的单据、字段、功能或渠道，单独确定范围。}

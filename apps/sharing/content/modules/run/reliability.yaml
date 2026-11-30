@@ -1,0 +1,29 @@
+id: reliability
+section: run
+kp: T10
+title: Reliability
+title_zh: 可靠性
+layout: checklist
+minutes: 2
+origin: proposed
+confirm: true
+claim: "Regression checks run on every change; workflows are versioned; there is monitoring and a fallback to a person"
+slide:
+  eyebrow: Reliability
+  heading: Reliable on day 100, not just on day one
+  items:
+  - {title: Test cases agreed before the build, body: The expected result for each sample is written down first.}
+  - {title: Regression checks on every change, body: The test cases run again whenever a rule or model changes.}
+  - {title: Monitoring, body: 'Volumes, exceptions and failures are watched.'}
+  - {title: Versioning, body: 'Every workflow version is kept, so a change can be rolled back.'}
+  - {title: Fallback to a person, body: 'When in doubt, it stops and hands the item to a person.'}
+zh_status: draft
+zh:
+  eyebrow: 可靠性
+  heading: 第 100 天和第一天一样可靠
+  items:
+  - {title: 搭建前约定测试用例, body: 每个样本的预期结果先写下来。}
+  - {title: 每次变更都做回归测试, body: 规则或模型一有变化，就重新运行测试用例。}
+  - {title: 监控, body: 持续关注处理量、例外和失败情况。}
+  - {title: 版本管理, body: 保留每个工作流版本，变更可以回退。}
+  - {title: 交还给人, body: 拿不准时，它会停下来把事项交给人处理。}

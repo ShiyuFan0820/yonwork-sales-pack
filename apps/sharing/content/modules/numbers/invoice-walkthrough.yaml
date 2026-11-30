@@ -1,0 +1,31 @@
+id: invoice-walkthrough
+section: numbers
+kp: F2d
+title: One supplier invoice, step by step
+title_zh: 一张供应商发票，逐步拆解
+layout: flow-checkpoints
+minutes: 2
+origin: proposed
+confirm: true
+claim: "On a supplier invoice the model only reads; matching, tax and totals come from rules and the ERP; a person approves before the ERP posts"
+slide:
+  eyebrow: Who does what
+  heading: 'One supplier invoice: what the model reads, what the rules work out'
+  steps:
+  - {title: Received, body: The invoice arrives by email}
+  - {title: Read, body: 'The model reads supplier, lines and amounts', kind: ai}
+  - {title: Matched, body: Rules match it to the order and the receipt}
+  - {title: Calculated, body: Tax and totals from your rules and the ERP}
+  - {title: Checked, body: Against master data and tolerances, kind: check}
+  - {title: Approved, body: 'A person approves, then the ERP posts', kind: person}
+zh_status: draft
+zh:
+  eyebrow: 各自负责什么
+  heading: 一张供应商发票：模型读什么，规则算什么
+  steps:
+  - {title: 收到, body: 发票通过邮件到达}
+  - {title: 读取, body: 模型读取供应商、明细和金额, kind: ai}
+  - {title: 匹配, body: 规则将其与订单和收货单匹配}
+  - {title: 计算, body: 税额和合计由规则和 ERP 计算}
+  - {title: 校验, body: 与主数据和容差核对, kind: check}
+  - {title: 批准, body: 由人批准，再由 ERP 过账, kind: person}

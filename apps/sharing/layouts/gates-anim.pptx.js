@@ -6,7 +6,7 @@ YW.P['gates-anim'] = function(slide, s, ctx){
   for (var k = 0; k < n; k++) {
     var cx = x0 + k * step;
     if (k % 2 === 0) {
-      d.rect(slide, { x: cx - 33, y: cy - 33, w: 66, h: 66, fill: T.red, radius: 20, shadow: true });
+      d.rect(slide, { x: cx - 33, y: cy - 33, w: 66, h: 66, fill: T.red, radius: 8, shadow: true });
       d.text(slide, String(k / 2 + 1), { x: cx - 33, y: cy - 33, w: 66, h: 66, size: 22, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', lh: 1 });
       var t = steps[k / 2], th = d.height(t, 16, 150, true, 1.1);
       d.text(slide, t, { x: cx - 75, y: cy + 48, w: 150, h: th, size: 16, bold: true, color: T.ink2, align: 'center', lh: 1.1 });

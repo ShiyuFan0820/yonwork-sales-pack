@@ -1,7 +1,7 @@
 /* principle-3 (PPTX) — AI / RULES / PEOPLE in lane colours */
 YW.P['principle-3'] = function(slide, s, ctx){
   var d = ctx.d, T = ctx.T, cols = s.cols || [], y = d.header(slide, s) + 14, w = (1112 - 40) / 3, iw = w - 56;
-  var LANE = { AI: T.red, RULES: T.amber, PEOPLE: T.teal };
+  var LANE = { AI: T.lane_ai, RULES: T.lane_erp, PEOPLE: T.lane_people };
   var th = Math.max.apply(null, cols.map(function(c){ return d.height(c.title, 28, iw, true, 1); }));
   var bh = Math.max.apply(null, cols.map(function(c){ return d.height(c.body, 18, iw, false, 1.2); }));
   var h = 30 + 32 + 18 + th + 10 + bh + 32;

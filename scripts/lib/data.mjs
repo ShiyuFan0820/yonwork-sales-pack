@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as yaml from "js-yaml";
+import { loadSharing } from "./sharing.mjs";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const rd = p => fs.readFileSync(p, "utf8");
@@ -163,16 +164,18 @@ export function collect(root = ROOT) {
   const pack = loadPack(root);
   const lib = loadLibrary(root, pack);
   const wf = loadWorkflows(root, lib);
+  const sh = loadSharing(root, lib);
   const tokens = loadTokens(root);
   return {
     data: {
       pack: { name: pack.name, label: pack.label, default_lang: pack.default_lang, tools: pack.tools, cases_public_url: pack.cases.public_url, quote_terms_url: pack.quote.terms_url },
       site: lib.site, cases: lib.cases, visuals: lib.visuals, workflows: wf.workflows,
     },
+    sharing: sh.content,
     tokens,
-    errors: [...lib.errors, ...wf.errors],
-    warnings: [...lib.warnings, ...wf.warnings],
+    errors: [...lib.errors, ...wf.errors, ...sh.errors],
+    warnings: [...lib.warnings, ...wf.warnings, ...sh.warnings],
     watch: [path.join(root, "pack.yaml"), path.join(root, "apps/quote/pricing.yaml"), path.join(root, "packages/tokens/tokens.json"),
-      path.join(root, pack.cases.source, "site.yaml")],
+      path.join(root, pack.cases.source, "site.yaml"), ...sh.watch],
   };
 }

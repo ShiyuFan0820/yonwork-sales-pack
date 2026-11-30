@@ -3,7 +3,7 @@
 // - Runtime code makes no third-party requests: the only external host allowed in shell/cases/ui code is
 //   the library's public URL (Play Demo, opened in a new tab by the user).
 // - No prices outside Quotation.
-// The Sharing deck adds its own content lint in step 5 (case ids/titles/industries, confirm:, origin: proposed).
+// The Sharing deck's content lint (case ids/titles/industries, limits, facts, confirm:, origin: proposed) is scripts/lib/sharing.mjs.
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -39,7 +39,7 @@ export function lint(r) {
   // 2. Third-party hosts in runtime code.
   const pack = loadPack();
   const allowed = [new URL(pack.cases.public_url).host, new URL(pack.quote.terms_url).host];
-  const runtime = files.filter(f => /^(apps\/(shell|cases|quote)|packages)\//.test(f) && /\.(m?[jt]s|css|html)$/.test(f));
+  const runtime = files.filter(f => /^(apps\/(shell|cases|quote|sharing)|packages)\//.test(f) && /\.(m?[jt]s|css|html)$/.test(f) && !f.startsWith("apps/sharing/vendor/"));
   for (const f of runtime) {
     for (const m of read(f).matchAll(/https?:\/\/([a-z0-9.-]+)/gi)) {
       const host = m[1].toLowerCase();
@@ -49,7 +49,7 @@ export function lint(r) {
   }
 
   // 3. No prices outside Quotation.
-  for (const f of files.filter(f => /^(apps\/(shell|cases)|packages)\//.test(f) && !f.endsWith(".d.ts")))
+  for (const f of files.filter(f => /^(apps\/(shell|cases|sharing)|packages)\//.test(f) && !f.endsWith(".d.ts") && !f.startsWith("apps/sharing/vendor/") && !/\.md$/.test(f)))
     if (/S\$\s?\d|SGD\s?\d|\bprice\s*:/i.test(read(f))) errors.push(`${f}: price-like text outside Quotation`);
 
   return { errors, warnings };

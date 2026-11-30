@@ -1,0 +1,25 @@
+id: engineering-timeline
+section: build
+kp: T2
+title: Prompt → Context → Harness engineering
+title_zh: Prompt → Context → Harness engineering
+layout: timeline
+minutes: 2
+origin: proposed
+slide:
+  eyebrow: How the field moved
+  heading: From asking well to managing well
+  points:
+  - {cap: FIRST, title: Prompt engineering, body: 'How to ask it. Better wording, better answers, one chat at a time.'}
+  - {cap: THEN, title: Context engineering, body: 'What to tell it about your business: documents, data and rules.'}
+  - {cap: NOW, title: Harness engineering, body: 'How to manage it, so it can be trusted with real work: tools, limits, checks, records.', now: true}
+  band: {tag: Why it matters, text: 'Models improve every few months. The harness is what makes them safe to use on your data.'}
+zh_status: draft
+zh:
+  eyebrow: 这个领域如何演进
+  heading: 从会问，到会管
+  points:
+  - {cap: 起初, title: Prompt engineering, body: 怎么问。措辞更好，回答更好，但仍是一次一问。}
+  - {cap: 然后, title: Context engineering, body: 告诉它哪些业务背景：文档、数据和规则。}
+  - {cap: 现在, title: Harness engineering, body: 怎么管好它，让它能担当真实工作：工具、边界、检查和记录。, now: true}
+  band: {tag: 为什么重要, text: 模型每隔几个月就会进步，而 Harness 让它们能安全地用在您的数据上。}

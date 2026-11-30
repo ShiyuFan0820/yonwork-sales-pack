@@ -1,0 +1,33 @@
+id: harness-flow
+section: build
+kp: T3d
+title: One request through the harness
+title_zh: 一个请求如何经过 Harness
+layout: flow-checkpoints
+minutes: 2
+origin: proposed
+confirm: true
+claim: "Every tool call passes a guardrail check and is logged"
+slide:
+  eyebrow: Inside the harness
+  heading: One request through the harness
+  steps:
+  - {title: Goal, body: A person asks for the work, kind: person}
+  - {title: Plan, body: Steps taken from the workflow}
+  - {title: Tool call, body: Read or draft through an allowed tool, kind: ai}
+  - {title: Guardrail check, body: 'Role, data and approval rules', kind: check}
+  - {title: Result, body: The draft or answer goes back to the person, kind: person}
+  - {title: Log, body: Every step written to the record, kind: end}
+  branch: {from: 3, cap: If a check fails, title: Stopped, body: 'Nothing runs, and the person sees why.'}
+zh_status: draft
+zh:
+  eyebrow: Harness 的内部
+  heading: 一个请求如何经过 Harness
+  steps:
+  - {title: 目标, body: 有人提出一项工作, kind: person}
+  - {title: 计划, body: 按工作流拆成步骤}
+  - {title: 调用工具, body: 通过允许的工具读取或起草, kind: ai}
+  - {title: 护栏检查, body: 角色、数据和审批规则, kind: check}
+  - {title: 结果, body: 草稿或答案交回给人, kind: person}
+  - {title: 日志, body: 每一步都写入记录, kind: end}
+  branch: {from: 3, cap: 如果检查未通过, title: 停止, body: 什么都不会执行，并告诉对方原因。}

@@ -1,0 +1,29 @@
+id: first-task-matrix
+section: measure
+kp: M8
+title: Choosing the first task (value × feasibility)
+title_zh: 选择第一项任务（价值 × 可行性）
+layout: matrix
+minutes: 2
+origin: proposed
+slide:
+  eyebrow: Choosing the first task
+  heading: Start where the value is high and the task is ready
+  lede: 'Score each candidate on two questions: how much is it worth, and how ready is it?'
+  axes: {x: Feasibility, y: Value}
+  quads:
+  - {title: Plan next, body: 'Worth it, but the data or the rules need sorting first.'}
+  - {title: Start here, body: 'Valuable and ready: frequent, rule-based, data already in the ERP.', hot: true}
+  - {title: Park it, body: Not worth the effort yet. Look again later.}
+  - {title: Quick wins, body: Easy to do. Small gains that build confidence.}
+zh_status: draft
+zh:
+  eyebrow: 选择第一项任务
+  heading: 从价值高、准备好的任务开始
+  lede: 每个候选任务回答两个问题：值多少？准备好了吗？
+  axes: {x: 可行性, y: 价值}
+  quads:
+  - {title: 下一步规划, body: 值得做，但数据或规则需要先理清。}
+  - {title: 从这里开始, body: 有价值且已就绪：频繁、有规则、数据已在 ERP 中。, hot: true}
+  - {title: 暂时搁置, body: 目前不值得投入，以后再看。}
+  - {title: 快速见效, body: 容易做，收益不大，但能建立信心。}

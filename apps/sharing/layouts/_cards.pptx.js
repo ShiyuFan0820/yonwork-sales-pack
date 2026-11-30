@@ -11,7 +11,7 @@ YW.cardGrid = function(slide, cards, ctx, y, opt){
     row.forEach(function(c, k){
       var x = 84 + k * (w + gap), i = r * cols + k;
       d.card(slide, { x: x, y: y, w: w, h: h });
-      d.rect(slide, { x: x + pad, y: y + pad, w: opt.ico, h: opt.ico, fill: T.red_tint, radius: 12 });
+      d.rect(slide, { x: x + pad, y: y + pad, w: opt.ico, h: opt.ico, fill: T.red_tint, radius: 8 });
       d.text(slide, c.icon || String(i + 1), { x: x + pad, y: y + pad, w: opt.ico, h: opt.ico, size: opt.ico * 0.45, bold: true, color: T.red, align: 'center', valign: 'middle', lh: 1 });
       var ty = y + pad + opt.ico + 14;
       d.text(slide, c.title, { x: x + pad, y: ty, w: iw, h: th, size: opt.ts, bold: true, lh: 1 });

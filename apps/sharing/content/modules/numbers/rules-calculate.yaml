@@ -1,0 +1,27 @@
+id: rules-calculate
+section: numbers
+kp: F2
+title: Numbers are calculated by rules and the ERP
+title_zh: 数字由规则和 ERP 计算
+layout: equation
+minutes: 2
+origin: proposed
+confirm: true
+claim: "Tax, totals, rates and rounding are always calculated by rules / the ERP, never by the model"
+slide:
+  eyebrow: The rule for numbers
+  heading: Numbers come from your rules and the ERP, never from the model
+  parts:
+  - {cap: AI, title: The model reads, body: 'Supplier, lines, quantities and dates, taken from the document.', tone: ai}
+  - {cap: RULES, title: Your rules calculate, body: 'Tax, totals, rates and rounding, from your rules and the ERP.', tone: rules}
+  - {cap: RESULT, title: The number, body: 'Same inputs, same answer, every time. Ready for a person to approve.', tone: hot}
+  ops: ['+', '=']
+zh_status: draft
+zh:
+  eyebrow: 数字的规则
+  heading: 数字来自您的规则和 ERP，绝不来自模型
+  parts:
+  - {cap: AI, title: 模型负责读取, body: 从单据中取出供应商、明细、数量和日期。, tone: ai}
+  - {cap: 规则, title: 您的规则负责计算, body: 税额、合计、费率和舍入，由您的规则和 ERP 计算。, tone: rules}
+  - {cap: 结果, title: 得出的数字, body: 输入相同，结果永远相同，等人批准。, tone: hot}
+  ops: ['+', '=']

@@ -8,7 +8,7 @@ YW.P.faq = function(slide, s, ctx){
     var h = 18 + qh + 6 + ah + 18;
     row.forEach(function(q, k){
       var x = 84 + k * (w + 20);
-      d.card(slide, { x: x, y: y, w: w, h: h, radius: 18 });
+      d.card(slide, { x: x, y: y, w: w, h: h, radius: 8 }); d.rect(slide, { x: x, y: y, w: 3, h: h, fill: T.red });
       d.text(slide, q.q, { x: x + 22, y: y + 18, w: iw, h: qh, size: 18.5, bold: true, lh: 1.05 });
       d.text(slide, q.a, { x: x + 22, y: y + 24 + qh, w: iw, h: ah, size: 15, color: T.ink2, lh: 1.15 });
     });

@@ -1,0 +1,45 @@
+id: cost-categories
+section: measure
+kp: M7d
+title: One-off and running cost categories
+title_zh: 一次性与持续费用类别
+layout: checklist
+minutes: 2
+origin: proposed
+confirm: true
+claim: "The cost categories match how Quotation prices (licences, AI Box or AI units, workflow build, agents, maintenance)"
+slide:
+  eyebrow: What goes into the cost
+  heading: One-off costs and running costs
+  groups:
+  - cap: ONE-OFF
+    items:
+    - {title: Building the workflow, body: Set up on your process and your data}
+    - {title: AI Box or starting AI units, body: 'Hardware on site, or cloud AI units to start'}
+    - {title: Data preparation, body: Mapping and cleaning the data it reads}
+    - {title: Your team's time in the pilot, body: 'Test cases, reviews and sign-off'}
+  - cap: RUNNING
+    items:
+    - {title: Licences, body: User licences for the platform}
+    - {title: AI usage, body: 'Cloud AI units as you use them, if you choose cloud'}
+    - {title: Maintenance, body: Keeping workflows working as things change}
+    - {title: An internal owner, body: Time from the person who owns the workflow}
+  band: {tag: Names only, text: 'Prices come in the quotation, not in this deck.'}
+zh_status: draft
+zh:
+  eyebrow: 费用由哪些部分组成
+  heading: 一次性费用与持续费用
+  groups:
+  - cap: 一次性
+    items:
+    - {title: 搭建工作流, body: 基于您的流程和数据进行配置}
+    - {title: 一体机或初始 AI 额度, body: 本地硬件，或起步用的云端 AI 额度}
+    - {title: 数据准备, body: 梳理和清洗它要读取的数据}
+    - {title: 团队在试点中的投入, body: 测试用例、审核与签字确认}
+  - cap: 持续
+    items:
+    - {title: 许可, body: 平台的用户许可}
+    - {title: AI 用量, body: 选择云端时，按使用量计的 AI 额度}
+    - {title: 运维, body: 业务变化时保持工作流正常运行}
+    - {title: 内部负责人, body: 工作流负责人投入的时间}
+  band: {tag: 只列类别, text: 价格见报价单，不在本演示中。}

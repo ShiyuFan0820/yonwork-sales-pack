@@ -1,0 +1,33 @@
+id: roi-worksheet
+section: measure
+kp: M7a
+title: A blank ROI worksheet
+title_zh: 空白投资回报计算表
+layout: table
+minutes: 3
+origin: proposed
+slide:
+  eyebrow: Fill it in together
+  heading: A blank worksheet for your first task
+  columns: ['', Today, After, Unit]
+  rows:
+  - [Items, '', '', per month]
+  - [Time per item, '', '', hours]
+  - [Exceptions, '', '', per month]
+  - [Cost per hour, '', '', your rate]
+  - [Running cost, '', '', per month · from the quotation]
+  - [One-off cost, '', '', from the quotation]
+  footnote: Use numbers from your own records. We check them against the pilot results.
+zh_status: draft
+zh:
+  eyebrow: 一起填写
+  heading: 第一项任务的空白计算表
+  columns: ['', 现在, 之后, 单位]
+  rows:
+  - [件数, '', '', 每月]
+  - [每件耗时, '', '', 小时]
+  - [例外件数, '', '', 每月]
+  - [每小时成本, '', '', 您的费率]
+  - [持续费用, '', '', 每月 · 见报价单]
+  - [一次性费用, '', '', 见报价单]
+  footnote: 请使用您自己记录中的数字，我们会用试点结果来核对。

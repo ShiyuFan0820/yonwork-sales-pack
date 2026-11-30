@@ -19,6 +19,7 @@ const pages = [
   ["quote-faq", "#/quote/faq"],
   ["quote-terms", "#/quote/terms"],
   ["sharing", "#/sharing"],
+  ["sharing-review", "#/sharing/review"],
   ["cases", "#/cases"],
   ...data.site.domains.filter(d => data.cases.some(c => c.domain === d.id)).map(d => [`cases-area-${d.id}`, `#/cases?area=${d.id}`]),
   ...data.cases.map(c => [`case-${c.id}`, `#/cases/${c.id}`]),

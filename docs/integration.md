@@ -33,3 +33,11 @@ can point into the internal pack. If the old estimator is ever retired, these tw
 
 The older note for the deck builder's place in the AI Sales Kit is `apps/sharing/docs/integration.md` (superseded by
 the pack's own top bar).
+
+## 4. AI Sales Kit (Demo tab)
+
+| # | Note | Why |
+|---|---|---|
+| K1 | **Q9:** no repo was given, so the Demo tab was imported once from the kit's single-file build (`20261120_AI销售资料包.html`) with `scripts/import_kit.mjs`. The YAML in `apps/demo/content/` is now the source. If the kit's `build.py` / `data/*.js` live in a repo, it can become a read-only submodule and the import can run at build time instead. | One source for the playbooks. |
+| K2 | **Q10, price conflict:** the kit's Pricing page says **SGD 1,800 = 20,000 AU**; the estimator prices **S$300 per 20,000 AU**. The kit's pricing was not carried; Quotation stays the only price source. One of the two needs correcting. | Two prices for the same AU pack. |
+| K3 | The kit's Case library table lists case statuses that the public library hides; its "has playbook" link now lives in Cases as a **Playbook** badge. The kit's Pitch page (a placeholder) is replaced by Sharing. | Nothing lost from the kit except the duplicated pages. |

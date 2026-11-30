@@ -46,9 +46,26 @@ const exportable = id => C.modules[id].exportable;
 let s = await S();
 check("default package is Management, Overview", s.pk.join() === "management" && s.d === "overview", JSON.stringify(s));
 check("no draft module is selected", [...s.sel.main, ...s.sel.appendix].every(exportable), JSON.stringify(s.sel));
-check("drafts show a disabled checkbox", await page.locator(".row.is-draft input[disabled]").count() === await page.locator(".row.is-draft").count() && await page.locator(".row.is-draft").count() > 0);
+const nDraftsNow = Object.values(C.modules).filter(m => !m.exportable).length, n0 = s.sel.main.length;
+check("drafts are hidden from the topic list by default", await page.locator(".row.is-draft").count() === 0);
+check("the 'show waiting' toggle appears only when something waits", (await page.isHidden("#sh-wtoggle")) === (nDraftsNow === 0));
+check("honesty line counts the package's own topics", /This deck: \d+ slides · \d+ Management topics · \d+ shared/.test(await page.textContent("#sh-honest")), await page.textContent("#sh-honest"));
+const nStrip = await page.evaluate(() => document.querySelector("#sh-strip").shadowRoot.querySelectorAll(".row > .t").length);
+check("thumbnail strip shows every slide", nStrip === n0 + 3 + s.sel.appendix.length, `${nStrip} vs ${n0 + 3 + s.sel.appendix.length}`);
+await page.click("#sh-big"); await page.waitForTimeout(400);
+check("Larger preview opens a modal", await page.isVisible("#sh-modal"));
+await page.keyboard.press("ArrowRight"); await page.waitForTimeout(150);
+check("→ moves the larger preview", (await page.textContent("#sh-mpg")).startsWith("2 /"));
+await page.keyboard.press("Escape");
+check("Esc closes the larger preview", await page.isHidden("#sh-modal"));
+let dlSeen = false; const onDl = () => { dlSeen = true; }; page.on("download", onDl);
+const [pop] = await Promise.all([page.waitForEvent("popup"), page.click("#sh-present")]);
+await pop.waitForFunction(() => !!(window).YWDeck, null, { timeout: 5000 }).catch(() => {});
+check("Present now opens the deck in a new tab", await pop.evaluate(() => !!(window).YWDeck && document.querySelectorAll(".slide").length > 3));
+await page.waitForTimeout(500); page.off("download", onDl);
+check("Present now never downloads a file", !dlSeen);
+await pop.close();
 check("export buttons work without a client name", await page.isEnabled("#sh-pptx") && await page.isEnabled("#sh-html"));
-const n0 = s.sel.main.length;
 await page.waitForTimeout(300);
 check("preview count matches the selection", (await pg()).endsWith(`/ ${n0 + 3 + (s.sel.appendix.length ? s.sel.appendix.length : 0)}`), await pg());
 
@@ -66,7 +83,7 @@ check("PPTX slide count matches the deck", pptxSlides(f) === n0 + 3 + (s.sel.app
 // 3. client name: escaped everywhere, safe file name
 await page.fill("#sh-client", "Acme Trading & Sons <test>");
 await page.waitForTimeout(400);
-const cover = await page.frameLocator("#sh-pv").locator(".deck.on .slide.active .client").textContent();
+const cover = await page.frameLocator("#sh-pv").locator('.deck.on .slide[data-id="cover"] .client').textContent();
 check("client name HTML-escaped on the cover", cover.includes("Acme Trading & Sons <test>"), cover);
 [dl] = await Promise.all([page.waitForEvent("download"), page.click("#sh-pptx")]);
 check("PPTX file name with client", dl.suggestedFilename().endsWith("_Acme_Trading_&_Sons_test_YonWork_AI_EN.pptx"), dl.suggestedFilename());
@@ -78,12 +95,16 @@ s = await S();
 check("unticking removes the slide", !s.sel.main.includes(first) && s.sel.main.length === n0 - 1);
 await page.locator(`.row[data-id="${first}"] input`).check();
 const ml = "maturity-ladder";
+await page.locator(`.row[data-id="${ml}"]`).hover();
 await page.locator(`.row[data-id="${ml}"] .apx`).click();
 s = await S();
 check("move to appendix", s.sel.appendix.includes(ml) && !s.sel.main.includes(ml), JSON.stringify(s.sel));
+await page.locator(`.row[data-id="${ml}"]`).hover();
 await page.locator(`.row[data-id="${ml}"] .apx`).click();
 const order0 = (await S()).sel.main;
+await page.locator(`.row[data-id="ai-rules-people"]`).hover();
 await page.locator(`.row[data-id="ai-rules-people"] [data-mv="-1"]`).click();
+await page.locator(`.row[data-id="ai-rules-people"]`).hover();
 await page.locator(`.row[data-id="ai-rules-people"] [data-mv="-1"]`).click();
 const order1 = (await S()).sel.main;
 check("reorder within a section (↑)", order1.indexOf("ai-rules-people") < order1.indexOf("chat-vs-agent") && order0.indexOf("ai-rules-people") > order0.indexOf("chat-vs-agent"), JSON.stringify(order1.slice(0, 4)));
@@ -109,7 +130,7 @@ await page.screenshot({ path: path.join(OUT, "builder-technical.png"), fullPage:
 
 // 5. time bar
 check("time bar shows the total", /Speaking time \d/.test(await page.textContent("#sh-timebar")));
-check("waiting-for-review note", (await page.textContent("#sh-out")).includes("waiting for review"));
+check("waiting-for-review note only when something waits", (await page.isHidden("#sh-out")) === (nDraftsNow === 0));
 
 // 6. exported HTML: offline, zero requests, keys, language
 [dl] = await Promise.all([page.waitForEvent("download"), page.click("#sh-html")]);
@@ -184,14 +205,19 @@ await page.keyboard.press("l");
 check("recent decks list the exports", await page.locator("#sh-recent li:not(.empty)").count() >= 2);
 
 // 10. Review
-await page.goto(srv.url + "#/sharing/review"); await page.waitForTimeout(600);
-const nDraft = Object.values(C.modules).filter(m => !m.exportable).length;
-check("Review lists every draft or unconfirmed module", await page.locator(".rv").count() === nDraft, `${await page.locator(".rv").count()} vs ${nDraft}`);
-check("Review shows each claim to confirm", await page.locator(".rv .claim").count() === Object.values(C.modules).filter(m => m.confirm).length);
-await page.locator('.rv input[data-pick]').nth(0).check();
-await page.locator('.rv input[data-pick]').nth(1).check();
-check("ticking builds the approve list", /Approve in Sharing \(2\): [a-z-]+, [a-z-]+/.test(await page.inputValue("#rv-text")), await page.inputValue("#rv-text"));
-check("Review previews render", await page.frameLocator(".rv iframe >> nth=0").locator(".slide.active").count() === 1);
+await page.goto(srv.url + "#/sharing/review?p=finance"); await page.waitForTimeout(800);
+const pending = Object.values(C.modules).filter(m => m.origin === "proposed" || m.confirm || m.zh_status !== "reviewed");
+const finPending = pending.filter(m => C.site.packages.finance.points.some(e => e[0] === m.id));
+check("Review filters by package (from the honesty link)", await page.locator(".rv").count() === finPending.length, `${await page.locator(".rv").count()} vs ${finPending.length}`);
+await page.selectOption('select[data-f="p"]', ""); await page.waitForTimeout(300);
+check("Review lists every pending module", await page.locator(".rv").count() === pending.length, `${await page.locator(".rv").count()} vs ${pending.length}`);
+await page.selectOption('select[data-f="sec"]', "control"); await page.waitForTimeout(300);
+await page.click('[data-bulk="section"]'); await page.waitForTimeout(300);
+const yv = await page.inputValue("#rv-text");
+check("Tick section builds approvals.yaml", /^# Sharing Review/.test(yv) && /zh_reviewed: \[[a-z-]+/.test(yv), yv.slice(0, 120));
+check("Review shows EN and ZH previews side by side", await page.locator(".rv").first().locator(".pvh").count() === 2);
+const [ydl] = await Promise.all([page.waitForEvent("download"), page.click("#rv-dl")]);
+check("approvals.yaml downloads", ydl.suggestedFilename() === "approvals.yaml");
 
 // 11. phone
 const ph = await (await context({ viewport: { width: 390, height: 844 }, isMobile: true })).newPage();

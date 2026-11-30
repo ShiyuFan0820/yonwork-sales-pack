@@ -107,6 +107,7 @@
   function renderSlide(id, i, total, isApx, lang, cfg, ctx){
     var m = YW.CONTENT.modules[id], s = YW.slideData(id, lang, cfg);
     var fn = YW.L[m.layout], out;
+    ctx.en = YW.slideData(id, 'en', cfg); ctx.id = id;
     if (fn) out = fn(s, ctx);
     else out = { cls: 'l-pending', html: YW.eyebrow(s.eyebrow, 0) + YW.head(s.heading || m.title, 1) +
                  '<div class="box">Layout “' + esc(m.layout) + '” arrives in a later milestone.</div>' };

@@ -211,13 +211,13 @@ export default function createSharing(): PackApp {
       .div{flex:none;width:2px;margin:6px 2px;background:var(--line);border-radius:2px}
     </style><div class="row">${items}</div>`;
     stripRoot.querySelector(".row")!.addEventListener("click", e => {
-      const b = (e.target as HTMLElement).closest<HTMLElement>(".t"); if (b) goSlide(+b.dataset.i!);
+      const b = (e.target as HTMLElement).closest<HTMLElement>("button.t"); if (b) goSlide(+b.dataset.i!);
     });
     stripRoot.querySelector(".t.cur")?.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
   function markStrip() {
-    stripRoot?.querySelectorAll<HTMLElement>(".t").forEach(b => b.classList.toggle("cur", +b.dataset.i! === slide));
-    stripRoot?.querySelector(".t.cur")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    stripRoot?.querySelectorAll<HTMLElement>(".row > .t").forEach(b => b.classList.toggle("cur", +b.dataset.i! === slide));
+    stripRoot?.querySelector(".row > .t.cur")?.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
   /* larger preview: a modal at ~90% of the window, ← → to move, Esc to close */
   function openModal() {

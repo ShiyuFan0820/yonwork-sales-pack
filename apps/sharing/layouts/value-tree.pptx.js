@@ -15,7 +15,8 @@ YW.P['value-tree'] = function(slide, s, ctx){
   L.forEach(function(l, i){
     var ly = y + i * (LH + G);
     d.card(slide, { x: lx, y: ly, w: lw, h: LH });
-    d.text(slide, l.title, { x: lx + 20, y: ly, w: 240, h: LH, size: 19, bold: true, valign: 'middle', lh: 1.05 });
+    d.icon(slide, d.iconName(ctx, ['leaves', i], i, l.icon), lx + 20, ly + LH / 2 - 15, 30, null);
+    d.text(slide, l.title, { x: lx + 60, y: ly, w: 210, h: LH, size: 19, bold: true, valign: 'middle', lh: 1.05 });
     d.text(slide, l.body, { x: lx + 20 + 256, y: ly, w: lw - 40 - 256, h: LH, size: 15.5, color: T.ink2, valign: 'middle', lh: 1.15 });
   });
   d.band(slide, s.band, y + H + 22);

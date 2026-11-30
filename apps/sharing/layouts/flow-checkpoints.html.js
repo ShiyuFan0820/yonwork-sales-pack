@@ -6,8 +6,8 @@ YW.L['flow-checkpoints'] = function(s){
   var h = YW.eyebrow(s.eyebrow, 0) + YW.head(s.heading, 1) + YW.lede(s.lede, 2) + '<div class="flow">';
   var wire = YW.draw('M' + cx(0).toFixed(1) + ' 0H' + cx(n - 1).toFixed(1), 3);
   for (var g = 0; g < n - 1; g++) { var mx = cx(g) + (w + gap) / 2; wire += YW.draw('M' + (mx - 5).toFixed(1) + ' -6L' + (mx + 2).toFixed(1) + ' 0L' + (mx - 5).toFixed(1) + ' 6', 3.5 + g * 0.5); }
-  h += '<svg class="wire" viewBox="0 0 ' + W + ' 1" preserveAspectRatio="none" aria-hidden="true" style="height:1px">' + wire + '</svg>';
   h += '<div class="nodes" style="--n:' + n + '">';
+  h += '<svg class="wire" viewBox="0 0 ' + W + ' 1" preserveAspectRatio="none" aria-hidden="true">' + wire + '</svg>';
   st.forEach(function(x, i){
     var k = x.kind || 'step';
     h += '<div class="node glass k-' + esc(k) + '"' + YW.anim(4 + i * 0.8, 'pop') + '><div class="mk" data-lit><b>' + (k === 'check' ? '?' : k === 'end' ? '✓' : String(i + 1)) + '</b></div>' +

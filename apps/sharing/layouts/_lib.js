@@ -41,7 +41,7 @@ YW.ul = function(items, cls){
 YW.cardHtml = function(c, i, opt){
   opt = opt || {};
   return '<div class="card glass' + (opt.cls ? ' ' + opt.cls : '') + (c.highlight || c.now ? ' hot' : '') + '"' + YW.anim(i + (opt.d || 3)) + '>' +
-    (opt.ico === false ? '' : '<div class="ico">' + (c.icon ? esc(c.icon) : (c.n != null ? esc(c.n) : String(i + 1))) + '</div>') +
+    (opt.ico === false ? '' : opt.ctx ? YW.ico(opt.ctx, [opt.key || 'cards', i], i, c.icon, 'ico') : '<div class="ico">' + (c.icon ? esc(c.icon) : (c.n != null ? esc(c.n) : String(i + 1))) + '</div>') +
     '<h4>' + esc(c.title) + '</h4><p>' + esc(c.body) + '</p>' +
     (c.tag ? '<div class="tag"><span class="pilltag">' + esc(c.tag) + '</span></div>' : '') + '</div>';
 };

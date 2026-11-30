@@ -4,7 +4,7 @@ YW.P['engine-4'] = function(slide, s, ctx){
   var gw = (1112 - 380 - 18 - 14) / 2, iw = gw - 40;
   var rowH = [0, 1].map(function(r){
     return Math.max.apply(null, cards.slice(r * 2, r * 2 + 2).map(function(c){
-      return 18 + d.height(c.icon + '  ' + c.title, 19, iw, true, 1) + 6 + d.height(c.body, 14.5, iw, false, 1.15) + 8 + 18 + 18;
+      return 18 + d.height(c.title, 19, iw - 40, true, 1) + 6 + d.height(c.body, 14.5, iw, false, 1.15) + 8 + 18 + 18;
     }));
   });
   var H = rowH[0] + rowH[1] + 14;
@@ -17,8 +17,9 @@ YW.P['engine-4'] = function(slide, s, ctx){
   cards.forEach(function(c, i){
     var x = 84 + 380 + 18 + (i % 2) * (gw + 14), cy = y + (i < 2 ? 0 : rowH[0] + 14), h = rowH[i < 2 ? 0 : 1];
     d.card(slide, { x: x, y: cy, w: gw, h: h, radius: 8 });
-    var th = d.height(c.icon + '  ' + c.title, 19, iw, true, 1);
-    d.text(slide, c.icon + '  ' + c.title, { x: x + 20, y: cy + 18, w: iw, h: th, size: 19, bold: true, lh: 1 });
+    var th = d.height(c.title, 19, iw - 40, true, 1);
+    d.icon(slide, d.iconName(ctx, ['cards', i], i, ''), x + 20, cy + 14, 28, null);
+    d.text(slide, c.title, { x: x + 60, y: cy + 18, w: iw - 40, h: th, size: 19, bold: true, lh: 1 });
     var bh = d.height(c.body, 14.5, iw, false, 1.15);
     d.text(slide, c.body, { x: x + 20, y: cy + 24 + th, w: iw, h: bh, size: 14.5, color: T.ink2, lh: 1.15 });
     d.text(slide, c.fix, { x: x + 20, y: cy + h - 36, w: iw, h: 18, size: 12.5, bold: true, color: T.red_deep, lh: 1 });

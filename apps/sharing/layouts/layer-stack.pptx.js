@@ -9,7 +9,8 @@ YW.P['layer-stack'] = function(slide, s, ctx){
     var l = L[i], h = hs[i], x = 84;
     d.card(slide, { x: x, y: y, w: 1112, h: h, fill: l.hot || l.highlight ? T.red_tint : 'FFFFFF', line: l.hot || l.highlight ? T.red : T.line });
     d.text(slide, l.n || ('0' + (i + 1)), { x: x + 22, y: y, w: 54, h: h, size: 20, bold: true, color: l.hot ? T.red : T.muted, valign: 'middle', lh: 1 });
-    d.text(slide, l.title, { x: x + 22 + 54 + 18, y: y, w: tw, h: h, size: ts, bold: true, valign: 'middle', lh: 1.05 });
+    d.icon(slide, d.iconName(ctx, ['layers', i], i, l.icon), x + 22 + 54 + 18, y + h / 2 - 15, 30, null);
+    d.text(slide, l.title, { x: x + 22 + 54 + 18 + 42, y: y, w: tw - 42, h: h, size: ts, bold: true, valign: 'middle', lh: 1.05 });
     d.text(slide, l.body, { x: x + 22 + 54 + 18 + tw + 18, y: y, w: bw, h: h, size: bs, color: T.ink2, valign: 'middle', lh: 1.15 });
     if (l.tag) d.pill(slide, l.tag, x + 1112 - 22 - tagW, y + h / 2 - 14, { size: 13, h: 28, pad: 26, upper: false, fill: l.hot ? 'FFFFFF' : T.soft, color: l.hot ? T.red_deep : T.ink2, line: T.line });
     y += h + 8;

@@ -69,7 +69,15 @@
       slide.addShape(o.radius ? 'roundRect' : (o.shape || 'rect'), r);
     };
     d.ellipse = function(slide, o){ o.shape = 'ellipse'; o.radius = 0; d.rect(slide, o); };
-    d.card = function(slide, o){ d.rect(slide, { x: o.x, y: o.y, w: o.w, h: o.h, fill: o.fill || T.card, line: o.line || T.line, lineW: o.lineW || 0.75, radius: o.radius || 8 }); };
+    d.card = function(slide, o){ d.rect(slide, { x: o.x, y: o.y, w: o.w, h: o.h, fill: o.fill || T.card, line: o.line || 'E9E9EC', lineW: o.lineW || 0.75, radius: o.radius || 14 }); };
+    /* an icon (PNG of the deck's SVG icon); panel: a soft rounded square or a wide band behind it */
+    d.icon = function(slide, name, x, y, size, panel){
+      if (panel) d.rect(slide, { x: panel.x, y: panel.y, w: panel.w, h: panel.h, fill: panel.fill || 'F4F4F6', line: panel.line || 'EFEFF2', lineW: 0.5, radius: panel.r || 12 });
+      var png = YW.iconPng[name]; if (png) d.image(slide, png, { x: x, y: y, w: size, h: size });
+    };
+    d.iconName = function(ctx2, path, i, explicit){ return YW.iconFor(YW.enText(ctx2, path) + ' ' + YW.enText(ctx2, path.concat(['body'])), i, explicit); };
+    /* the bottom content may reach (above the footer rule), leaving room for a band */
+    d.floor = function(band){ return band ? 640 : 708; };
     d.F = F;
     d.image = function(slide, data, o){ var r = box(o); r.data = data; slide.addImage(r); };
 
@@ -232,6 +240,7 @@
     var missing = [];
     function add(id){
       var m = C.modules[id], s = YW.slideData(id, lang, cfg), fn = YW.P[m.layout];
+      ctx.en = YW.slideData(id, 'en', cfg); ctx.id = id;
       var slide = pptx.addSlide({ masterName: m.layout === 'cover' ? 'YW_COVER' : 'YW_CONTENT' });
       if (fn && FIXED.indexOf(m.layout) >= 0) fn(slide, s, ctx);
       else if (fn) centred(slide, function(rec){ fn(rec, s, ctx); });

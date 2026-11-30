@@ -602,3 +602,199 @@ body.clean .foot .pg,body.clean #bar{display:none}
 .l-timeline .pt h4{font-size:24px;font-weight:800;margin:8px 0 8px}
 .l-timeline .pt p{font-size:17px;line-height:1.45;color:var(--ink2)}
 .l-timeline .pt:not(.now) .cap{color:var(--ink3)}
+
+/* ═════════════ round 2 (§E, §G.4): soft shapes, fill the stage, a visual on every slide ═════════════ */
+.glass{border-radius:14px;border-color:#ECECEE;box-shadow:0 1px 2px rgba(20,20,30,.04),0 8px 22px -14px rgba(20,20,30,.16)}
+.pilltag{border-radius:6px}
+.band,.qband,.tbl,.pm,.l-before-after .ba{border-radius:14px}
+.band{background:#FAFAFB}
+.l-options-3 .leave,.cmp2 .suits,.l-engine-4 .strip div,.l-gates-anim .step .dot{border-radius:12px}
+.l-engine-4 .engine,.l-foundation .base,.l-value-tree .root{border-radius:14px}
+.chip{border-radius:999px}
+/* header in the top band; the main block fills the rest of the stage */
+.slide{justify-content:flex-start;padding-top:64px;padding-bottom:96px}
+.l-cover,.l-thanks{justify-content:center}
+.l-cover{justify-content:flex-start}
+.slide > :is(.grid,.cmp2,.steps,.eqn,.stack,.ck,.tm,.qs,.fq,.o3,.p3,.wf,.hc,.eng,.bd,.rows,.mx,.rb,.ba,.flow,.tl){flex:1 1 auto;min-height:0;margin-top:30px}
+.slide > :is(.sl,.arch,.vt,.pipe){margin-top:auto;margin-bottom:auto}
+.slide > .pm{flex:1 1 auto;margin-top:28px}
+.slide > .tbl{margin-top:auto;margin-bottom:auto;min-height:440px}
+.slide > .tbl + .fnote{margin-top:-12px;margin-bottom:auto}
+.grid{grid-auto-rows:1fr;align-content:stretch}
+.slide > .band,.slide > .qband{flex:none}
+/* icons */
+.icn{display:inline-grid;place-items:center;flex:none}
+.icn svg{width:58%;height:58%;display:block}
+.ico.icn{width:58px;height:58px;border-radius:16px;background:linear-gradient(160deg,#FFFFFF,#F4F4F6);border:1px solid #ECECEE;box-shadow:0 1px 2px rgba(20,20,30,.05)}
+.ico.icn.sm{width:34px;height:34px;border-radius:10px;margin-right:10px;vertical-align:middle}
+.card.hot .ico.icn,.layer.hot .ico.icn{background:#fff;border-color:var(--brand-tint2)}
+[data-anim] .icn{transition:transform var(--t-mid) var(--ease) calc(var(--d,0s) + 140ms)}
+.slide:not(.in) [data-anim] .icn{transform:scale(.55)}
+/* cards: bigger type, content centred in the tall card */
+.card{justify-content:center;padding:28px 28px}
+.card h4{font-size:26px;margin:18px 0 10px}
+.card p{font-size:20px;line-height:1.45}
+.card.sm{padding:24px 20px}
+.card.sm h4{font-size:21px;margin:16px 0 8px}
+.card.sm p{font-size:18px}
+.grid.c4 .card.sm h4{font-size:23px} .grid.c4 .card.sm p{font-size:19px}
+.grid.c6 .card{padding:22px 26px}
+.grid.c6 .card h4{font-size:23px;margin:12px 0 6px}
+.grid.c6 .card p{font-size:18.5px}
+.grid.c6 .card .ico.icn{width:46px;height:46px;border-radius:13px}
+.card .numrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card .what{font-size:17px}
+/* compare / options */
+.cmp2 .col{justify-content:center;padding:28px 30px}
+.cmp2 .colhead{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.cmp2 .colhead .ico.icn{width:48px;height:48px;border-radius:14px}
+.cmp2 .col h4{font-size:27px}
+.cmp2 .ul li{font-size:19.5px;line-height:1.45}
+.cmp2.pc .ul li{font-size:16.5px}
+.cmp2 .ul{gap:10px}
+.l-options-3 .colhead{display:flex;align-items:center;gap:12px}
+.l-options-3 .colhead .ico.icn{width:44px;height:44px;border-radius:12px}
+.l-options-3 .opt{display:flex;flex-direction:column;justify-content:center}
+.l-options-3 .ul li{font-size:15.5px}
+/* steps */
+.steps{grid-auto-rows:1fr}
+.steps .card{justify-content:center}
+.steps.s3 .card h4{font-size:26px} .steps.s3 .card p{font-size:19px}
+.steps.s5 .card h4{font-size:20.5px} .steps.s5 .card p{font-size:17px}
+.steps .card .ico.icn{width:50px;height:50px;margin-bottom:12px}
+.steps.s5 .card .ico.icn{width:42px;height:42px;margin:0}
+.steps .card .ex{font-size:16px}
+/* principle-3 as a flow */
+.l-principle-3 .p3{gap:56px;align-items:stretch}
+.l-principle-3 .col{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:30px 30px;overflow:visible}
+.l-principle-3 .medal{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--line);margin-bottom:18px;
+  transition:background-color var(--t-mid) var(--ease) calc(var(--d,0s) + 320ms),border-color var(--t-mid) var(--ease) calc(var(--d,0s) + 320ms)}
+.l-principle-3 .medal svg{width:50px;height:50px}
+.slide.in.l-principle-3 .medal{border-color:var(--c);background:color-mix(in srgb,var(--c) 7%,#fff)}
+.l-principle-3 .join{position:absolute;left:-50px;top:76px;width:44px;height:18px;overflow:visible}
+.l-principle-3 .join path{fill:none;stroke:var(--node-line);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.l-principle-3 h4{font-size:30px}
+.l-principle-3 p{font-size:20px}
+/* agenda, faq, checklist, before-after, foundation, engine */
+.l-agenda .rows{justify-content:center;gap:12px}
+.l-agenda .row{grid-template-columns:64px 44px 1fr auto;padding:16px 26px}
+.l-agenda .row .ico.icn{width:42px;height:42px;margin:0}
+.l-agenda.dense .row .ico.icn{width:36px;height:36px}
+.l-agenda.denser .row{grid-template-columns:44px 32px 1fr auto}
+.l-agenda.denser .row .ico.icn{width:30px;height:30px;border-radius:9px}
+.l-faq .fq{grid-auto-rows:1fr;gap:16px 20px}
+.l-faq .qa{display:flex;gap:16px;align-items:center;padding:20px 24px}
+.l-faq .qa .ico.icn{width:46px;height:46px;border-radius:13px}
+.l-faq .qa h4{font-size:20px} .l-faq .qa p{font-size:17px}
+.l-checklist .ck{grid-auto-rows:1fr;align-content:stretch}
+.l-checklist .item{align-items:center;padding:18px 22px;position:relative}
+.l-checklist .item .ico.icn{width:52px;height:52px}
+.l-checklist .item .tk{position:absolute;left:58px;top:12px;width:22px;height:22px;font-size:12px;border-radius:50%;background:#fff}
+.l-checklist .item h4{font-size:22px} .l-checklist .item p{font-size:18px}
+.l-checklist .ck.groups{grid-auto-rows:auto}
+.l-checklist .grp{justify-content:space-around}
+.l-checklist .ck.groups .item{padding:12px 16px;flex:1}
+.l-checklist .ck.groups .item .ico.icn{width:40px;height:40px;border-radius:12px}
+.l-checklist .ck.groups .item .tk{left:44px;top:6px}
+.l-checklist .ck.groups .item h4{font-size:19px} .l-checklist .ck.groups .item p{font-size:16px}
+.l-before-after .ba{grid-auto-rows:auto;grid-template-rows:auto;align-content:stretch}
+.l-before-after .ba{grid-template-rows:44px}
+.l-before-after .ba > div{font-size:19px}
+.l-before-after .ba .lab .ico.icn{width:32px;height:32px}
+.l-before-after .ba .h{font-size:13px}
+.l-before-after .ba{grid-template-columns:240px 1fr 1fr}
+.l-foundation .wf{grid-auto-rows:1fr}
+.l-foundation .wf .card{justify-content:center}
+.l-foundation .wf .card .ico.icn{width:46px;height:46px;margin-bottom:10px}
+.l-foundation .wf .card h4{font-size:23px} .l-foundation .wf .card p{font-size:18px}
+.l-foundation .base{padding:26px 30px;font-size:22px}
+.l-engine-4 .eng{flex:1}
+.l-engine-4 .g4 .card{justify-content:center;padding:20px 22px}
+.l-engine-4 .g4 h4{font-size:21px} .l-engine-4 .g4 p{font-size:16.5px}
+.l-engine-4 .engine h4{font-size:27px} .l-engine-4 .engine p{font-size:18px}
+/* tables fill the zone: rows share the height */
+.tbl td{font-size:18px;padding:15px 22px;vertical-align:middle}
+.tbl th .thi{width:28px;height:28px;margin-right:8px;vertical-align:-8px;border-radius:8px;background:#fff;border:1px solid #ECECEE}
+.pm td{font-size:18px}
+.pm .mk{font-size:14.5px;padding:5px 12px;border-radius:6px}
+/* the rest of the new layouts, sized up */
+.l-equation .eqn{align-items:stretch}
+.l-equation .part{display:flex;flex-direction:column;justify-content:center;border-radius:14px}
+.l-equation .part .ico.icn{width:58px;height:58px;margin-bottom:14px}
+.l-equation .part.tone-dark .ico.icn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.15)}
+.l-equation .part h4{font-size:40px} .l-equation .part p{font-size:21px}
+.l-layer-stack .stack{justify-content:center}
+.l-layer-stack .layer{flex:1;max-height:110px;grid-template-columns:48px 330px 1fr auto}
+.l-layer-stack .layer h4{display:flex;align-items:center;font-size:22px}
+.l-layer-stack .layer p{font-size:18.5px}
+.l-flow-checkpoints .flow{display:flex;flex-direction:column;justify-content:center}
+.l-flow-checkpoints .node{min-height:200px;display:flex;flex-direction:column;justify-content:center;border-radius:14px}
+.l-flow-checkpoints .node h4{font-size:21px} .l-flow-checkpoints .node p{font-size:17px}
+.l-flow-checkpoints .branch{border-radius:14px}
+.l-flow-checkpoints .branch h4{font-size:21px} .l-flow-checkpoints .branch p{font-size:17px}
+.l-value-tree .leaf h4{display:flex;align-items:center;font-size:20px}
+.l-value-tree .leaf p{font-size:16.5px}
+.l-value-tree .root h4{font-size:30px} .l-value-tree .root p{font-size:19px}
+.l-roi-board .rb{justify-content:center;gap:14px}
+.l-roi-board .row{flex:1;max-height:110px}
+.l-roi-board .blk{border-radius:14px;padding:12px 18px}
+.l-roi-board .blk b{font-size:20px} .l-roi-board .blk small{font-size:15px}
+.l-roi-board .blk.res{width:270px;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px}
+.l-roi-board .blk.res .ico.icn{width:40px;height:40px;margin:0;border-radius:11px}
+.l-roi-board .blk.res span{display:flex;flex-direction:column}
+.l-boundary .pane{border-radius:14px}
+.l-boundary .pane h4{font-size:24px}
+.l-boundary .out{border-radius:10px;font-size:16px;padding:12px 14px}
+.l-boundary .cross{height:96px}
+.l-boundary .cross span{font-size:15.5px}
+.l-boundary .net .chip{font-size:16.5px;padding:8px 16px}
+.l-boundary .net svg.edge rect{rx:14px}
+.l-audit-timeline .tl{height:auto;min-height:380px}
+.l-audit-timeline .tl .line{top:50%}
+.l-audit-timeline .ev.up{bottom:calc(50% + 22px);top:auto}
+.l-audit-timeline .ev.dn{top:calc(50% + 22px)}
+.l-audit-timeline .ev.up .dot{bottom:-33px}
+.l-audit-timeline .ev.dn .dot{top:-33px}
+.l-audit-timeline .ev .ico.icn{margin:0 auto 6px;display:grid}
+.l-audit-timeline .ev h4{font-size:22px} .l-audit-timeline .ev p{font-size:16.5px}
+.l-audit-timeline .ev{width:190px;margin-left:-95px}
+.l-matrix .mx{height:auto}
+.l-matrix .q{border-radius:14px}
+.l-matrix .q .ico.icn{width:46px;height:46px;margin-bottom:10px}
+.l-matrix .q h4{font-size:26px} .l-matrix .q p{font-size:19px}
+.l-timeline .tm{grid-auto-rows:1fr}
+.l-timeline .pt{display:flex;flex-direction:column;justify-content:center;border-radius:14px}
+.l-timeline .pt .ico.icn{width:52px;height:52px;margin-bottom:12px}
+.l-timeline .pt h4{font-size:27px} .l-timeline .pt p{font-size:19.5px}
+.l-questions .qs{grid-auto-rows:1fr}
+.l-questions .qb{display:flex;align-items:center;gap:16px;font-size:23px;border-radius:14px 14px 14px 4px;padding:22px 26px}
+.l-questions .qb:before{display:none}
+.l-questions .qb .ico.icn{width:48px;height:48px;margin:0}
+.l-self-check .rows{justify-content:center;gap:12px}
+.l-self-check .row{flex:1;max-height:84px;border-radius:14px}
+.l-self-check .row span.t{font-size:22px}
+.l-stats-ladder .bar,.l-stats-ladder .stat{border-radius:14px}
+.l-hub-compare .col{display:flex;flex-direction:column;justify-content:center}
+.l-hub-compare .ul li{font-size:17px}
+.l-architecture .srv{border-radius:16px}
+.l-thanks .qr .code{border-radius:12px}
+/* round 2: the icon becomes a soft visual panel at the top of tall cards; text lines up across cards */
+.card{justify-content:flex-start}
+:is(.grid,.steps.s3,.l-foundation .wf,.l-timeline .tm) > .card > .ico.icn,.l-timeline .pt > .ico.icn,.l-foundation .wf .card > .ico.icn{
+  flex:1 1 auto;width:auto;height:auto;min-height:96px;max-height:230px;align-self:stretch;border-radius:12px;border:0;
+  background:radial-gradient(120% 90% at 50% 0%,#FFFFFF,#F2F2F5);box-shadow:inset 0 0 0 1px #EFEFF2;margin:0 0 6px}
+:is(.grid,.steps.s3,.l-foundation .wf) > .card > .ico.icn svg,.l-timeline .pt > .ico.icn svg{width:68px;height:68px}
+.grid.c5 > .card > .ico.icn,.grid.c6 > .card > .ico.icn{min-height:70px}
+.grid.c5 > .card > .ico.icn svg,.grid.c6 > .card > .ico.icn svg{width:46px;height:46px}
+.card.hot > .ico.icn,.pt.now > .ico.icn{background:#fff;box-shadow:inset 0 0 0 1px var(--brand-tint2)}
+.grid.c6 > .card > .ico.icn{max-height:110px}
+.l-principle-3 .col{justify-content:flex-start;padding-top:36px}
+.l-principle-3 .medal{width:120px;height:120px;margin-bottom:22px}
+.l-principle-3 .medal svg{width:60px;height:60px}
+.l-principle-3 .join{top:86px}
+.tone-dark .icn svg path:first-child{stroke:#fff}
+/* checklist: the tick sits on the icon's corner */
+.l-checklist .icw{position:relative;flex:none}
+.l-checklist .item .icw .tk{position:absolute;left:auto;top:auto;right:-6px;bottom:-6px;width:22px;height:22px;border-radius:50%;background:#fff;font-size:12px}
+.l-flow-checkpoints .nodes svg.wire{position:absolute;left:0;top:0;width:100%;height:1px;overflow:visible;z-index:0}
+.l-flow-checkpoints .nodes > .node{z-index:1}

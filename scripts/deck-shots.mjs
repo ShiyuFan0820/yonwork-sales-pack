@@ -24,7 +24,7 @@ await app.waitForFunction(() => !!(window).__ywsp?.sharing);
 
 const deckCtx = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" });
 const deck = await deckCtx.newPage();
-const problems = [];
+const problems = [], fills = [];
 deck.on("request", r => { if (!/^(data|blob|about):/.test(r.url())) problems.push(`deck made a network request: ${r.url()}`); });
 deck.on("pageerror", e => problems.push(`deck error: ${e.message}`));
 
@@ -39,7 +39,16 @@ const overflowJs = i => {
     if (bad) { out.push(`${e.tagName.toLowerCase()}.${String(e.className).split(" ")[0]} [${Math.round(r.left - R.left)},${Math.round(r.top - R.top)} → ${Math.round(r.right - R.left)},${Math.round(r.bottom - R.top)}] "${(e.textContent || "").trim().slice(0, 40)}"`); break; }
     if (e.scrollWidth > e.clientWidth + 2 && /^(P|H\d|SPAN|DIV|TD|LI)$/.test(e.tagName) && getComputedStyle(e).overflow !== "visible") { out.push(`clipped text in ${e.tagName.toLowerCase()} "${(e.textContent || "").trim().slice(0, 40)}"`); break; }
   }
-  return out;
+  // §I: share of the stage height the content uses (eyebrow top → lowest content), and whether it carries a visual
+  let top = 1e9, bottom = 0;
+  for (const e of sl.querySelectorAll(":scope > *:not(.foot), :scope > * *")) {
+    if (e.closest(".foot,.art")) continue;
+    const r = e.getBoundingClientRect(); if (!r.width || !r.height) continue;
+    top = Math.min(top, r.top - R.top); bottom = Math.max(bottom, r.bottom - R.top);
+  }
+  const share = (bottom - top) / 800;
+  const visual = !!sl.querySelector("svg:not(.art):not(.art *), .icn, img:not(.foot img), .bar, .medal, .mk, .tk, .tick, .dia, .dot");
+  return { out, share, visual };
 };
 
 async function shoot(html, n, dir, name) {
@@ -49,8 +58,12 @@ async function shoot(html, n, dir, name) {
   for (let i = 0; i < n; i++) {
     await deck.evaluate(k => (window).YWDeck.go(k), i);
     await deck.waitForTimeout(60);
-    const o = await deck.evaluate(overflowJs, i);
+    const { out: o, share, visual } = await deck.evaluate(overflowJs, i);
     if (o.length) problems.push(`${name} slide ${i + 1}: ${o[0]}`);
+    const id = await deck.evaluate(k => document.querySelectorAll(".deck.on .slide")[k].dataset.id, i);
+    fills.push([name, i + 1, id, share]);
+    if (share < 0.7 && !["cover", "thank-you"].includes(id)) problems.push(`${name} slide ${i + 1} (${id}): content uses ${Math.round(share * 100)}% of the stage height (under 70%)`);
+    if (!visual) problems.push(`${name} slide ${i + 1} (${id}): no visual (icon, diagram or chart shape)`);
     const f = path.join(dir, `${String(i + 1).padStart(2, "0")}.png`);
     await deck.screenshot({ path: f });
     files.push(f);
@@ -104,6 +117,9 @@ if (mode === "modules") {
   }
 }
 await browser.close(); srv.close();
+fs.writeFileSync(path.join(OUT, `fill-${mode}.tsv`), "deck\tslide\tid\tshare\n" + fills.map(f => `${f[0]}\t${f[1]}\t${f[2]}\t${f[3].toFixed(2)}`).join("\n"));
+const avg = fills.length ? fills.reduce((a, f) => a + f[3], 0) / fills.length : 0;
+console.log(`stage fill: average ${Math.round(avg * 100)}%, lowest ${fills.length ? Math.round(Math.min(...fills.filter(f => !["cover", "thank-you"].includes(f[2])).map(f => f[3])) * 100) : 0}% (shots/deck/fill-${mode}.tsv)`);
 for (const p of problems) console.log("PROBLEM " + p);
 console.log(`${count} slides → shots/deck/ · ${problems.length} problem(s)`);
 process.exit(problems.length ? 1 : 0);

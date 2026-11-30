@@ -13,4 +13,5 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install pyyaml
       - run: npm ci
+      - run: npm run typecheck
       - run: npm run build -- --strict

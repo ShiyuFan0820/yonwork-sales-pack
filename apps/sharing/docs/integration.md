@@ -1,3 +1,5 @@
+> Superseded: the deck builder is now the Sharing tool of the YonWork Sales Pack. See `docs/integration.md` at the pack root.
+
 # How the deck builder fits into the AI Sales Kit
 
 The **AI Sales Kit** (AI 销售资料包) is the starter-pack hub. It walks a salesperson through four steps, and each step

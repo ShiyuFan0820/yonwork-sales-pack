@@ -76,7 +76,7 @@ a{color:inherit}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- page heading used by every tool ---------- */
-.page{padding:28px 0 72px}
+.page{padding-top:28px;padding-bottom:72px}
 .eyebrow{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
 .h-title{font-family:var(--display);font-weight:800;font-size:28px;line-height:1.25;letter-spacing:-.01em;margin:6px 0 0}
 .sub{font-size:14px;color:var(--ink2);margin-top:6px}

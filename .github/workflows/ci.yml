@@ -1,4 +1,4 @@
-# Strict build on every push and pull request. Builds dist/ only: nothing is deployed (Q1 is open).
+# Strict build on every push and pull request. Deploying is pages.yml.
 name: ci
 on: [push, pull_request]
 jobs:

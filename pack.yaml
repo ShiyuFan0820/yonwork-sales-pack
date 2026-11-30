@@ -11,6 +11,11 @@ cases:
   # library's public site. Move the library to the company domain = change this one line.
   public_url: "https://chunnsshing.github.io/yonyou-ai-cases/"
 
+quote:
+  # The Excel quotation goes to clients. Its terms clause names a public Terms and Conditions page:
+  # never a page inside this internal pack. Default: the existing public estimator's Terms (Q3/Q4).
+  terms_url: "https://chunnsshing.github.io/yonwork-estimator/#terms"
+
 # The three tools, in top-bar order. `key` is the keyboard shortcut on the home page.
 tools:
   - id: quote

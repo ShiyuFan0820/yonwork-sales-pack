@@ -166,7 +166,7 @@ export function collect(root = ROOT) {
   const tokens = loadTokens(root);
   return {
     data: {
-      pack: { name: pack.name, label: pack.label, default_lang: pack.default_lang, tools: pack.tools, cases_public_url: pack.cases.public_url },
+      pack: { name: pack.name, label: pack.label, default_lang: pack.default_lang, tools: pack.tools, cases_public_url: pack.cases.public_url, quote_terms_url: pack.quote.terms_url },
       site: lib.site, cases: lib.cases, visuals: lib.visuals, workflows: wf.workflows,
     },
     tokens,

@@ -1,0 +1,28 @@
+# Daily: move the case-library submodule to the library's latest main; commit the new pin only if the
+# strict build passes. The library itself is never modified from here.
+name: sync-cases
+on:
+  schedule: [{ cron: "30 22 * * *" }]   # 06:30 Singapore time
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { submodules: true }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pyyaml
+      - run: npm ci
+      - run: npm run sync:cases
+      - name: Commit the new pin
+        run: |
+          if git diff --quiet -- sources/yonyou-ai-cases; then echo "No change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sources/yonyou-ai-cases
+          git commit -m "Sync cases to $(git -C sources/yonyou-ai-cases rev-parse --short HEAD)"
+          git push

@@ -1,322 +1,20 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>YonWork AI Estimator</title>
-<link rel="icon" href="data:,">
-<style>
-:root{
-  --ink:#1C1C1E;--ink2:#48484A;--muted:#86868B;
-  --red:#E3202C;--red-deep:#B3121E;--red-tint:rgba(227,32,44,.09);--red-tint2:rgba(227,32,44,.15);
-  --grad:linear-gradient(135deg,#FF5B48 0%,#E3172A 100%);
-  --amber:#9A5A06;--amber-tint:rgba(240,150,40,.17);
-  --teal:#0B6F63;--teal-tint:rgba(20,170,150,.15);
-  --line:rgba(20,20,40,.09);
-  --fill:rgba(255,255,255,.6);
-  --glass:radial-gradient(140% 90% at 0% 0%,rgba(255,255,255,.55),rgba(255,255,255,0) 42%),linear-gradient(160deg,rgba(255,255,255,.72),rgba(255,255,255,.46));
-  --glass-hi:radial-gradient(140% 90% at 0% 0%,rgba(255,255,255,.6),rgba(255,255,255,0) 42%),linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,.74));
-  --blur:blur(28px) saturate(190%);
-  --edge:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.5),inset 0 -1px 1px rgba(255,255,255,.25);
-  --lift:0 1px 2px rgba(20,20,40,.04),0 12px 30px -14px rgba(20,20,40,.16);
-  --r:22px;
-  --c1:#D72631;--c2:#D68A00;--c3:#3D5AFE;--c4:#0B8F80;--c5:#A64AC9;
-  --ease:cubic-bezier(.2,.9,.25,1);
-}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html,body{margin:0}
-body{font:14px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#F4F4F6;min-height:100vh;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:
-  radial-gradient(44vw 38vw at 0% -8%,rgba(255,110,90,.13),transparent 62%),
-  radial-gradient(40vw 34vw at 104% 0%,rgba(255,185,165,.16),transparent 62%),
-  radial-gradient(50vw 44vw at 80% 110%,rgba(190,198,222,.30),transparent 62%),
-  radial-gradient(40vw 36vw at -4% 100%,rgba(222,226,238,.45),transparent 62%),
-  linear-gradient(180deg,#F8F8FA,#F1F1F4)}
-button,input{font:inherit;color:inherit}
-button{-webkit-tap-highlight-color:transparent}
-.num{font-variant-numeric:tabular-nums}
-.glass{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--edge),var(--lift);border-radius:var(--r)}
-.wrap{max-width:1480px;margin:0 auto;padding:12px 28px 64px}
+// Quotation: the YonWork AI estimator, ported 1:1 from chunnsshing/yonwork-estimator (index.html, commit 190def2).
+// Behaviour, CONFIG, AGENTS, TC, Terms, FAQ and the Excel export are unchanged. What changed for the pack:
+// - WORKFLOWS comes from the case library + apps/quote/pricing.yaml at build time (one source, brief §3.2);
+//   unpriced workflows show "Not priced yet" and can't be ticked;
+// - language is the pack's shared state; views are #/quote, #/quote/faq, #/quote/terms;
+// - the Excel quote cites a public Terms page (pack.yaml quote.terms_url), never the internal pack;
+// - the look follows the pack's tokens (quote.css). Do not change numbers, rates, terms or wording here.
+import DATA from "virtual:pack";
+import { isZh } from "../../packages/ui/lang";
+import { visualSvg } from "../../packages/ui/visuals";
 
-/* top bar */
-.top{position:sticky;top:12px;z-index:30;display:flex;align-items:center;gap:10px;padding:9px 10px 9px 12px;border-radius:20px;margin-bottom:14px}
-.mark{width:36px;height:36px;border-radius:11px;background:var(--grad);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 14px -4px rgba(227,32,44,.55);display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;letter-spacing:.02em;flex:none}
-.top h1{margin:0 6px 0 2px;font-size:18px;line-height:1.15;font-weight:750;letter-spacing:-.015em;flex:1;min-width:0}
-.top h1 small{display:block;font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pill{display:inline-flex;background:var(--fill);border-radius:999px;padding:3px;box-shadow:inset 0 0 0 1px var(--line);flex:none}
-.pill button{border:0;background:none;padding:6px 12px;border-radius:999px;cursor:pointer;font-weight:600;font-size:13px;color:var(--ink2);transition:background .2s,color .2s}
-.pill button.on{background:#fff;color:var(--red);box-shadow:0 1px 3px rgba(20,20,40,.15)}
-.btn{border:0;background:var(--fill);box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;padding:8px 15px;font-weight:600;font-size:13.5px;color:var(--ink2);cursor:pointer;transition:transform .1s ease-out,background .2s;flex:none;white-space:nowrap}
-.btn:hover{background:#fff}
-.btn.primary{background:var(--grad);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 18px -6px rgba(227,32,44,.6)}
-.btn.primary:hover{filter:brightness(1.06)}
-.btn:active,.chip:active,.seg button:active,.stepper button:active,.agent:active,.erp button:active,.check:active,.pill button:active{transform:scale(.96);transition:transform 80ms ease-out}
-
-/* layout */
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
-.col{display:flex;flex-direction:column;gap:14px;min-width:0}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.grid2.one{grid-template-columns:1fr}
-.card{padding:16px 18px 18px}
-.chead{display:flex;align-items:center;gap:10px}
-.badge{width:26px;height:26px;border-radius:8px;background:rgba(20,20,40,.06);color:var(--ink2);font-weight:750;font-size:13px;display:grid;place-items:center;flex:none}
-.chead h2{margin:0;font-size:15.5px;line-height:1.2;font-weight:700;letter-spacing:-.005em}
-.chead .sub{font-size:12px;color:var(--muted);margin-top:1px}
-.chead .grow{flex:1;min-width:0}
-.tag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;letter-spacing:.02em;line-height:1.3}
-.tag.yearly{background:var(--red-tint);color:var(--red-deep)}
-.tag.onetime{background:var(--amber-tint);color:var(--amber)}
-.tag.payg{background:var(--teal-tint);color:var(--teal)}
-.tag.tbc{background:var(--amber-tint);color:var(--amber);font-size:10px}
-.amount{font-size:28px;font-weight:780;margin:10px 0 12px;letter-spacing:-.022em;line-height:1.1}
-.caption{font-size:12.5px;color:var(--muted)}
-.ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.ctl .caption{flex:1;min-width:130px}
-.stepper{display:inline-flex;align-items:center;background:var(--fill);border-radius:999px;padding:3px;box-shadow:inset 0 0 0 1px var(--line);flex:none}
-.stepper button{width:32px;height:32px;border-radius:50%;border:0;background:#fff;color:var(--red);font-size:18px;font-weight:700;cursor:pointer;line-height:1;box-shadow:0 1px 3px rgba(20,20,40,.14)}
-.stepper input{width:64px;border:0;background:none;text-align:center;font-size:17px;font-weight:650;outline:none}
-.hint{display:flex;gap:8px;align-items:center;background:rgba(20,20,40,.04);color:var(--ink2);border-radius:12px;padding:8px 10px;font-size:12.5px;font-weight:500;margin-top:10px}
-.warn,.info,.err{display:flex;gap:8px;align-items:flex-start;border-radius:12px;padding:9px 11px;font-size:12.5px;font-weight:500;margin-top:10px}
-.warn{background:var(--amber-tint);color:var(--amber)}
-.info{background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink2)}
-.err{background:var(--red-tint2);color:var(--red-deep);font-weight:650;align-items:center}
-.amtrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 12px;flex-wrap:wrap}
-.amtrow .amount{margin:0}
-.amtrow .seg{margin:0;flex:0 1 270px;min-width:220px}
-.caption .tip{display:block;color:var(--ink2);font-weight:550;margin-top:2px}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--fill);border-radius:14px;padding:4px;margin-bottom:12px;box-shadow:inset 0 0 0 1px var(--line)}
-.seg button{border:0;background:none;border-radius:11px;padding:6px 8px;font-weight:650;color:var(--ink2);cursor:pointer;line-height:1.2;font-size:13.5px;transition:background .2s,color .2s}
-.seg button small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
-.seg button.on{background:#fff;color:var(--red);box-shadow:0 1px 4px rgba(20,20,40,.16)}
-
-/* ERP platform */
-.plat{display:flex;align-items:center;gap:16px;padding:12px 12px 12px 18px}
-.plat .lbl{flex:none}
-.plat .lbl b{display:block;font-size:15px;font-weight:700}
-.plat .lbl span{font-size:12px;color:var(--muted)}
-.erp{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--fill);padding:4px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);max-width:600px;margin-left:auto}
-.erp button{border:0;background:none;border-radius:12px;padding:8px 10px;cursor:pointer;display:flex;align-items:baseline;gap:8px;justify-content:center;color:var(--ink2);transition:background .25s,color .25s}
-.erp button b{font-size:15px;font-weight:800;letter-spacing:.02em}
-.erp button span{font-size:12.5px;font-weight:550;opacity:.75}
-.erp button.on{background:#fff;color:var(--red);box-shadow:0 1px 4px rgba(20,20,40,.14),inset 0 0 0 1px rgba(227,32,44,.25)}
-.erp button.on span{opacity:.85;color:var(--ink2)}
-
-/* switch */
-.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
-.switch input{appearance:none;-webkit-appearance:none;width:50px;height:30px;border-radius:999px;background:rgba(20,20,40,.24);position:relative;cursor:pointer;flex:none;transition:background .25s;margin:0}
-.switch input::after{content:"";position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18);transition:transform .3s var(--ease)}
-.switch input:checked{background:var(--red)}
-.switch input:checked::after{transform:translateX(20px)}
-.switch.care{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-.switch.care .tag{vertical-align:middle;margin-left:4px}
-.label{font-weight:650;color:var(--ink);font-size:14px}
-
-/* section 3: chosen workflows */
-.chosen{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
-.chosen .it{display:flex;align-items:center;gap:10px;min-height:46px;border-top:1px solid var(--line);padding:5px 0}
-.chosen .it .t{flex:1;min-width:0;border:0;background:none;padding:0;text-align:left;cursor:pointer}
-.chosen .it .t b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chosen .it .t span{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chosen .it .t:hover b{color:var(--red)}
-.x{border:0;background:none;color:#C2B0B4;font-size:18px;cursor:pointer;line-height:1;padding:2px;border-radius:50%}
-.x:hover{color:var(--red)}
-.price{font-weight:700;white-space:nowrap;text-align:right}
-.price .tag{margin-left:6px;vertical-align:1px}
-.empty{font-size:12.5px;color:var(--muted);background:rgba(255,255,255,.45);border:1.5px dashed rgba(20,20,40,.18);border-radius:14px;padding:12px 14px;text-align:center}
-
-/* section 4: agents */
-.agents{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.agent{border:0;text-align:left;background:var(--fill);border-radius:16px;padding:12px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:4px;transition:box-shadow .2s,background .2s;min-width:0}
-.agent .row{display:flex;align-items:center;gap:8px;min-width:0}
-.agent .ck{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(20,20,40,.25);display:grid;place-items:center;color:#fff;font-size:12px;font-weight:900;flex:none;transition:background .2s}
-.agent b{font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.agent .alt{font-size:12px;color:var(--muted);padding-left:30px}
-.agent .p{font-size:16px;font-weight:750;padding-left:30px;margin-top:2px}
-.agent .p small{font-size:12px;font-weight:550;color:var(--muted)}
-.agent:hover{background:rgba(255,255,255,.8)}
-.agent.on{background:#fff;box-shadow:inset 0 0 0 1.5px var(--red),0 6px 16px -10px rgba(20,20,40,.25)}
-.agent.on .ck{background:var(--grad);box-shadow:none}
-#secAgent.need{box-shadow:var(--edge),0 0 0 2px rgba(227,32,44,.6),var(--lift)}
-.req{font-size:10.5px;font-weight:700;color:#fff;background:var(--grad);border-radius:999px;padding:3px 9px;white-space:nowrap}
-@keyframes nudge{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.nudge{animation:nudge .32s ease 2}
-
-/* catalogue */
-.cat-head{display:flex;align-items:baseline;gap:12px;margin:12px 4px 4px;flex-wrap:wrap}
-.cat-head h2{margin:0;font-size:20px;font-weight:750;letter-spacing:-.018em}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;margin:2px 0 4px;scrollbar-width:none}
-.chip{border:0;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px var(--line);border-radius:999px;padding:7px 12px;font-weight:600;font-size:13px;color:var(--ink2);cursor:pointer;white-space:nowrap;display:flex;gap:6px;align-items:center;transition:background .2s,color .2s}
-.chip i{font-style:normal;font-size:11.5px;font-weight:700;background:var(--red-tint);color:var(--red-deep);border-radius:999px;padding:0 6px}
-.chip.on{background:#fff;color:var(--red-deep);box-shadow:inset 0 0 0 1.5px rgba(227,32,44,.45)}
-.chip.on i{background:var(--red-tint);color:var(--red-deep)}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px}
-.wf{display:flex;gap:12px;align-items:flex-start;padding:14px 14px 12px;border-radius:18px;transition:box-shadow .2s,transform .2s var(--ease)}
-.wf:hover{transform:translateY(-1px)}
-.wf.sel{box-shadow:var(--edge),inset 0 0 0 1.5px rgba(227,32,44,.55),var(--lift)}
-.check{width:24px;height:24px;border-radius:7px;border:0;box-shadow:inset 0 0 0 2px rgba(20,20,40,.22);background:rgba(255,255,255,.75);cursor:pointer;flex:none;display:grid;place-items:center;color:#fff;font-weight:900;font-size:13px;margin-top:1px;padding:0;transition:background .2s}
-.wf.sel .check{background:var(--grad);box-shadow:none}
-.open{flex:1;display:flex;flex-direction:column;gap:8px;border:0;background:none;text-align:left;cursor:pointer;padding:0;min-width:0}
-.open .t b{display:block;font-size:14px;font-weight:650;line-height:1.3}
-.open .t .alt{display:block;font-size:12px;color:var(--muted);margin-top:1px}
-.open .foot{display:flex;align-items:center;gap:8px;width:100%}
-.dom{display:inline-block;font-size:11px;font-weight:600;background:rgba(20,20,40,.04);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink2);border-radius:999px;padding:2px 8px}
-.open .foot .price{margin-left:auto;font-size:13.5px}
-.wf.sel .open .foot .price{color:var(--red-deep)}
-.more{font-size:12px;font-weight:650;color:var(--red);white-space:nowrap}
-.open:hover .t b{color:var(--red-deep)}
-
-/* aside */
-.aside{position:sticky;top:80px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 92px);overflow:auto;padding:2px 2px 6px;margin:-2px;scrollbar-width:thin}
-.hero{border-radius:var(--r);padding:18px;color:var(--ink);background:var(--glass-hi);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--edge),var(--lift);flex:none}
-.hero .l{font-size:13px;font-weight:650;color:var(--red-deep)}
-.hero .big{font-size:38px;font-weight:800;letter-spacing:-.028em;line-height:1.05;margin:4px 0 14px}
-.kpis{background:rgba(20,20,40,.035);border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);padding:2px 12px}
-.kpi{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0}
-.kpi + .kpi{border-top:1px solid var(--line)}
-.kpi .a{font-size:12.5px;font-weight:650;min-width:0;color:var(--ink2)}
-.kpi .a small{font-size:10.5px;font-weight:500;color:var(--muted);margin-left:6px}
-.kpi .v{font-size:15px;font-weight:780;letter-spacing:-.01em;white-space:nowrap}
-.hero .fine{font-size:11.5px;color:var(--muted);margin-top:10px}
-.alert{display:flex;gap:6px;align-items:center;background:var(--red-tint);color:var(--red-deep);border-radius:12px;padding:8px 10px;font-size:12.5px;font-weight:650;margin:-4px 0 12px;cursor:pointer;border:0;width:100%;text-align:left}
-.aside .card h2,.side-h{margin:0;font-size:15.5px;font-weight:700}
-.stack{display:flex;gap:2px;height:12px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px var(--line);margin:12px 0 4px}
-.stack i{display:block;height:100%;min-width:4px}
-.rows{display:flex;flex-direction:column}
-.rowx{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
-.rowx:first-child{border-top:0}
-.rowx .dot{width:10px;height:10px;border-radius:3px}
-.rowx .nm{font-weight:600;font-size:13px;min-width:0}
-.rowx .nm small{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:2px}
-.rowx .nm small .tag{font-size:9.5px;padding:1px 7px;margin-right:4px}
-.rowx .v{font-weight:750;text-align:right;font-size:14px;white-space:nowrap}
-.rowx .v .off{color:var(--muted);font-size:12.5px;font-weight:600}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.field{width:100%;min-width:0;border:0;background:var(--fill);box-shadow:inset 0 0 0 1px var(--line);border-radius:12px;padding:9px 11px;outline:none;font-size:13px;transition:box-shadow .15s,background .15s}
-.field:focus{box-shadow:inset 0 0 0 2px var(--red);background:#fff}
-
-/* detail sheet */
-.scrim{position:fixed;inset:0;z-index:50;background:rgba(20,20,30,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center;padding:28px;opacity:0;transition:opacity .22s ease}
-.scrim.show{opacity:1}
-.sheet{width:min(760px,100%);max-height:min(88vh,860px);overflow:auto;border-radius:26px;background:var(--glass-hi);-webkit-backdrop-filter:blur(40px) saturate(190%);backdrop-filter:blur(40px) saturate(190%);box-shadow:var(--edge),0 30px 80px -20px rgba(120,10,25,.45);transform:translateY(16px) scale(.97);transition:transform .34s var(--ease);overscroll-behavior:contain}
-.scrim.show .sheet{transform:none}
-.sh-head{position:sticky;top:0;z-index:2;display:flex;gap:12px;align-items:flex-start;padding:18px 18px 12px 22px;background:linear-gradient(180deg,rgba(252,252,253,.96) 70%,rgba(252,252,253,0))}
-.sh-head h3{margin:6px 0 2px;font-size:21px;font-weight:750;letter-spacing:-.018em;line-height:1.2}
-.xbtn{width:32px;height:32px;border-radius:50%;border:0;background:rgba(20,20,40,.08);color:var(--ink2);font-size:15px;cursor:pointer;flex:none}
-.xbtn:hover{background:rgba(20,20,40,.14)}
-.sh-body{padding:0 22px 8px}
-.h3{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
-.sh-body p{margin:0 0 6px;font-size:13.5px;color:var(--ink2)}
-.sh-body p.sum{font-weight:600;color:var(--ink);font-size:14.5px}
-.legend{display:flex;gap:14px;font-size:11.5px;font-weight:600;color:var(--ink2);margin:0 0 8px}
-.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:5px}
-.steps{list-style:none;margin:0 0 6px;padding:0}
-.steps li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;padding:4px 0;position:relative}
-.steps li::before{content:"";position:absolute;left:12px;top:30px;bottom:-4px;width:2px;background:rgba(20,20,40,.14);border-radius:2px}
-.steps li:last-child::before{display:none}
-.steps .n{width:26px;height:26px;border-radius:50%;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
-.steps b{display:block;font-weight:650;font-size:13.5px;padding-top:3px}
-.steps em{display:block;font-style:normal;color:var(--muted);font-size:12.5px}
-.costs{background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px var(--line);border-radius:16px;margin:14px 0 10px}
-.costs > div{padding:11px 14px}
-.costs > div + div{border-top:1px solid var(--line)}
-.costs .k{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;font-weight:650;color:var(--ink2)}
-.costs .k b{font-size:14px;color:var(--ink)}
-.costs .note{font-size:12px;color:var(--muted)}
-.link{color:var(--red);font-weight:650;text-decoration:none;font-size:13.5px}
-.link:hover{text-decoration:underline}
-.sh-foot{position:sticky;bottom:0;display:flex;align-items:center;gap:12px;padding:12px 18px 14px 22px;background:rgba(252,252,253,.9);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 1px 0 var(--line)}
-.sh-foot .price{flex:1;text-align:left;font-size:17px}
-
-/* toast + mobile bar */
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;z-index:60;padding:11px 18px;border-radius:999px;font-weight:650;font-size:13.5px;color:var(--red-deep);pointer-events:none;transition:opacity .2s,transform .32s var(--ease);background:var(--glass-hi)}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.bar{display:none}
-
-/* FAQ + Terms views */
-.nav button{padding:6px 13px}
-.docs{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start;max-width:1200px;margin:0 auto}
-.toc{position:sticky;top:80px;padding:8px;border-radius:18px;display:flex;flex-direction:column;gap:2px;max-height:calc(100vh - 92px);overflow:auto;scrollbar-width:thin}
-.toc button{border:0;background:none;text-align:left;padding:7px 10px;border-radius:10px;font-size:13px;font-weight:550;color:var(--ink2);cursor:pointer;display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px;align-items:baseline;transition:background .15s,color .15s}
-.toc button:hover{background:rgba(20,20,40,.05)}
-.toc button.on{background:#fff;color:var(--red-deep);box-shadow:0 1px 3px rgba(20,20,40,.12)}
-.toc button i{font-style:normal;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-.doccol{display:flex;flex-direction:column;gap:14px;min-width:0}
-.dochead h2{margin:0 0 4px;font-size:22px;font-weight:750;letter-spacing:-.02em}
-.search{margin-top:12px;background:#fff;font-size:14px}
-.faqcat{padding:4px 20px 6px;scroll-margin-top:90px}
-.faqcat h3{margin:14px 0 2px;font-size:15px;font-weight:700}
-.qa + .qa{border-top:1px solid var(--line)}
-.qa summary{list-style:none;cursor:pointer;padding:12px 30px 12px 0;font-weight:600;font-size:14px;position:relative;border-radius:8px}
-.qa summary::-webkit-details-marker{display:none}
-.qa summary::after{content:"+";position:absolute;right:6px;top:9px;font-size:19px;font-weight:400;color:var(--muted);transition:transform .25s var(--ease)}
-.qa[open] summary::after{transform:rotate(45deg);color:var(--red)}
-.qa summary:hover{color:var(--red-deep)}
-.qa .ans{padding:0 0 14px;font-size:13.5px;color:var(--ink2);line-height:1.6}
-.tlink{border:0;background:var(--red-tint);color:var(--red-deep);font-size:11.5px;font-weight:650;border-radius:999px;padding:2px 9px;margin-left:2px;cursor:pointer;white-space:nowrap;vertical-align:1px}
-.tlink:hover{background:var(--red-tint2)}
-.terms{padding:26px 34px 32px;max-width:880px}
-.terms h2{font-size:24px;margin:0;font-weight:750;letter-spacing:-.022em}
-.terms .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px;color:var(--muted);font-size:12.5px}
-.terms .meta .btn{margin-left:auto;padding:6px 13px;font-size:12.5px}
-.terms section{scroll-margin-top:90px}
-.terms h3{font-size:15.5px;margin:24px 0 6px;font-weight:700;letter-spacing:-.005em}
-.terms ol{list-style:none;margin:0;padding:0}
-.terms li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:4px;padding:5px 0;font-size:13.5px;line-height:1.6;color:var(--ink2)}
-.terms li b{color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums}
-.zhnote{background:var(--red-tint);color:var(--red-deep);border-radius:12px;padding:9px 12px;font-size:13px;font-weight:600;margin:4px 0 6px}
-.flink{color:var(--red-deep);font-weight:650;text-decoration:none;white-space:nowrap}
-.flink:hover{text-decoration:underline}
-body:not(.v-estimator) .bar{display:none!important}
-@media (max-width:1180px){
-  .layout{grid-template-columns:minmax(0,1fr) 320px}
-  .hero .big{font-size:32px}
-  .fields{grid-template-columns:1fr}
-}
-@media (min-width:981px) and (max-height:860px){
-  .card{padding:14px 16px 16px}
-  .amount{font-size:25px;margin:8px 0 10px}
-  .hero{padding:16px}
-  .hero .big{font-size:32px;margin-bottom:12px}
-  .rowx{padding:6px 0}
-}
-@media (max-width:980px){
-  .docs{grid-template-columns:1fr}
-  .toc{position:static;flex-direction:row;overflow-x:auto;max-height:none}
-  .toc button{white-space:nowrap;display:flex}
-  .terms{padding:20px}
-  .layout{grid-template-columns:1fr}
-  .aside{position:static;max-height:none;overflow:visible}
-  .top{position:static;flex-wrap:wrap}
-  .bar{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:40;width:calc(100% - 32px);max-width:560px;justify-content:space-between;align-items:center;border-radius:999px;padding:13px 20px;font-weight:600;color:var(--ink2);text-decoration:none;font-size:14px}
-  .bar b{color:var(--red);font-size:17px;font-weight:800}
-  .wrap{padding-bottom:100px}
-}
-@media (max-width:700px){
-  .wrap{padding:12px 14px 100px}
-  .grid2,.chosen,.agents,.list{grid-template-columns:1fr}
-  .plat{flex-direction:column;align-items:stretch}
-  .erp{max-width:none;margin:0}
-  .top h1 small{white-space:normal}
-}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
-@media (prefers-reduced-transparency:reduce){.glass,.sheet,.chip,.scrim{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.glass,.sheet{background:#FFFFFF}}
-@media print{.bar,.toast,.scrim{display:none!important}body:not(.v-estimator) .top,body:not(.v-estimator) .toc,.noprint{display:none!important}body:not(.v-estimator)::before{display:none}body:not(.v-estimator){background:#fff}body:not(.v-estimator) .glass{box-shadow:none!important;background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}body:not(.v-estimator) .docs{display:block}.terms{max-width:none;padding:0}.qa:not([open]) .ans{display:block}}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header class="top glass">
-    <div class="mark" aria-hidden="true">YW</div>
-    <h1><span data-t="title"></span><small data-t="subtitle"></small></h1>
-    <div class="pill nav" role="tablist" aria-label="Pages"><button data-view="estimator" data-t="vEst"></button><button data-view="faq" data-t="vFaq"></button><button data-view="terms" data-t="vTerms"></button></div>
-    <div class="pill" role="group" aria-label="Language">
-      <button data-lang="en">English</button><button data-lang="zh">简体中文</button>
-    </div>
-    <button class="btn" id="reset" data-t="reset"></button>
-    <button class="btn primary" id="xlsxBtn" data-t="export"></button>
-  </header>
-
+export const MARKUP = `<div class="qt-bar">
+  <div class="qt-title"><h1 data-t="title"></h1><small data-t="subtitle"></small></div>
+  <div class="seg qt-views" role="tablist" aria-label="Pages"><button data-view="estimator" data-t="vEst"></button><button data-view="faq" data-t="vFaq"></button><button data-view="terms" data-t="vTerms"></button></div>
+  <div class="qt-actions"><button class="btn" id="reset" data-t="reset"></button><button class="btn primary" id="xlsxBtn" data-t="export"></button></div>
+</div>
+<div class="qt-in">
   <div class="layout" id="viewEst">
     <main class="col">
       <section class="glass plat">
@@ -395,7 +93,7 @@ body:not(.v-estimator) .bar{display:none!important}
           <div class="kpi"><div class="a"><span data-t="oneTime"></span><small>2 + 3</small></div><div class="v num" id="tOne"></div></div>
           <div class="kpi"><div class="a"><span data-t="three"></span><small data-t="threeSub"></small></div><div class="v num" id="tThree"></div></div>
         </div>
-        <div class="fine"><span id="fine"></span> <a class="flink" href="#terms" data-t="seeTerms"></a></div>
+        <div class="fine"><span id="fine"></span> <a class="flink" href="#/quote/terms" data-t="seeTerms"></a></div>
       </div>
       <div class="glass card">
         <h2 data-t="breakdown"></h2>
@@ -429,23 +127,24 @@ body:not(.v-estimator) .bar{display:none!important}
     <article class="glass card terms" id="termsDoc"></article>
   </div>
 </div>
-<a class="bar glass" href="#totals"><span data-t="first"></span><b class="num" id="barTotal"></b></a>
+<button class="bar glass" data-goto-id="totals"><span data-t="first"></span><b class="num" id="barTotal"></b></button>
 <div class="scrim" id="sheet" hidden><div class="sheet" id="sheetBox" role="dialog" aria-modal="true" aria-labelledby="shTitle"></div></div>
-<div class="toast glass" id="toast" role="status" aria-live="polite"></div>
+</div>`;
 
-<script>
-const CONFIG = { licence: 96, box: 20000, usersPerBox: 5, auPack: 300, auPerPack: 20000, maxPacks: 9999, rate: 950, maintRate: 0.10, years: 3, maxUsers: 9999, maxBoxes: 999,
-  caseSite: "https://chunnsshing.github.io/yonyou-ai-cases/#/case/" };
+/** root: the mounted view element (with MARKUP inside). api: the pack hooks (view, go, active, toast, termsUrl). */
+export function start(root, api) {
+const CONFIG = { licence: 96, box: 20000, usersPerBox: 5, auPack: 300, auPerPack: 20000, maxPacks: 9999, rate: 950, maintRate: 0.10, years: 3, maxUsers: 9999, maxBoxes: 999 };
 const ERPS = [["ys", "YS", "YonSuite"], ["yb", "YB", "YonBIP"], ["ncc", "NCC", "NC Cloud"]];
 /* Required on every ERP (at least one). Yearly fee per agent. */
 const AGENTS = [
   { id: "finance", en: "Finance Agent", zh: "财务智能体", price: 8100 },
   { id: "scm", en: "SCM Agent", zh: "供应链智能体", price: 8100 },
 ];
-const WORKFLOWS = [{"id":"sales-po-email-to-do","d":"sales","en":"Customer PO Email to Delivery","zh":"客户PO邮件到发货单全自动","sum":"PO emails become quotation and sales order; approve by reply; DO when stock allows","desc":"Customers email purchase orders in the body, as a PDF or as a spreadsheet, usually with product names and quantities only, and one name can map to several SKUs. Sales reads each email, settles SKU and price, then builds the quotation and sales order by hand. Approval means logging into the ERP, and a stock shortfall is often discovered late.","sum_zh":"PO邮件自动生成报价单和销售订单；回复即可审批；库存充足即生成发货单","desc_zh":"客户在邮件正文、PDF或电子表格中发送采购订单，通常只有品名和数量，而一个品名可能对应多个SKU。销售需逐封阅读邮件，确定SKU和价格，再手工制作报价单和销售订单。审批要登录ERP，库存不足也往往发现得很晚。","flow":[{"s":"Customer sends PO","n":"Body, PDF or spreadsheet","s_zh":"客户发送PO","n_zh":"正文、PDF或电子表格","l":"user"},{"s":"Read the PO","n":"Customer, items, qty, delivery date","s_zh":"读取PO","n_zh":"客户、品项、数量、交期","l":"ai"},{"s":"Resolve SKU","n":"From this customer's past orders","s_zh":"确定SKU","n_zh":"依据该客户历史订单","l":"ai"},{"s":"Create quotation","n":"Priced from the list, emailed out","s_zh":"生成报价单","n_zh":"按价目表定价并邮件发出","l":"erp"},{"s":"Convert to SO","n":"Straight from the SQ, pending approval","s_zh":"转为销售订单","n_zh":"由报价单直接生成，待审批","l":"erp"},{"s":"Approve by reply","n":"2pm daily digest; reply to approve","s_zh":"回复审批","n_zh":"每日下午2点汇总；回复即审批","l":"user"},{"s":"Check stock","n":"Reads the reply, checks each line","s_zh":"检查库存","n_zh":"读取回复，逐行检查","l":"ai"},{"s":"Create DO","n":"Or a shortfall report if short","s_zh":"生成发货单","n_zh":"库存不足则出具缺货报告","l":"erp"}],"price":8075},{"id":"ana-marketing-intelligence","d":"analytics","en":"Marketing Intelligence Brief","zh":"营销洞察简报","sum":"Finds significant sales changes and the SKUs, customers and channels driving them","desc":"Marketing wants ERP and marketplace sales data turned into insight it can act on: whether growth came from a campaign or something else, which SKUs, customers and channels drive a change, and which lines are fast or slow movers. It also wants one daily view across all products. Today the analysis is done by hand.","sum_zh":"识别显著的销售变化，以及驱动变化的SKU、客户和渠道","desc_zh":"市场部希望将ERP和电商平台的销售数据转化为可执行的洞察：增长来自促销活动还是其他因素，哪些SKU、客户和渠道带动了变化，哪些产品畅销、哪些滞销。同时希望每天有一个覆盖全部产品的统一视图。目前这些分析全靠手工完成。","flow":[{"s":"Scheduled run","n":"Daily or weekly","s_zh":"定时运行","n_zh":"每日或每周","l":"ai"},{"s":"Read ERP sales","n":"By SKU, customer, channel, price","s_zh":"读取ERP销售","n_zh":"按SKU、客户、渠道、价格","l":"erp"},{"s":"Read marketplaces","n":"Shopee, Lazada and other platforms","s_zh":"读取电商平台","n_zh":"Shopee、Lazada等平台","l":"ai"},{"s":"Detect changes","n":"Period comparison, attributed to SKU and channel","s_zh":"识别变化","n_zh":"期间对比，归因至SKU与渠道","l":"ai"},{"s":"Campaign impact","n":"Campaign window vs baseline; fast and slow movers","s_zh":"活动成效","n_zh":"活动期与基线对比；畅销与滞销","l":"ai"},{"s":"Marketing reviews","n":"Changes, drivers, risks, opportunities","s_zh":"市场部审阅","n_zh":"变化、驱动因素、风险、机会","l":"user"}],"price":3800,"tbc":true},{"id":"sc-replenishment-forecast","d":"supply-chain","en":"Smart Replenishment Forecast","zh":"智能补货预测","sum":"Forecasts demand and stock-out dates by SKU, with a latest order date and suggested quantity","desc":"Procurement has to order the right quantity at the right time, avoiding both stock-outs and overstock. That means weighing stock on hand, sales history, incoming POs, supplier lead times, MOQ, batch expiry and planned campaigns. Today this is compiled by hand and judged on experience, and warehouse stock is not updated in the system every day.","sum_zh":"按SKU预测需求和断货日期，给出最晚下单日及建议采购量","desc_zh":"采购需要在合适的时间订购合适的数量，既要避免断货，也要避免积压。这需要综合考虑现有库存、销售历史、在途PO、供应商交期、最小起订量、批次效期和计划中的促销活动。目前全靠手工汇总、凭经验判断，而且仓库库存并非每天都在系统中更新。","flow":[{"s":"Scheduled run","n":"Daily or weekly","s_zh":"定时运行","n_zh":"每日或每周","l":"ai"},{"s":"Read stock & sales","n":"On hand, sales history, open POs","s_zh":"读取库存与销售","n_zh":"现存量、销售历史、未完成PO","l":"erp"},{"s":"Supply inputs","n":"Lead time, MOQ, expiry, campaigns","s_zh":"补充参数","n_zh":"交期、MOQ、效期、促销活动","l":"user"},{"s":"Forecast demand","n":"Per SKU, with days of cover","s_zh":"预测需求","n_zh":"按SKU，含可供天数","l":"ai"},{"s":"Latest order date","n":"Stock-out date minus lead time","s_zh":"最晚下单日","n_zh":"断货日期减去交期","l":"ai"},{"s":"Recommend qty","n":"MOQ-aware; flags slow movers","s_zh":"建议数量","n_zh":"考虑MOQ；标出滞销品","l":"ai"},{"s":"Buyer raises POs","n":"Reviews and orders","s_zh":"采购员下单","n_zh":"审核后下PO","l":"user"}],"price":4275},{"id":"fin-ecommerce-settlement-recon","d":"finance","en":"Marketplace Settlement Recon","zh":"电商平台结算自动对账","sum":"Payouts split into fees and matched to orders, invoices, receipts; finance sees exceptions","desc":"The company sells on Shopee, Lazada, Shopify and TikTok Shop, with thousands of transactions a month. Platform payouts are net of commissions, vouchers and refunds, so finance first deducts platform charges to get the actual amount, then matches each one against orders, invoices and receipts in the ERP before posting.","sum_zh":"平台回款拆分费用，自动匹配订单、发票和收款；财务只需处理异常","desc_zh":"公司在Shopee、Lazada、Shopify和TikTok Shop销售，每月交易数以千计。平台回款已扣除佣金、优惠券和退款，财务需先扣减平台费用得出实收金额，再逐笔与ERP中的订单、发票和收款核对后才能入账。","flow":[{"s":"Provide reports","n":"Settlement and payout reports per platform","s_zh":"提供报表","n_zh":"各平台结算及回款报表","l":"user"},{"s":"Parse settlements","n":"Commissions, vouchers, refunds, adjustments","s_zh":"解析结算","n_zh":"佣金、优惠券、退款、调整","l":"ai"},{"s":"Read ERP records","n":"Orders, invoices and receipts","s_zh":"读取ERP记录","n_zh":"订单、发票和收款","l":"erp"},{"s":"Match each line","n":"Order, invoice, payment, settlement","s_zh":"逐笔匹配","n_zh":"订单、发票、付款、结算","l":"ai"},{"s":"Auto-post","n":"High-confidence matches posted with fee lines","s_zh":"自动入账","n_zh":"高置信度匹配连同费用行入账","l":"erp"},{"s":"Finance reviews","n":"Exceptions only, each with a reason","s_zh":"财务审核","n_zh":"仅处理异常，并附原因","l":"user"}],"price":4750},{"id":"ana-management-brief","d":"analytics","en":"Management Exception Brief","zh":"管理层异常简报","sum":"Rolls up open exceptions and major changes from each workflow, ranked by impact, into one brief","desc":"Management needs a view of performance, risks and exceptions, but the information is spread across sales, finance, warehouse, procurement and marketing reports that have to be read one by one. This scenario sits on top of the order, reconciliation, fulfilment, replenishment and marketing workflows once they produce output.","sum_zh":"汇总各业务流程中未处理的异常和重大变化，按影响排序，形成一份简报","desc_zh":"管理层需要掌握经营表现、风险和异常，但信息分散在销售、财务、仓库、采购和市场报表中，只能逐份查阅。该场景建立在订单、对账、发货、补货和营销流程之上，待这些流程产出结果后即可运行。","flow":[{"s":"Collect outputs","n":"Orders, recon, fulfilment, replenishment, marketing","s_zh":"收集输出","n_zh":"订单、对账、发货、补货、营销","l":"ai"},{"s":"Gather exceptions","n":"Unresolved exceptions and major changes","s_zh":"汇总异常","n_zh":"未解决异常与重大变化","l":"ai"},{"s":"Rank by impact","n":"Ordered by business impact","s_zh":"按影响排序","n_zh":"按业务影响排列","l":"ai"},{"s":"Management reviews","n":"Drill down to the source workflow","s_zh":"管理层审阅","n_zh":"可下钻至源流程","l":"user"}],"price":3325,"tbc":true},{"id":"fin-month-end-invoice","d":"finance","en":"Month-end Invoice Generation","zh":"月结发票自动生成","sum":"Each customer's usage is cut off on its own billing cycle, priced on its contract terms and drafted on the invoice template","desc":"Customers bill on different cycles (15th to 14th, 25th to 24th), and leased RFID linen, customer-owned goods and COG each use their own calculation. Month-end means chasing unsubmitted DOs, merging three methods onto one invoice, applying each customer's pricing rules, surcharge and GST, then formatting it all by hand.","sum_zh":"按每个客户各自的账期截取用量，依合同条款计价，并生成发票草稿","desc_zh":"客户账期各不相同（如15日至14日、25日至24日），租赁RFID布草、客户自有物品和COG各有计算方式。每到月末，要追未提交的送货单，把三种计算合并到一张发票，再逐个套用客户的定价规则、附加费和消费税，最后手工排版。","flow":[{"s":"Month-end run","n":"Per customer, on its own billing cycle","s_zh":"月末运行","n_zh":"按客户各自的账期","l":"user"},{"s":"Read usage data","n":"Cut off by billing cycle","s_zh":"读取用量数据","n_zh":"按账期截取","l":"erp"},{"s":"Check pending DOs","n":"Flag DOs not yet submitted","s_zh":"检查待提交送货单","n_zh":"标记尚未提交的送货单","l":"ai"},{"s":"Merge L / R / COG","n":"Each method calculated, then one invoice","s_zh":"合并 L / R / COG","n_zh":"分别计算后合并为一张发票","l":"ai"},{"s":"Read contract terms","n":"Pricing rules via the API","s_zh":"读取合同条款","n_zh":"通过API获取定价规则","l":"erp"},{"s":"Price, surcharge, GST","n":"Surcharge before 9% GST, rounded per line","s_zh":"计价、附加费、消费税","n_zh":"附加费先于9%消费税，逐行取整","l":"ai"},{"s":"Draft invoice","n":"On the template, with a usage report","s_zh":"发票草稿","n_zh":"按发票模板生成，附用量报告","l":"user"}],"case":false,"price":5700},{"id":"ana-month-end-analysis","d":"analytics","en":"Month-End Analysis & Forecast","zh":"月结数据分析与预测","sum":"After the close, data becomes month-on-month comparison, commentary, budget and forecast","desc":"Daily transactions (AP, AR, payroll) are reconciled against bank and collections and then closed. Today the output is system reports and Excel, and a set of analysis views is rebuilt by hand each month. There are two routes: YonWork reads the close directly, or reads from a BI layer loaded first. Outputs are the same; they differ in later flexibility and up-front build.","sum_zh":"月结完成后，数据自动生成环比对比、分析说明、预算与预测","desc_zh":"日常交易（应付、应收、薪资）与银行及收款对账后完成月结。目前产出的是系统报表和Excel，每月还要手工重做一套分析视图。实施有两种路径：YonWork直接读取月结数据，或先加载到BI层再读取。两者产出相同，区别在于后续灵活性和前期搭建投入。","flow":[{"s":"Transactions","n":"AP, AR, payroll","s_zh":"日常交易","n_zh":"应付、应收、薪资","l":"erp"},{"s":"Auto reconcile","n":"Bank and collections","s_zh":"自动对账","n_zh":"银行与收款","l":"erp"},{"s":"Month-end close","n":"The closed data set","s_zh":"月末结账","n_zh":"已结账数据集","l":"erp"},{"s":"Read the close","n":"Directly, or via a BI layer","s_zh":"读取月结","n_zh":"直接读取或经BI层","l":"ai"},{"s":"Organise & compare","n":"Month on month","s_zh":"整理对比","n_zh":"月度环比","l":"ai"},{"s":"Brief analysis","n":"Explains variances; rolling forecast","s_zh":"简要分析","n_zh":"解释差异；滚动预测","l":"ai"},{"s":"Review analysis","n":"Comparison, commentary, forecast","s_zh":"审阅分析","n_zh":"对比、说明、预测","l":"user"}],"price":3800,"tbc":true},{"id":"ana-product-sales-by-branch","d":"analytics","en":"Monthly Product Sales","zh":"月度产品销售看板","sum":"Last month's sales issues ranked by product, then one page per product, same layout every month","desc":"At the start of each month, management wants to know how much of each product sold last month. Today the sales issue documents are exported, then pivoted, sorted and charted by hand in Excel, so the layout changes each month and months are hard to compare.","sum_zh":"上月销售出库按产品排名，并为每个产品单列一页，版式每月统一","desc_zh":"每月初，管理层想了解上月各产品的销量。目前需导出销售出库单据，再在Excel中手工透视、排序和制图，因此每月版式不一，难以跨月对比。","flow":[{"s":"Ask for last month","n":"Defaults to the last full month","s_zh":"查询上月","n_zh":"默认上一个完整月","l":"user"},{"s":"Read sales issues","n":"Product Issue transactions only","s_zh":"读取销售出库","n_zh":"仅限产品出库交易","l":"erp"},{"s":"Aggregate and rank","n":"By product, high to low","s_zh":"汇总排名","n_zh":"按产品，由高到低","l":"ai"},{"s":"View the dashboard","n":"Ranking page, then one page per product","s_zh":"查看看板","n_zh":"排名页，及每个产品一页","l":"user"}],"price":3800},{"id":"fin-company-financial-overview","d":"finance","en":"Company Financial Overview","zh":"公司财务状况一页总览","sum":"Ask how the company is doing; GL, AR/AP, cash flow and bank balances become a one-page overview","desc":"When management asks how the company is doing, finance pulls GL balances, AR and AP ageing, cash flow, bank balances, fixed assets and inventory cost one by one, then builds a report. The data spans several modules, the report is rebuilt by hand each time, and it is soon out of date.","sum_zh":"一句话询问公司经营状况，总账、应收应付、现金流和银行余额汇总为一页总览","desc_zh":"管理层询问公司经营状况时，财务需逐一提取总账余额、应收应付账龄、现金流、银行余额、固定资产和存货成本，再编制报告。数据横跨多个模块，每次都要手工重做，而且很快就会过时。","flow":[{"s":"Ask for the overview","n":"Optional period; defaults to the current one","s_zh":"请求总览","n_zh":"可选期间，默认当期","l":"user"},{"s":"Read finance data","n":"GL, AR/AP, cash flow, bank balances and more","s_zh":"读取财务数据","n_zh":"总账、应收应付、现金流、银行余额等","l":"erp"},{"s":"Summarise","n":"Cash, AR/AP, P&L, assets","s_zh":"汇总分析","n_zh":"现金、应收应付、损益、资产","l":"ai"},{"s":"View the overview","n":"One page with key points","s_zh":"查看总览","n_zh":"一页呈现关键要点","l":"user"}],"price":3800,"tbc":true},{"id":"fin-customer-credit-score","d":"finance","en":"Customer Credit Score","zh":"客户信用评分看板","sum":"Enter a customer; quotes, orders, invoices, receipts and AR become a 0–100 score","desc":"Judging a customer's credit means checking the credit limit, the last 12 months of quotations, orders, invoices and receipts, and AR ageing, then deciding from experience. The data sits across sales, finance and master data, and has to be pulled together again every time.","sum_zh":"输入客户，报价、订单、发票、收款和应收数据生成0–100信用评分","desc_zh":"评估客户信用需查看信用额度、近12个月的报价、订单、发票和收款，以及应收账龄，再凭经验判断。数据分散在销售、财务和主数据中，每次都要重新汇总。","flow":[{"s":"Ask about a customer","n":"Customer name or code","s_zh":"查询客户","n_zh":"客户名称或编码","l":"user"},{"s":"Find the customer","n":"Asks the user to pick if several match","s_zh":"定位客户","n_zh":"多个匹配时请用户选择","l":"ai"},{"s":"Read business data","n":"Limit, quotes, orders, invoices, receipts, AR","s_zh":"读取业务数据","n_zh":"额度、报价、订单、发票、收款、应收","l":"erp"},{"s":"Compute the score","n":"Five weighted factors; missing data flagged","s_zh":"计算评分","n_zh":"五项加权因子；缺失数据标注","l":"ai"},{"s":"View the dashboard","n":"Score, factor breakdown and raw data","s_zh":"查看看板","n_zh":"评分、因子明细及原始数据","l":"user"}],"price":5700},{"id":"fin-finance-qa-assistant","d":"finance","en":"Finance Q&A Service Assistant","zh":"财务综合问答智能客服","sum":"Staff ask about policies or system steps; AI answers from the knowledge base or raises a ticket","desc":"In finance shared services, staff keep asking finance about claim limits, travel policy and system steps. Today they search expense and treasury policy documents or click through layers of menus, and anything the knowledge base doesn't cover means finding the right place to raise it, so finance answers the same questions again and again.","sum_zh":"员工咨询制度或系统操作，AI依据知识库作答，无法解答时自动提单","desc_zh":"在财务共享服务中，员工经常向财务询问报销标准、差旅政策和系统操作。目前只能翻查费用和资金制度文件，或在多层菜单中逐级点找；知识库未覆盖的问题还得找到正确渠道反映，财务因此反复回答同样的问题。","flow":[{"s":"Employee asks","n":"Claim limits, travel policy or system steps","s_zh":"员工提问","n_zh":"报销标准、差旅政策或系统操作","l":"user"},{"s":"Search knowledge base","n":"Expense and treasury policies, system guides","s_zh":"检索知识库","n_zh":"费用与资金制度、系统指南","l":"ai"},{"s":"Answer","n":"Quotes the policy and suggests follow-up questions","s_zh":"智能作答","n_zh":"引用制度条款并推荐追问","l":"ai"},{"s":"Can it answer?","n":"Anything the knowledge base lacks becomes a ticket","s_zh":"能否解答？","n_zh":"知识库未覆盖则转为工单","l":"ai"},{"s":"Create ticket","n":"Classed as how-to or business request","s_zh":"创建工单","n_zh":"分为操作咨询或业务需求","l":"erp"},{"s":"Support handles it","n":"Ticket number, urgency and progress shown live","s_zh":"支持处理","n_zh":"实时显示工单号、紧急度与进度","l":"user"}],"price":4750},{"id":"sales-rate-card-quotation","d":"sales","en":"One-Line Rental Quotation","zh":"一句话生成租赁报价单","sum":"Name the equipment and customer; a rate-card quotation is created with its PDF attached","desc":"Customers ask for rates every day. Sales copies each line from the standard rate card by equipment type, adds the fixed terms, effective date and salesperson, and lays out a PDF by hand. A quotation often runs to dozens of lines, so copying and formatting take time, and rates or terms get mistyped or come from an old version.","sum_zh":"说出设备和客户，即可按价目表生成报价单并附上PDF","desc_zh":"客户每天都在询价。销售需按设备类型从标准价目表逐行复制，加上固定条款、生效日期和销售人员，再手工排版成PDF。一份报价单常有数十行，复制和排版费时，费率或条款也容易打错或用到旧版本。","flow":[{"s":"Ask for a quote","n":"Equipment types + customer, optional salesperson","s_zh":"请求报价","n_zh":"设备类型+客户，可选销售人员","l":"user"},{"s":"Parse and match","n":"Customer, salesperson, rate card rows","s_zh":"解析与匹配","n_zh":"客户、销售人员、价目表行","l":"ai"},{"s":"Confirm summary","n":"Customer, types, dates, line count","s_zh":"确认摘要","n_zh":"客户、类型、日期、行数","l":"user"},{"s":"Create quotation","n":"One line per rate card row","s_zh":"生成报价单","n_zh":"每个价目表行对应一行","l":"erp"},{"s":"Render the PDF","n":"Rate tables, remarks and full terms","s_zh":"生成PDF","n_zh":"费率表、备注及完整条款","l":"ai"},{"s":"Get the PDF","n":"Quote number; PDF attached to the record","s_zh":"获取PDF","n_zh":"报价单号；PDF附于单据","l":"user"}],"price":5225},{"id":"fin-invoice-pdf-export","d":"supply-chain","en":"Batch Upload & Generate to System","zh":"批量上传单据生成系统单据","sum":"Upload a batch of photos, PDFs or scans; each is checked against the ERP and, once approved, created as the right document","desc":"Orders, supplier POs and receipts arrive as photos, PDFs and scans, often mixed in one pile. Someone keys each one into the system by hand and checks names, items and prices against the master data line by line. One flow now covers Batch Photo Document Capture, PO from Photo and PDF Order to Sales Order.","sum_zh":"批量上传照片、PDF或扫描件；逐一与ERP数据核对，审批后自动生成对应单据","desc_zh":"订单、采购单和收货单以照片、PDF和扫描件形式到达，常常混在一起。过去需要有人逐张手工录入系统，并逐行核对名称、物料和价格。现在一个流程即可涵盖批量单据拍照识别入账、拍照生成采购订单和PDF订单生成销售订单。","flow":[{"s":"Batch upload","n":"Photos, PDFs or scans, mixed types","s_zh":"批量上传","n_zh":"照片、PDF或扫描件，可混合类型","l":"user"},{"s":"Read the documents","n":"Type recognised, fields extracted","s_zh":"识别单据","n_zh":"识别类型，提取字段","l":"ai"},{"s":"Read ERP data","n":"Customers, suppliers, items, prices","s_zh":"读取ERP数据","n_zh":"客户、供应商、物料、价格","l":"erp"},{"s":"Compare & suggest","n":"Line by line, with a fix for each difference","s_zh":"比对并建议","n_zh":"逐行比对，每处差异附修改建议","l":"ai"},{"s":"Approve","n":"Accept or edit each suggestion","s_zh":"审批确认","n_zh":"接受或修改每条建议","l":"user"},{"s":"Generate in the system","n":"Order, PO or receipt by document type","s_zh":"生成系统单据","n_zh":"按类型生成订单、采购单或收货单","l":"erp"},{"s":"Get the result","n":"Document numbers; failures itemised","s_zh":"查看结果","n_zh":"单据编号；失败项逐条列出","l":"user"}],"price":6175},{"id":"sc-material-price-monitor","d":"supply-chain","en":"Material Price Monitor","zh":"物料采购价格监控","sum":"Purchase prices vs international market prices, with target prices, savings, risk and news","desc":"Buyers and owners want to know whether they are overpaying. That means comparing each purchase order price with international market prices, then checking price trends and related news. It is all done by manual searching, so with many materials it is rarely done regularly and price rises are spotted late.","sum_zh":"采购价格对标国际市场价，给出目标价、节约空间、风险及相关新闻","desc_zh":"采购人员和老板想知道是否买贵了。这需要将每张采购订单的价格与国际市场价对比，再查看价格走势和相关新闻。目前全靠手工搜索，物料一多就很难定期执行，涨价往往发现得太晚。","flow":[{"s":"Start the monitor","n":"Filter by org, supplier or material if needed","s_zh":"启动监控","n_zh":"可按组织、供应商或物料筛选","l":"user"},{"s":"Read purchase orders","n":"Approved PO lines","s_zh":"读取采购订单","n_zh":"已审批的PO行","l":"erp"},{"s":"Find market prices","n":"International benchmarks, trend, outlook, news","s_zh":"查找市场价","n_zh":"国际基准价、走势、展望、新闻","l":"ai"},{"s":"Analyse","n":"Price gap, target price, potential saving","s_zh":"分析","n_zh":"价差、目标价、潜在节约","l":"ai"},{"s":"View the dashboard","n":"Actions ranked by money at stake","s_zh":"查看看板","n_zh":"按涉及金额排列行动建议","l":"user"}],"price":5225},{"id":"sc-procurement-analysis","d":"supply-chain","en":"Procurement Analysis Assistant","zh":"采购分析助理","sum":"Chat to analyse spend, supplier mix and fulfilment health, with scores, root causes and actions","desc":"Procurement spend, supplier performance and fulfilment data sit in separate systems with no single view. Abnormal spend is watched by hand, suppliers are judged on few dimensions, reports are compiled manually and key metrics can't be measured in real time, so procurement is managed inefficiently.","sum_zh":"通过对话分析采购支出、供应商结构和履约健康度，给出评分、根因与行动建议","desc_zh":"采购支出、供应商绩效和履约数据分散在不同系统中，缺乏统一视图。异常支出靠人工盯防，供应商评估维度单一，报告需手工编制，关键指标无法实时衡量，采购管理效率低下。","flow":[{"s":"Buyer asks","n":"Picks spend, supplier or fulfilment analysis","s_zh":"采购员提问","n_zh":"选择支出、供应商或履约分析","l":"user"},{"s":"Gather procurement data","n":"Spend, order fulfilment and supplier data","s_zh":"汇集采购数据","n_zh":"支出、订单履约和供应商数据","l":"erp"},{"s":"Score health metrics","n":"Weighted score from concentration, fulfilment rate and more","s_zh":"健康度评分","n_zh":"按集中度、履约率等加权评分","l":"ai"},{"s":"Rate the risk","n":"Metrics past their threshold are flagged high risk","s_zh":"风险评级","n_zh":"超过阈值的指标标为高风险","l":"ai"},{"s":"Write the report","n":"Score, root causes and recommended actions","s_zh":"撰写报告","n_zh":"评分、根因及建议行动","l":"ai"},{"s":"Buyer decides","n":"Optimise, replace or reallocate suppliers","s_zh":"采购员决策","n_zh":"优化、替换或调整供应商分配","l":"user"}],"price":4275,"tbc":true},{"id":"sc-agent-team-collaboration","d":"supply-chain","en":"Supply Chain Agent Team","zh":"供应链智能体团队协作","sum":"A supervisor agent assigns work to sales, procurement and production agents and reports back","desc":"A supply chain supervisor has to watch sales, purchase and production orders at once, looking up and chasing each overdue or abnormal item before compiling a report. A single AI agent is limited by its context window and can't handle this alone, so several agents need to share the work.","sum_zh":"主管智能体向销售、采购和生产智能体分派任务并汇总汇报","desc_zh":"供应链主管需要同时关注销售、采购和生产订单，逐一查询并跟催每个逾期或异常事项，再整理成报告。单个AI智能体受上下文窗口限制，难以独立完成，需要多个智能体分工协作。","flow":[{"s":"User gives instruction","n":"Asks for an order execution analysis in chat","s_zh":"用户下达指令","n_zh":"在对话中请求订单执行分析","l":"user"},{"s":"Query order data","n":"Sales, purchase and production order details","s_zh":"查询订单数据","n_zh":"销售、采购和生产订单明细","l":"erp"},{"s":"Analyse order status","n":"Supervisor agent reviews undelivered, overdue and abnormal orders","s_zh":"分析订单状态","n_zh":"主管智能体检查未交付、逾期和异常订单","l":"ai"},{"s":"Decide on handoffs","n":"Passes work to sales, procurement or production agents as needed","s_zh":"决定任务分派","n_zh":"按需转交销售、采购或生产智能体","l":"ai"},{"s":"Agents report back","n":"Each agent returns its results to the supervisor","s_zh":"智能体回报","n_zh":"各智能体向主管返回结果","l":"ai"},{"s":"Consolidate the report","n":"Reports in chat and saves results to the Deliverables Center","s_zh":"汇总报告","n_zh":"在对话中汇报，结果存入交付中心","l":"ai"}],"price":4750,"tbc":true},{"id":"ana-document-query","d":"analytics","en":"Queryable Document Store","zh":"可关联查询的文档库","sum":"Files are classified and linked on arrival; one question returns the answer and linked records","desc":"Contracts, placements, invoices and payments arrive by email, scan and upload and sit in cloud storage. Finding anything means searching a file name, opening the file, then hunting for the related files yourself. How the documents relate lives only in someone's head.","sum_zh":"文件到达即自动分类并建立关联；一个问题即可返回答案及所有关联记录","desc_zh":"合同、派遣单、发票和付款凭证通过邮件、扫描和上传进入，分散存放在云端。查找资料要先搜文件名、打开文件，再自己去找相关文件。文件之间的关联只存在于个别人的记忆中。","flow":[{"s":"Documents arrive","n":"Email, scans, uploads","s_zh":"文件到达","n_zh":"邮件、扫描件、上传","l":"user"},{"s":"Read & classify","n":"Type, client, contract, period","s_zh":"识别分类","n_zh":"类型、客户、合同、期间","l":"ai"},{"s":"Store","n":"In the client's own cloud tenancy","s_zh":"存储归档","n_zh":"存于客户自有云租户","l":"erp"},{"s":"Index & link","n":"Contract, placement, invoice, payment","s_zh":"索引关联","n_zh":"合同、派遣、发票、付款","l":"ai"},{"s":"Ask a question","n":"In plain words","s_zh":"提出问题","n_zh":"用日常语言提问","l":"user"},{"s":"Query via API","n":"Uses the index, not filenames","s_zh":"API查询","n_zh":"基于索引，而非文件名","l":"ai"},{"s":"Get the answer","n":"Plus every record it links to","s_zh":"获取答案","n_zh":"附带所有关联记录","l":"user"}],"price":null},{"id":"ana-store-peak-heatmap","d":"analytics","en":"Store Peak-Hour Heatmap","zh":"门店高峰时段热力图","sum":"One question returns an hour-by-weekday heatmap per store with the peak slot and customer count","desc":"Store managers want to know when each store is busiest and how many customers come in. Sales invoices only carry the checkout time, not the time a customer actually occupied the bay, so invoices have to be compiled and converted store by store and day by day to find the peak. Phase 1 is read-only and treats every service as 30 minutes.","sum_zh":"一句话生成各门店按小时×星期的热力图，标出高峰时段及客流量","desc_zh":"店长想知道各门店何时最忙、客流有多少。销售发票只记录结账时间，而非顾客实际占用工位的时间，因此需按门店、按天逐一汇总并换算发票才能找出高峰。第一阶段为只读，每项服务按30分钟计算。","flow":[{"s":"Ask for peak hours","n":"All stores or one store","s_zh":"查询高峰时段","n_zh":"全部门店或单个门店","l":"user"},{"s":"Read invoices","n":"Checkout timestamp per invoice","s_zh":"读取发票","n_zh":"每张发票的结账时间","l":"erp"},{"s":"Infer busy window","n":"30 minutes before checkout","s_zh":"推算繁忙时段","n_zh":"结账前30分钟","l":"ai"},{"s":"Hour × day grid","n":"Customers and value per cell","s_zh":"小时×星期网格","n_zh":"每格客流与金额","l":"ai"},{"s":"Build heatmap","n":"Busiest slot, written up as a reply","s_zh":"生成热力图","n_zh":"最忙时段，以回复呈现","l":"ai"},{"s":"Receive answer","n":"Peak slot, customer count, heatmap","s_zh":"接收答案","n_zh":"高峰时段、客流量、热力图","l":"user"},{"s":"Time by service","n":"Tyre change, alignment each timed","s_zh":"按服务计时","n_zh":"换胎、定位各自计时","l":"ai"}],"price":null},{"id":"fin-contract-gross-profit","d":"finance","en":"Contract Rate to Consultant GP","zh":"合同费率到顾问毛利","sum":"Reads contract rates, computes GP per placement, splits by rule and rolls up to company","desc":"Staff are placed with clients on different rates, and the rate sits in the contract. Each month gross profit is recalculated in a spreadsheet, split across departments such as BD, AM and DY, and credited to consultants. Credit shares are disputed, headline numbers don't tie back to entries, and teams only see where they stand at month-end.","sum_zh":"读取合同费率，计算每个派遣毛利，按规则分摊并逐级汇总至公司","desc_zh":"员工以不同费率派驻客户，费率写在合同中。每月要在电子表格中重算毛利，分摊到BD、AM、DY等部门，并计入顾问业绩。业绩分成常有争议，汇总数字无法追溯到明细，团队要到月底才知道自己的业绩。","flow":[{"s":"Provide contract","n":"Client terms and rates","s_zh":"提供合同","n_zh":"客户条款与费率","l":"user"},{"s":"Read contract terms","n":"Client, placement, charge and pay rates","s_zh":"读取合同条款","n_zh":"客户、派遣、收费与薪资费率","l":"ai"},{"s":"GP per placement","n":"Formula runs off the contract","s_zh":"计算派遣毛利","n_zh":"按合同自动套用公式","l":"ai"},{"s":"Split by rule","n":"BD, AM, DY, even or by percentage","s_zh":"按规则分摊","n_zh":"BD、AM、DY，均分或按比例","l":"ai"},{"s":"Roll up","n":"Consultant, team, department, company","s_zh":"逐级汇总","n_zh":"顾问、团队、部门、公司","l":"ai"},{"s":"View GP report","n":"Filter by period, drill to entries","s_zh":"查看毛利报表","n_zh":"按期间筛选，下钻至明细","l":"user"}],"price":null},{"id":"fin-p2p-vendor-invoice","d":"finance","en":"Vendor Invoice to Payment File","zh":"供应商发票到付款文件","sum":"Vendor invoices read and posted; approve by reply; payment voucher and bank file follow","desc":"Vendor invoices arrive by email. Someone keys them into the system, chases an approver, then prepares the payment voucher and the bank payment file. Work is retyped, waited on and chased between steps, so most of the time is lost in the handoffs rather than inside any one step.","sum_zh":"自动识别并录入供应商发票；回复即可审批；随后生成付款单和银行文件","desc_zh":"供应商发票通过邮件发来。有人手工录入系统，再催审批人审批，然后编制付款单和银行付款文件。工作在各环节之间被反复录入、等待和催办，大部分时间耗费在交接上，而非某个环节本身。","flow":[{"s":"Invoice arrives","n":"Emailed by the vendor","s_zh":"收到发票","n_zh":"供应商邮件发送","l":"user"},{"s":"Read invoice","n":"OCR vendor, amount and lines","s_zh":"识别发票","n_zh":"OCR识别供应商、金额与明细","l":"ai"},{"s":"Post to ERP","n":"AP entry created","s_zh":"录入ERP","n_zh":"生成应付记录","l":"erp"},{"s":"Approve by reply","n":"Approver replies to the alert","s_zh":"回复审批","n_zh":"审批人回复提醒即可","l":"user"},{"s":"Payment voucher","n":"","s_zh":"付款单","n_zh":"","l":"erp"},{"s":"Bank payment file","n":"In the bank's file format","s_zh":"银行付款文件","n_zh":"符合银行文件格式","l":"ai"}],"price":null},{"id":"fin-soa-project-email","d":"finance","en":"Project-Based SOA Check & Email","zh":"按项目核对对账单并发邮件","sum":"Auto-check AR statements per project and send emails, replacing manual lookup and send","desc":"AR accountants check each customer's AR statement (SOA) project by project. The system has no per-project filter, and custom dev could not meet the go-live deadline. Staff select and search each project one by one, and the dropdown lists every project, not just the customer's own. After checking, they still reopen each project to send the email — manual and slow.","sum_zh":"按项目自动核对应收对账单并发送邮件，取代手工查找与发送","desc_zh":"应收会计需逐个项目核对客户的应收对账单（SOA）。系统没有按项目筛选的功能，定制开发又赶不上上线时间。员工只能逐个选择和搜索项目，而下拉列表会列出所有项目，而非仅该客户的项目。核对后还要重新打开每个项目发送邮件，费时费力。","flow":[{"s":"Finance picks customer","n":"Customer name or code","s_zh":"财务选择客户","n_zh":"客户名称或编码","l":"user"},{"s":"Filter projects","n":"Only that customer's projects","s_zh":"筛选项目","n_zh":"仅该客户的项目","l":"ai"},{"s":"Read statements","n":"AR balance and lines per project","s_zh":"读取对账单","n_zh":"各项目应收余额与明细","l":"erp"},{"s":"Check balances","n":"Flags overdue or unusual projects","s_zh":"核对余额","n_zh":"标出逾期或异常项目","l":"ai"},{"s":"Draft emails","n":"Statement details per project","s_zh":"起草邮件","n_zh":"各项目对账明细","l":"ai"},{"s":"Send emails","n":"Per customer and per project","s_zh":"发送邮件","n_zh":"按客户、按项目发送","l":"ai"}],"price":null},{"id":"fin-travel-expense-claim","d":"finance","en":"Travel Estimate & Expense Claim","zh":"出差费用预估与报销","sum":"Auto-estimate costs; AI organizes and submits claims — staff just review","desc":"Employees manually fill in trip details and estimate costs by researching data themselves. Expense claims after the trip involve multiple currencies — staff look up rates on the finance team's site, convert each receipt to the functional currency, and write remarks in the required format for every receipt, which is slow when there are many receipts.","sum_zh":"自动预估差旅费用；AI整理并提交报销，员工只需确认","desc_zh":"员工需手工填写出差信息，并自行查找资料估算费用。出差后的报销涉及多种币种：员工要在财务团队网站上查汇率，将每张票据换算为本位币，并按规定格式为每张票据填写备注，票据一多就非常耗时。","flow":[{"s":"Request a trip","n":"Destination and dates","s_zh":"申请出差","n_zh":"目的地与日期","l":"user"},{"s":"Pre-fill & estimate","n":"Looks up the data, estimates trip cost","s_zh":"预填与估算","n_zh":"查找资料，估算差旅费用","l":"ai"},{"s":"Travel, keep receipts","n":"Receipts, often in several currencies","s_zh":"出差留存票据","n_zh":"票据常涉及多种币种","l":"user"},{"s":"Organize the claim","n":"Finance's FX rates; remarks in the required format","s_zh":"整理报销","n_zh":"按财务汇率；备注符合格式","l":"ai"},{"s":"Traveler reviews","n":"Confirms what was prepared","s_zh":"出差人确认","n_zh":"核对已准备的内容","l":"user"},{"s":"Submit claim","n":"Created directly once confirmed","s_zh":"提交报销","n_zh":"确认后直接生成","l":"erp"}],"price":null},{"id":"sales-cost-estimate-quotation","d":"sales","en":"Multi-factory Costing & Quoting","zh":"多工厂成本测算与报价建议","sum":"Enter an order to compare each factory's total cost and get a quote range from past margins","desc":"When a multi-factory manufacturer receives a new order, the sales manager has to choose the factory and set a price. Today that means collecting BOM, routing and rate data from each factory, adding logistics cost by hand and checking past order margins before quoting: slow, and cost items get missed.","sum_zh":"输入订单即可对比各工厂总成本，并依据历史毛利给出报价区间","desc_zh":"多工厂制造企业接到新订单时，销售经理需要选定工厂并确定价格。目前要收集各工厂的BOM、工艺路线和费率数据，手工加上物流成本，再参考历史订单毛利才能报价，速度慢且容易漏算成本项。","flow":[{"s":"Sales manager asks","n":"Enters the order number and asks to compare factories","s_zh":"销售经理提问","n_zh":"输入订单号，要求对比各工厂","l":"user"},{"s":"Read BOM and rates","n":"Product BOM, routing and logistics rates","s_zh":"读取BOM与费率","n_zh":"产品BOM、工艺路线及物流费率","l":"erp"},{"s":"Cost each factory","n":"Sums material, labour and overhead, adds freight by distance","s_zh":"各工厂成本测算","n_zh":"汇总材料、人工和制造费用，按距离加运费","l":"ai"},{"s":"Compare total cost","n":"Finds the factory with the lowest total cost","s_zh":"对比总成本","n_zh":"找出总成本最低的工厂","l":"ai"},{"s":"Suggest a quote","n":"Gives a price range based on past order margins","s_zh":"报价建议","n_zh":"依据历史订单毛利给出价格区间","l":"ai"},{"s":"Sales confirms quote","n":"Picks factory and price, weighing delivery time","s_zh":"销售确认报价","n_zh":"综合交期选定工厂与价格","l":"user"}],"price":null},{"id":"sales-pdf-to-sales-order","d":"sales","en":"PDF Order to Sales Order","zh":"PDF订单自动生成销售订单","sum":"Customer PDF orders are read, the amounts checked, and the sales order created directly","desc":"Customers email purchase orders as PDFs. A sales assistant opens each file, keys the customer, delivery date, items, quantities and prices into the system, and checks the totals by hand. At volume this takes time, and totals are easy to get wrong.","sum_zh":"自动读取客户PDF订单，核对金额，直接生成销售订单","desc_zh":"客户通过邮件以PDF发送采购订单。销售助理需逐个打开文件，将客户、交货日期、品项、数量和价格录入系统，再手工核对合计。订单量大时耗时多，合计也容易出错。","flow":[{"s":"Customer sends a PDF","n":"Email attachment or upload","s_zh":"客户发送PDF","n_zh":"邮件附件或上传","l":"user"},{"s":"Extract the order","n":"Customer, date, items, quantity, price","s_zh":"提取订单","n_zh":"客户、日期、品项、数量、价格","l":"ai"},{"s":"Check amounts","n":"Line amounts and totals reconciled","s_zh":"核对金额","n_zh":"行金额与合计核对一致","l":"ai"},{"s":"Create sales order","n":"No manual confirmation step","s_zh":"生成销售订单","n_zh":"无需人工确认","l":"erp"},{"s":"Get the result","n":"Order number and line summary","s_zh":"获取结果","n_zh":"订单号及明细摘要","l":"user"}],"price":5225},{"id":"sales-plate-lookup","d":"sales","en":"Plate Lookup to Customer History","zh":"车牌查询客户完整历史","sum":"Enter a plate number and get the customer's full history in a fixed dashboard layout","desc":"Front-desk staff often know only the car plate. Plates are recorded only on retail orders, not in the customer master, and one customer can own several cars. Finding a car's owner and history means searching retail orders, then pulling that customer's sales, retail and service records together by name.","sum_zh":"输入车牌号，即可在固定版式的看板中查看客户完整历史","desc_zh":"前台人员往往只知道车牌号。车牌只记录在零售订单上，并不在客户主数据中，而且一位客户可能拥有多辆车。要查出车主及其历史，需先搜索零售订单，再按客户名称汇总其销售、零售和服务记录。","flow":[{"s":"Weekly order scan","n":"In background, plate and customer name","s_zh":"每周扫描订单","n_zh":"后台提取车牌与客户名","l":"ai"},{"s":"Update plate map","n":"Plate to customer, no full scans","s_zh":"更新车牌映射","n_zh":"车牌对应客户，无需全量扫描","l":"ai"},{"s":"Enter a plate","n":"Any spacing or case","s_zh":"输入车牌","n_zh":"空格、大小写均可","l":"user"},{"s":"Plate to customer","n":"Incremental scan if missing; else say so","s_zh":"车牌匹配客户","n_zh":"缺失时增量扫描，否则如实告知","l":"ai"},{"s":"Fetch all records","n":"Sales, retail and service","s_zh":"获取全部记录","n_zh":"销售、零售和服务","l":"erp"},{"s":"Fill fixed layout","n":"Client-defined, same every time","s_zh":"填入固定版式","n_zh":"客户自定义，每次一致","l":"ai"},{"s":"View history","n":"Visits, spend, sizes, stores","s_zh":"查看历史","n_zh":"到店次数、消费、轮胎规格、门店","l":"user"}],"price":null},{"id":"sc-batch-doc-capture","d":"supply-chain","en":"Batch Photo Document Capture","zh":"批量单据拍照识别入账","sum":"Photos of handwritten retail orders and GRNs become ERP documents after one confirmation","desc":"Many store retail orders and supplier goods receipts (GRNs) are handwritten and have to be keyed into the system one by one, as retail orders and purchase receipts respectively. The two types often arrive mixed and must be told apart first, and when one sheet can't be read or fails to post, staff need to know which one.","sum_zh":"手写零售单和收货单拍照后，一次确认即可生成ERP单据","desc_zh":"许多门店零售单和供应商收货单（GRN）为手写，需分别作为零售订单和采购入库逐张录入系统。两类单据常混在一起，必须先区分；某张单据无法识别或入账失败时，员工还需要知道是哪一张。","flow":[{"s":"Upload photos","n":"Retail orders and GRNs, mixed","s_zh":"上传照片","n_zh":"零售单与GRN混合","l":"user"},{"s":"Split per photo","n":"One photo, one document","s_zh":"逐张拆分","n_zh":"一张照片对应一张单据","l":"ai"},{"s":"Classify each","n":"Retail order or GRN","s_zh":"逐张分类","n_zh":"零售单或GRN","l":"ai"},{"s":"Extract fields","n":"Items, qty, price, plate, supplier","s_zh":"提取字段","n_zh":"品项、数量、价格、车牌、供应商","l":"ai"},{"s":"Validate each","n":"Unreadable ones dropped alone","s_zh":"逐张校验","n_zh":"无法识别的单独剔除","l":"ai"},{"s":"Confirm once","n":"One table covering all sheets","s_zh":"一次确认","n_zh":"一张表涵盖全部单据","l":"user"},{"s":"Post by type","n":"Retail order / purchase receipt","s_zh":"按类型入账","n_zh":"零售订单／采购入库","l":"erp"},{"s":"Get results","n":"Document numbers; failures itemised","s_zh":"获取结果","n_zh":"单据号；失败逐项列明","l":"user"}],"price":null},{"id":"sc-daily-fulfilment-queue","d":"supply-chain","en":"Daily Fulfilment Queue","zh":"每日发货优先队列","sum":"Each morning, confirmed orders are checked against stock and ranked, with exceptions flagged","desc":"Every day the warehouse and shipping team decide which confirmed sales orders can ship, which go first and which are held by missing stock. Today each order is checked against stock by hand. Incoming shipments only show as \"processing\" with no date, so it is hard to say when a held order can go out.","sum_zh":"每天早上，已确认订单自动比对库存并排序，同时标出异常","desc_zh":"仓库和发货团队每天都要决定哪些已确认的销售订单可以发货、哪些优先、哪些因缺货而暂缓。目前每张订单都要手工核对库存。在途货物只显示“处理中”，没有日期，因此很难判断暂缓的订单何时能发出。","flow":[{"s":"Morning run","n":"","s_zh":"早间运行","n_zh":"","l":"ai"},{"s":"Read orders & stock","n":"Confirmed SOs, on hand, incoming POs","s_zh":"读取订单与库存","n_zh":"已确认SO、现存量、在途PO","l":"erp"},{"s":"Check each line","n":"Ready / partial / short","s_zh":"逐行检查","n_zh":"齐套／部分／缺货","l":"ai"},{"s":"Prioritise","n":"Promised date, customer, order age","s_zh":"确定优先级","n_zh":"承诺日期、客户、订单账龄","l":"ai"},{"s":"Pick and ship","n":"Works from the daily queue","s_zh":"拣货发货","n_zh":"按每日队列执行","l":"user"},{"s":"Chase exceptions","n":"Short SKU and expected arrival","s_zh":"跟进异常","n_zh":"缺货SKU及预计到货","l":"user"}],"price":3800},{"id":"sc-po-from-photo","d":"supply-chain","en":"PO from Photo","zh":"拍照生成采购订单","sum":"A photo of a supplier quote or handwritten order becomes a PO after one preview check","desc":"Buyers receive supplier quotations, order forms and handwritten orders on paper or as photos. Each line is keyed into the system by hand, and every supplier and material code has to be looked up. Tilted photos and unclear handwriting cause errors in prices and quantities that only surface at reconciliation.","sum_zh":"供应商报价单或手写订单拍照后，预览确认一次即可生成采购订单","desc_zh":"采购人员收到的供应商报价单、订货单和手写订单多为纸质或照片。每一行都要手工录入系统，每个供应商和物料编码都要逐一查找。照片歪斜和字迹潦草会导致价格和数量出错，直到对账时才发现。","flow":[{"s":"Upload a photo","n":"Quote, order form or handwritten order","s_zh":"上传照片","n_zh":"报价单、订货单或手写订单","l":"user"},{"s":"Read the photo","n":"Straightens it and reads each line","s_zh":"识别照片","n_zh":"自动校正并逐行识别","l":"ai"},{"s":"Match codes","n":"Supplier and materials matched, never guessed","s_zh":"匹配编码","n_zh":"匹配供应商与物料，绝不猜测","l":"ai"},{"s":"Check the preview","n":"Supplier, materials, quantity and price","s_zh":"核对预览","n_zh":"供应商、物料、数量和价格","l":"user"},{"s":"Create the PO","n":"Written only after confirmation","s_zh":"生成采购订单","n_zh":"确认后才写入","l":"erp"}],"price":null}];
+const WORKFLOWS = DATA.workflows;
+const locked = id => { const w = WORKFLOWS.find(x => x.id === id); return !w || w.price == null; };
 
 const TEXT = {
-  title: ["YonWork AI Estimator", "YonWork AI 报价估算"],
+  title: ["Quotation", "报价"],
   vEst: ["Estimator", "估算器"], vFaq: ["FAQ", "常见问题"], vTerms: ["Terms", "条款"],
   faqTitle: ["Frequently asked questions", "常见问题"],
   faqSub: ["Short answers to what clients ask most. The Terms and Conditions are the binding version.", "客户最常问的问题简答。具有约束力的内容以条款为准。"],
@@ -484,39 +183,40 @@ const TEXT = {
   feeNoneNote: ["No price yet: quoted after scoping.", "尚未定价：确认范围后报价。"],
   maintKey: ["Maintenance · yearly, optional", "运维 · 每年，可选"],
   maintNote: ["10% of this workflow's fee per year once it is live. The client can opt out.", "工作流上线后每年按该工作流费用的 10% 计费，客户可选择不含。"],
-  casePage: ["View full case page ↗", "查看完整案例页面 ↗"],
+  casePage: ["Open the case page →", "查看案例页面 →"],
+  notPriced: ["Not priced yet", "尚未定价"],
   priceTbc: ["PRICE TBC", "价格待定"], tbc: ["TBC", "待定"],
 };
-const DOMAINS = [["finance", "Finance", "财务"], ["supply-chain", "Supply Chain", "供应链"], ["sales", "Sales", "销售"], ["analytics", "Analytics", "分析"]];
-const LANES = { ai: ["AI", "AI", "#E3202C"], erp: ["ERP", "ERP", "#D68A00"], user: ["You", "您", "#0B8F80"] };
+const DOMAINS = DATA.site.domains.filter(d => WORKFLOWS.some(w => w.d === d.id)).map(d => [d.id, d.name_en, d.name]);
+const LANES = { ai: ["AI", "AI", "var(--lane-ai)"], erp: ["ERP", "ERP", "var(--lane-erp)"], user: ["You", "您", "var(--lane-people)"] };
 
 const store = {
   get(k, d) { try { const v = localStorage.getItem("yw-ai-" + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem("yw-ai-" + k, JSON.stringify(v)); } catch {} },
 };
 const S = {
-  lang: store.get("lang", "en"), users: store.get("users", 0), boxes: store.get("boxes", 0),
+  users: store.get("users", 0), boxes: store.get("boxes", 0),
   aiMode: store.get("aiMode", "local"), packs: store.get("packs", 0),
   erp: ERPS.some(e => e[0] === store.get("erp", "ys")) ? store.get("erp", "ys") : "ys",
-  selected: new Set(store.get("selected", []).filter(id => WORKFLOWS.some(w => w.id === id))),
+  selected: new Set(store.get("selected", []).filter(id => !locked(id))),
   agents: new Set(store.get("agents", []).filter(id => AGENTS.some(a => a.id === id))),
   maint: store.get("maint", true), care: store.get("care", false), filter: "all", open: null, faqQ: "",
   client: store.get("client", { company: "", contact: "", email: "", manager: "" }),
 };
-const zh = () => S.lang === "zh";
+const zh = () => isZh();
 const t = k => TEXT[k][zh() ? 1 : 0];
 const L = (en, cn) => zh() ? (cn || en) : en;
 const r2 = n => Math.round(n * 100) / 100;
 const sgd = n => "S$" + Number(n).toLocaleString("en-SG", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const $ = id => document.getElementById(id);
-const save = () => { store.set("users", S.users); store.set("boxes", S.boxes); store.set("aiMode", S.aiMode); store.set("packs", S.packs); store.set("erp", S.erp); store.set("selected", [...S.selected]); store.set("agents", [...S.agents]); store.set("maint", S.maint); store.set("care", S.care); store.set("client", S.client); store.set("lang", S.lang); };
+const save = () => { store.set("users", S.users); store.set("boxes", S.boxes); store.set("aiMode", S.aiMode); store.set("packs", S.packs); store.set("erp", S.erp); store.set("selected", [...S.selected]); store.set("agents", [...S.agents]); store.set("maint", S.maint); store.set("care", S.care); store.set("client", S.client); };
 const erpName = () => { const e = ERPS.find(e => e[0] === S.erp); return `${e[2]} (${e[1]})`; };
 
 const title = w => L(w.en, w.zh), alt = w => zh() ? w.en : w.zh;
 const domainName = d => { const x = DOMAINS.find(x => x[0] === d); return x ? L(x[1], x[2]) : d; };
 function priceHTML(w) {
-  if (w.price == null) return `<span class="tag tbc">${t("priceTbc")}</span>`;
+  if (w.price == null) return `<span class="tag none">${t("notPriced")}</span>`;
   return w.tbc ? `<span class="num">~${sgd(w.price)}</span><span class="tag tbc">${t("tbc")}</span>` : `<span class="num">${sgd(w.price)}</span>`;
 }
 
@@ -560,9 +260,9 @@ function sheetHTML(w) {
       <ol class="steps">${steps}</ol>
       <div class="costs"><div><div class="k">${t("feeKey")}<b class="num">${fee}</b></div><div class="note">${feeNote}</div></div>
         <div><div class="k">${t("maintKey")}<b class="num">${mt}</b></div><div class="note">${t("maintNote")}</div></div></div>
-      ${w.case === false ? "" : `<a class="link" href="${CONFIG.caseSite + w.id}" target="_blank" rel="noopener">${t("casePage")}</a>`}
+      ${w.case === false ? "" : `<a class="link" href="#/cases/${encodeURIComponent(w.id)}">${t("casePage")}</a>`}
     </div>
-    <div class="sh-foot"><span class="price">${priceHTML(w)}</span><button class="btn ${on ? "" : "primary"}" data-toggle="${w.id}">${on ? "✓ " + t("remove") : t("add")}</button></div>`;
+    <div class="sh-foot"><span class="price">${priceHTML(w)}</span>${w.price == null && !on ? `<button class="btn" disabled>${t("notPriced")}</button>` : `<button class="btn ${on ? "" : "primary"}" data-toggle="${w.id}">${on ? "✓ " + t("remove") : t("add")}</button>`}</div>`;
 }
 
 let sheetShown = null, sheetTimer;
@@ -587,17 +287,16 @@ function syncSheet() {
 }
 
 const VIEWS = ["estimator", "faq", "terms"];
-const viewNow = () => { const h = location.hash.slice(1); return VIEWS.includes(h) ? h : "estimator"; };
+const viewNow = () => { const v = api.view(); return VIEWS.includes(v) ? v : "estimator"; };
 
 function render() {
   document.documentElement.lang = zh() ? "zh-Hans" : "en";
   const view = viewNow();
-  document.body.className = "v-" + view;
+  root.className = "qt v-" + view;
   $("viewEst").hidden = view !== "estimator"; $("viewFaq").hidden = view !== "faq"; $("viewTerms").hidden = view !== "terms";
-  document.querySelectorAll("[data-view]").forEach(b => { b.classList.toggle("on", b.dataset.view === view); b.setAttribute("aria-selected", b.dataset.view === view); });
+  root.querySelectorAll("[data-view]").forEach(b => { b.classList.toggle("on", b.dataset.view === view); b.setAttribute("aria-selected", b.dataset.view === view); });
   $("reset").hidden = $("xlsxBtn").hidden = view !== "estimator";
-  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
-  document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("on", b.dataset.lang === S.lang));
+  root.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
   ["company", "contact", "email", "manager"].forEach(k => $(k).placeholder = t(k));
   const T = totals(), ap = T.tbc.length ? "~" : "";
 
@@ -613,7 +312,7 @@ function render() {
   if (document.activeElement !== $("users")) $("users").value = S.users;
   if (document.activeElement !== $("boxes")) $("boxes").value = S.boxes;
   if (document.activeElement !== $("packs")) $("packs").value = S.packs;
-  document.querySelectorAll("[data-mode]").forEach(b => b.classList.toggle("on", b.dataset.mode === S.aiMode));
+  root.querySelectorAll("[data-mode]").forEach(b => b.classList.toggle("on", b.dataset.mode === S.aiMode));
   $("localBox").hidden = S.aiMode !== "local"; $("cloudBox").hidden = S.aiMode !== "cloud";
   $("auTotal").textContent = L(`${(S.packs * CONFIG.auPerPack).toLocaleString("en-SG")} AU to start. Pay as you go: the client tops up anytime at ${sgd(CONFIG.auPack)} per ${CONFIG.auPerPack.toLocaleString("en-SG")} AU.`, `首次 ${(S.packs * CONFIG.auPerPack).toLocaleString("en-SG")} AU。按需付费：客户可随时充值，每 ${CONFIG.auPerPack.toLocaleString("en-SG")} AU ${sgd(CONFIG.auPack)}。`);
   $("care").checked = S.care;
@@ -673,8 +372,9 @@ function render() {
     + DOMAINS.map(d => chip(d[0], domainName(d[0]), WORKFLOWS.filter(w => w.d === d[0]).length)).join("")
     + chip("selected", t("selected"), S.selected.size);
   const items = WORKFLOWS.filter(w => S.filter === "all" || (S.filter === "selected" ? S.selected.has(w.id) : w.d === S.filter));
-  $("list").innerHTML = items.map(w => { const on = S.selected.has(w.id); return `<div class="wf glass ${on ? "sel" : ""}">
-      <button class="check" data-toggle="${w.id}" aria-pressed="${on}" aria-label="${esc(w.en)}">${on ? "✓" : ""}</button>
+  $("list").innerHTML = items.map(w => { const on = S.selected.has(w.id), lk = w.price == null && !on; return `<div class="wf glass ${on ? "sel" : ""} ${lk ? "locked" : ""}">
+      <button class="pic vis" data-open="${w.id}" tabindex="-1" aria-hidden="true">${visualSvg(w.visual)}</button>
+      <button class="check" ${lk ? `disabled title="${esc(t("notPriced"))}"` : `data-toggle="${w.id}"`} aria-pressed="${on}" aria-label="${esc(w.en)}">${on ? "✓" : ""}</button>
       <button class="open" data-open="${w.id}"><span class="t"><b>${esc(title(w))}</b><span class="alt">${esc(alt(w))}</span></span>
         <span class="foot"><span class="dom">${domainName(w.d)}</span><span class="price">${priceHTML(w)}</span><span class="more">${t("details")} ›</span></span></button></div>`; }).join("");
 
@@ -1093,7 +793,7 @@ function renderTerms() {
 
 let docsKey = "";
 function renderDocs(view) {
-  const key = `${view}|${S.lang}|${view === "faq" ? S.faqQ : ""}`;
+  const key = `${view}|${zh() ? "zh" : "en"}|${view === "faq" ? S.faqQ : ""}`;
   if (key === docsKey) return;
   docsKey = key;
   if (view === "faq") renderFaq(); else if (view === "terms") renderTerms();
@@ -1406,7 +1106,7 @@ function buildQuotationXlsx() {
   r++;
 
   // Terms: aligned with the published Terms and Conditions (TC, termsData)
-  const pageUrl = /^https?:/i.test(location.href) ? location.href.split("#")[0] + "#terms" : "";
+  const pageUrl = api.termsUrl;
   const termsRef = pageUrl ? `the YonWork Terms and Conditions, Version ${TC.version} (${pageUrl})` : `the YonWork Terms and Conditions, Version ${TC.version}, issued with this quotation`;
   const pct = Math.round(CONFIG.maintRate * 100);
   const termLines = ["Quotation Terms:",
@@ -1482,31 +1182,26 @@ function downloadQuotation() {
 
 const clamp = (n, max) => Math.min(Math.max(Number.isFinite(n) ? Math.trunc(n) : 0, 0), max);
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-let toastTimer;
-function toast(msg) {
-  const el = $("toast"); el.textContent = msg; el.classList.add("show");
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
-}
+const toast = api.toast;
 function goAgent() {
   const s = $("secAgent");
   s.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "center" });
   s.classList.remove("nudge"); void s.offsetWidth; s.classList.add("nudge");
 }
-document.addEventListener("click", e => {
+root.addEventListener("click", e => {
   const el = e.target.closest("[data-toggle],[data-open],[data-filter],[data-step],[data-lang],[data-mode],[data-erp],[data-agent],[data-close],[data-goto],[data-view],[data-goto-id],[data-tref],[data-print]");
   if (!el) return;
   const d = el.dataset;
-  if (d.view) { if (viewNow() !== d.view) location.hash = d.view; return; }
+  if (d.view) { if (viewNow() !== d.view) api.go(d.view); return; }
   if (d.gotoId) { goTo(d.gotoId); return; }
-  if (d.tref) { pendingScroll = "t-" + d.tref; location.hash = "terms"; return; }
+  if (d.tref) { pendingScroll = "t-" + d.tref; api.go("terms"); return; }
   if ("print" in d) { window.print(); return; }
-  if (d.toggle) { const id = d.toggle; S.selected.has(id) ? S.selected.delete(id) : S.selected.add(id); }
+  if (d.toggle) { const id = d.toggle; if (!S.selected.has(id) && locked(id)) return; S.selected.has(id) ? S.selected.delete(id) : S.selected.add(id); }
   else if (d.open) S.open = d.open;
   else if ("close" in d) S.open = null;
   else if (d.filter) S.filter = d.filter;
   else if (d.step) { const k = d.step; S[k] = clamp(S[k] + +d.d, MAX[k]); }
   else if (d.mode) S.aiMode = d.mode;
-  else if (d.lang) S.lang = d.lang;
   else if (d.erp) S.erp = d.erp;
   else if (d.agent) { const id = d.agent; S.agents.has(id) ? S.agents.delete(id) : S.agents.add(id); }
   else if (d.goto) { goAgent(); return; }
@@ -1521,17 +1216,17 @@ function spy() {
   btns.forEach(b => { const s = $(b.dataset.gotoId); if (s && s.getBoundingClientRect().top < 140) cur = b; });
   btns.forEach(b => b.classList.toggle("on", b === cur));
 }
-window.addEventListener("scroll", () => { if (viewNow() !== "estimator") spy(); }, { passive: true });
-window.addEventListener("hashchange", () => {
+window.addEventListener("scroll", () => { if (api.active() && viewNow() !== "estimator") spy(); }, { passive: true });
+api.onShow = () => {
   if (S.open) S.open = null;
   render();
   if (pendingScroll) { const id = pendingScroll; pendingScroll = null; requestAnimationFrame(() => { const el = $(id); if (el) el.scrollIntoView({ block: "start" }); spy(); }); }
   else window.scrollTo(0, 0);
-});
+};
 $("faqQ").addEventListener("input", e => { S.faqQ = e.target.value; renderDocs("faq"); spy(); });
 $("secAgent").addEventListener("animationend", e => e.currentTarget.classList.remove("nudge"));
 $("sheet").addEventListener("click", e => { if (e.target === e.currentTarget) { S.open = null; render(); } });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && S.open) { S.open = null; render(); } });
+api.onKey = e => { if (e.key === "Escape" && S.open) { S.open = null; render(); return true; } return false; };
 const MAX = { users: CONFIG.maxUsers, boxes: CONFIG.maxBoxes, packs: CONFIG.maxPacks };
 ["users", "boxes", "packs"].forEach(k => {
   const input = $(k);
@@ -1556,7 +1251,6 @@ $("xlsxBtn").addEventListener("click", () => {
   if (totals().needAgent) { toast(t("exportBlocked")); goAgent(); return; }
   downloadQuotation();
 });
+api.render = render;
 render();
-</script>
-</body>
-</html>
+}

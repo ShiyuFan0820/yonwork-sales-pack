@@ -37,12 +37,13 @@ export function lint(r) {
   }
 
   // 2. Third-party hosts in runtime code.
-  const pub = new URL(loadPack().cases.public_url).host;
+  const pack = loadPack();
+  const allowed = [new URL(pack.cases.public_url).host, new URL(pack.quote.terms_url).host];
   const runtime = files.filter(f => /^(apps\/(shell|cases|quote)|packages)\//.test(f) && /\.(m?[jt]s|css|html)$/.test(f));
   for (const f of runtime) {
     for (const m of read(f).matchAll(/https?:\/\/([a-z0-9.-]+)/gi)) {
       const host = m[1].toLowerCase();
-      if (host !== pub && !NS_HOSTS.includes(host)) errors.push(`${f}: external URL ${m[0]} (no third-party requests at runtime)`);
+      if (!allowed.includes(host) && !NS_HOSTS.includes(host)) errors.push(`${f}: external URL ${m[0]} (no third-party requests at runtime)`);
     }
     if (/fonts\.googleapis|fonts\.gstatic|\/\/[^"'\s]*cdn[.-]|unpkg\.com|jsdelivr|googletagmanager|google-analytics|gtag\(/i.test(read(f))) errors.push(`${f}: CDN, font service or analytics reference`);
   }

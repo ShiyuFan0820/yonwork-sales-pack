@@ -15,7 +15,7 @@ declare module "virtual:pack" {
   export interface Status { id: string; name: string; name_en: string; color: string; desc: string; desc_en: string; public?: boolean }
   export interface Domain { id: string; name: string; name_en: string }
   const data: {
-    pack: { name: Txt; label: Txt; default_lang: "en" | "zh"; cases_public_url: string;
+    pack: { name: Txt; label: Txt; default_lang: "en" | "zh"; cases_public_url: string; quote_terms_url: string;
       tools: { id: "quote" | "sharing" | "cases"; key: string; name: Txt; line: Txt }[] };
     site: { title: string; title_en: string; bold_owner: string; domains: Domain[]; statuses: Status[] };
     cases: Case[];

@@ -38,7 +38,7 @@ export default function createDemo(): PackApp {
     const areas = [...new Set(PB.map(p => p.domain))];
     const I = DEMO.intro;
     const before = [["login", I.login, L("Sign in to YonWork", "登录 YonWork"), "1"], ["tour", I.tour, L("Know YonWork", "认识 YonWork"), "2"]].map(([k, d, t, n]: any) =>
-      `<a class="dm-before" href="#/demo/${k}"><div class="ph"><img src="${esc(img(d.cover))}" alt="" loading="lazy"></div><div class="b"><span class="n">${n}</span><h3>${esc(t)}</h3><p>${md(d.one)}</p></div></a>`).join("");
+      `<a class="dm-before${d.card ? " wide" : ""}" href="#/demo/${k}"><div class="ph${d.card ? " fit" : ""}"><img src="${esc(img(d.card || d.cover))}" alt="" loading="lazy"></div><div class="b"><span class="n">${n}</span><h3>${esc(t)}</h3><p>${md(d.one)}</p></div></a>`).join("");
     const cards = shown.map(p => {
       const c = caseOf(p.id), m = p.meta || {};
       return `<a class="dm-card" href="#/demo/${esc(p.id)}"><div class="vis">${c ? visualSvg(c.visual) : ""}</div><div class="b">

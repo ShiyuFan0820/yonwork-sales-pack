@@ -52,6 +52,7 @@ tour:
     zh: 先分清智能体和技能，再看左边栏 7 个页面。
     en: First tell agents and skills apart, then the seven screens in the left bar.
   cover: assets/tour/cover.webp
+  card: assets/tour/card.webp   # thumbnail for the Before-you-start card (whole home screen, not cropped)
   concepts:
     title:
       zh: 智能体和技能有什么区别

@@ -1,0 +1,115 @@
+# PDF order → sales order on YonBIP Global (skill pdf-to-sales-order). Text is { zh, en } side by side.
+id: sales-pdf-to-sales-order
+domain: sales
+title:
+  zh: PDF 订单生成销售订单
+  en: PDF Order to Sales Order
+summary:
+  zh: 客户发来 PDF 订单，AI 读出抬头和明细、核对金额、匹配客户和物料，你说「确认」才在系统里保存销售订单
+  en: A customer's PDF order is read, the amounts checked, customer and items matched; the sales order is saved only after you say “confirm”
+meta:
+  skill:
+    zh: PDF转销售订单Demo
+    en: PDF to Sales Order Demo
+  tenant: YonBIP Global
+  time:
+    zh: 读 PDF 出草稿约 1 分钟，保存约 30 秒
+    en: About 1 min for the draft, 30 s to save
+alert:
+  zh: 这个演示会在 Global **真的保存一张销售订单**（只保存，不提交、不审核）。同一台电脑上同一个客户订单号只建一次，再传同一份 PDF 会回复「已经保存过」，这本身也可以讲；要重新演示完整过程就换下面另一份 PDF。
+  en: This demo **really saves a sales order** in Global (save only; never submitted or approved). On one computer each customer PO number is saved once; sending the same PDF again gets “already saved”, which is worth showing too. To run the full flow again, use another of the PDFs below.
+prep:
+  - zh: YonWork 切到 **YonBIP Global**，在技能中心装好「PDF转销售订单Demo」，不用另外登录。
+    en: Switch YonWork to **YonBIP Global** and install “PDF to Sales Order Demo” from the skill center. No extra login.
+  - zh: 先把下面「演示数据」里的 PDF 下载到电脑上；新开一个对话，点 **+** 附上 PDF。
+    en: Download a PDF from “Demo data” below, start a new chat and attach it with **+**.
+  - zh: 第一次用时技能会自动装读 PDF 的组件，多等几十秒。
+    en: The first run installs the PDF reader by itself, so allow some extra seconds.
+context:
+  - zh: 客户用邮件发来 PDF 采购订单，销售助理要据此在系统里开销售订单。
+    en: Customers email PDF purchase orders, and a sales assistant raises the sales order from them.
+  - zh: 要录客户、交期、物料、数量、单价，再选销售组织、交易类型、税码。
+    en: Customer, delivery date, items, quantities and prices are keyed in, then sales org, transaction type and tax code are chosen.
+pain:
+  - zh: 一行行手录，订单多的时候很耗时间。
+    en: Keying line by line takes time when orders pile up.
+  - zh: 行金额、小计、税额、合计都靠人核对，容易漏。
+    en: Line amounts, subtotal, tax and total are checked by hand and slip through.
+  - zh: 同一张客户订单被录两次，到发货或对账才发现。
+    en: The same customer order gets entered twice and is only noticed at shipping or reconciliation.
+ai:
+  - zh: 读 PDF 抬头和明细，逐行核对数量 × 单价、小计、税额、合计，有差异就列出来，不自动改数。
+    en: Reads the header and lines, checks quantity × price, subtotal, tax and total, and lists any difference without changing numbers.
+  - zh: 在 YonBIP 里匹配客户、物料和同税率的税码，销售组织和交易类型沿用这个客户以往的订单；找不到就直说，不换成相近的。
+    en: Matches customer, items and a tax code with the same rate in YonBIP; sales org and transaction type follow the customer's earlier orders. Anything not found is said plainly, never swapped for something similar.
+  - zh: 先出草稿，你回复「确认」才保存；客户订单号写进订单备注，**同一张不建两次**。
+    en: Shows a draft first and saves only when you reply “confirm”; the customer PO number goes into the order memo, so **the same order is never created twice**.
+data:
+  notes:
+    - zh: 演示 PDF 是模拟数据：客户 Jeffery Li Pte Ltd，供应方 Yonyou Singapore PTE LTD，币种 SGD，税率 9%（税码 SR-9%）。客户和物料都是 Global 里已有的档案；这个客户在 Global 已设信用免检，不会被信用控制拦下。
+      en: 'The PDFs are mock data: customer Jeffery Li Pte Ltd, supplier Yonyou Singapore PTE LTD, SGD, 9% tax (code SR-9%). Customer and items exist in Global; the customer is exempt from credit checks there, so credit control won''t stop the order.'
+    - zh: 12-10 实测：用同样内容保存出销售订单 SO261210000508，合计 2,986.60 SGD，与 PDF 一致，状态「开立」。
+      en: 'Tested on 10 Dec: the same content was saved as sales order SO261210000508, total 2,986.60 SGD, matching the PDF, status Open.'
+  table:
+    head:
+      - zh: PDF
+        en: PDF
+      - zh: 明细
+        en: Lines
+      - zh: 合计（含 9% 税）
+        en: Total (incl. 9% tax)
+    rows:
+      - - JL-PO-DEMO-001
+        - zh: Lenovo Server × 2，Power Supply Unit × 4
+          en: Lenovo Server × 2, Power Supply Unit × 4
+        - 2,986.60 SGD
+      - - JL-PO-DEMO-002
+        - zh: Lenovo Server × 1，Power Supply Unit × 2
+          en: Lenovo Server × 1, Power Supply Unit × 2
+        - 1,493.30 SGD
+      - - JL-PO-DEMO-003
+        - zh: Lenovo Server × 3，Power Supply Unit × 6
+          en: Lenovo Server × 3, Power Supply Unit × 6
+        - 4,479.90 SGD
+  files:
+    - path: assets/sales-pdf-to-sales-order/JL-PO-DEMO-001.pdf
+      name:
+        zh: 下载 JL-PO-DEMO-001.pdf
+        en: Download JL-PO-DEMO-001.pdf
+    - path: assets/sales-pdf-to-sales-order/JL-PO-DEMO-002.pdf
+      name:
+        zh: 下载 JL-PO-DEMO-002.pdf
+        en: Download JL-PO-DEMO-002.pdf
+    - path: assets/sales-pdf-to-sales-order/JL-PO-DEMO-003.pdf
+      name:
+        zh: 下载 JL-PO-DEMO-003.pdf
+        en: Download JL-PO-DEMO-003.pdf
+prompts:
+  - tag: '1'
+    text:
+      zh: 这是客户的 PO，帮我开销售订单
+      en: Here's a PO from the customer, raise the sales order
+    expect:
+      zh: 先说「已生成销售订单草稿，还没有保存」，列出抬头、2 行明细和金额核对（全部 ✓），再写系统客户、销售组织、交易类型、税码 SR-9%，最后请你回复「确认」。
+      en: Says a draft was made and not saved yet, shows the header, 2 lines and the checks (all ✓), then the BIP customer, sales org, transaction type and tax code SR-9%, and asks you to reply “confirm”.
+  - tag: '2'
+    text:
+      zh: 确认
+      en: confirm
+    expect:
+      zh: 回复新销售订单号（SO…），写明「未提交、未审核」，合计和 PDF 一致。
+      en: Returns the new sales order number (SO…), says it is not submitted or approved, and the total matches the PDF.
+  - tag: ↳
+    copy: false
+    text:
+      zh: 再附一次同一份 PDF，说同样的话
+      en: Attach the same PDF again and ask the same thing
+    expect:
+      zh: 回复这张客户订单已经保存为哪张销售订单，不再建第二张。
+      en: Says which sales order this customer PO was already saved as, and does not create another.
+shots:
+  - img: assets/sales-pdf-to-sales-order/po-pdf.webp
+    cap:
+      zh: 演示用 PDF 订单（模拟数据）
+      en: The demo PDF order (mock data)
+updated: '2026-12-10'

@@ -14,6 +14,7 @@ import "./demo.css";
 
 const IMG = import.meta.glob("./assets/**/*.webp", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
 const img = (p: string) => IMG["./" + p] || "";
+const FILE = import.meta.glob("./assets/**/*.pdf", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
 type Txt = { en: string; zh: string } | string | undefined | null;
 const zh = () => getLang() === "zh";
 const tx = (v: Txt) => (v == null ? "" : typeof v === "string" ? v : zh() ? v.zh || v.en : v.en || v.zh);
@@ -85,6 +86,7 @@ export default function createDemo(): PackApp {
       .map(([k, v]) => `<div><span>${esc(k as string)}</span><b>${md(v)}</b></div>`).join("");
     const table = (t: any) => t ? `<div class="dm-tw"><table class="dm-table"><thead><tr>${t.head.map((h: Txt) => `<th>${md(h)}</th>`).join("")}</tr></thead>
       <tbody>${t.rows.map((r: Txt[]) => `<tr>${r.map(c => `<td>${md(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
+    const files = (f: any[]) => f?.length ? `<p class="dm-files">${f.map(x => `<a class="btn sm" href="${esc(FILE["./" + x.path] || "")}" download>${md(x.name)}</a>`).join(" ")}</p>` : "";
     const prompts = (p.prompts || []).map((x: any, k: number) => {
       const copy = x.copy !== false;
       return `<li class="dm-prompt${copy ? "" : " nocopy"}"><span class="tag">${esc(x.tag || String(k + 1))}</span>
@@ -103,7 +105,7 @@ export default function createDemo(): PackApp {
         <div class="dm-box"><h3>${L("Context", "业务背景")}</h3>${list(p.context)}</div>
         <div class="dm-box"><h3>${L("Pain", "痛点")}</h3>${list(p.pain)}</div>
         <div class="dm-box ai"><h3>${L("What AI does", "AI 做什么")}</h3>${list(p.ai)}</div></section>
-      ${p.data ? `<section class="dm-sec"><h2 class="dm-h2">${L("Demo data", "演示数据")}</h2>${list(p.data.notes)}${table(p.data.table)}</section>` : ""}
+      ${p.data ? `<section class="dm-sec"><h2 class="dm-h2">${L("Demo data", "演示数据")}</h2>${list(p.data.notes)}${table(p.data.table)}${files(p.data.files)}</section>` : ""}
       <section class="dm-sec"><h2 class="dm-h2">${L("Copy & paste", "复制粘贴")}</h2><ol class="dm-prompts">${prompts}</ol></section>
       ${p.au ? `<section class="dm-sec"><h2 class="dm-h2">${md(p.au.title)}</h2>${table(p.au)}</section>` : ""}
       ${extra}

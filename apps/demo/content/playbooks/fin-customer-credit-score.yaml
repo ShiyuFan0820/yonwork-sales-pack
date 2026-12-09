@@ -1,0 +1,109 @@
+# Demo playbook. Text is { zh, en } side by side; **bold** is kept as written. Images live in apps/demo/assets/.
+id: fin-customer-credit-score
+domain: finance
+title:
+  zh: 客户信用评分
+  en: Customer Credit Score
+summary:
+  zh: 输入客户名，按五个因子给 0–100 信用分；取不到的数据标「无数据」，不编分数
+  en: Name a customer and get a 0–100 credit score from five factors; missing data is shown as “no data”, never guessed
+meta:
+  skill:
+    zh: 客户信用评分Demo；完整画像用 客户信用画像Demo
+    en: Customer Credit Score Demo; for the full profile, Customer Credit Profile Demo
+  tenant: YonBIP Global
+  time:
+    zh: 1–2 分钟
+    en: 1–2 min
+alert:
+  zh: 目前在 Global 只取得到**报价、订单、发票**；客户档案、信用额度、收款单、应收结算 4 个接口没授权，所以**出不了总分**，看板会写明缺哪几项。演示重点讲「不编数」。
+  en: On Global only **quotations, orders and invoices** are available; customer master, credit limit, collections and receivables are not authorised, so **no total score** is given and the dashboard says which data is missing. Stress “no made-up numbers”.
+prep:
+  - zh: YonWork 切到 **YonBIP Global**；在技能中心装好「客户信用评分Demo」，不用另外登录。
+    en: Switch YonWork to **YonBIP Global**; install “Customer Credit Score Demo” from the skill center. No extra login.
+  - zh: 新开一个对话再演示。
+    en: Start a new chat.
+context:
+  - zh: 接新订单、放赊销前，销售和财务要判断这个客户靠不靠谱。
+    en: Before a new order or credit sale, sales and finance need to know whether the customer is reliable.
+  - zh: 判断要看额度用了多少、回款准不准时、有没有逾期、最近买得多不多。
+    en: That means credit usage, payment punctuality, overdue history and recent buying.
+pain:
+  - zh: 这些数分在客户档案、订单、发票、收款、应收几个模块，查一遍要半小时。
+    en: The figures sit in customer master, orders, invoices, collections and receivables; checking takes half an hour.
+  - zh: 每个人打分口径不同，结论说不清依据。
+    en: Everyone scores differently and the basis is unclear.
+ai:
+  - zh: 一句话按**固定公式**打分：额度使用 20%、回款及时 25%、逾期 25%、销售活跃 15%、发票结清 15%。
+    en: "One sentence scores with a **fixed formula**: credit usage 20%, punctuality 25%, overdue 25%, sales activity 15%, invoice settlement 15%."
+  - zh: 每个因子都列出原始数据和来源；缺哪项就标「无数据」，**不估算、不凑分**。
+    en: Each factor shows its raw data and source; missing items are marked “no data”, **never estimated**.
+data:
+  notes:
+    - zh: 没造数据，用 Global 原有客户 **Jeffery Li Pte Ltd**（订单最多的演示客户）。
+      en: No data created; Global's existing customer **Jeffery Li Pte Ltd** (the demo customer with the most orders).
+    - zh: 同一个客户还可以用「客户信用画像Demo」出一页画像（销售趋势、Top 产品、最近订单、Red Flags）；同样因为缺回款、逾期、额度数据，不评级。
+      en: The same customer can get a one-page profile from “Customer Credit Profile Demo” (trend, top products, recent orders, red flags); it also gives no grade without collection, overdue and limit data.
+    - zh: 暂时取不到：客户档案、信用额度 / 收款条件、收款单、应收结算（应用没授权这 4 个接口）。要完整评分，需要管理员在开放平台给应用加授权。
+      en: 'Not available yet: customer master, credit limit / payment terms, collections, receivables (the app is not authorised for these 4 APIs). A full score needs an admin to grant them in the open platform.'
+  table:
+    head:
+      - zh: 近 12 个月（2025-12-09 至 2026-12-09，新元）
+        en: Last 12 months (2025-12-09 to 2026-12-09, SGD)
+      - zh: 值
+        en: Value
+      - zh: 在系统哪里对
+        en: Where to check
+    rows:
+      - - zh: 销售订单
+          en: Sales orders
+        - zh: 8 张 · 52,112.24
+          en: 8 · 52,112.24
+        - zh: 销售订单列表 · 客户 Jeffery Li Pte Ltd
+          en: Sales order list · customer Jeffery Li Pte Ltd
+      - - zh: 销售发票
+          en: Sales invoices
+        - zh: 5 张 · 51,765.00
+          en: 5 · 51,765.00
+        - zh: 销售发票列表 · 同一客户
+          en: Sales invoice list · same customer
+      - - zh: 销售活跃度因子
+          en: Sales activity factor
+        - '52.1'
+        - zh: 订单金额 ÷ 100,000 × 100
+          en: Order amount ÷ 100,000 × 100
+prompts:
+  - text:
+      zh: 给 Jeffery Li Pte Ltd 打个信用分
+      en: Give Jeffery Li Pte Ltd a credit score.
+    expect:
+      zh: 说明出不了总分；列出订单 8 张 52,112.24、发票 5 张、报价 0 张、销售活跃度 52.1；4 个接口无数据；右侧看板。
+      en: Says no total score can be given; lists 8 orders 52,112.24, 5 invoices, 0 quotations, sales activity 52.1; 4 APIs with no data; dashboard on the right.
+  - text:
+      zh: 为什么没有总分？
+      en: Why is there no total score?
+    expect:
+      zh: 额度使用、回款及时、逾期三项缺数据，按规则不出总分和评级。
+      en: Credit usage, punctuality and overdue lack data, so by rule no total or rating is given.
+  - text:
+      zh: 生成 Jeffery Li Pte Ltd 的客户信用画像
+      en: Build a customer credit profile for Jeffery Li Pte Ltd.
+    expect:
+      zh: 用「客户信用画像Demo」，2–4 分钟。写「数据不足，无法评级」，额度建议「需进一步审查」；全部历史 69 张订单 171,211.79；Red Flags：订单付款状态未付 / 部分付 60 张 150,690.79（88.0%，注明不是收款单数据）、近 12 个月一张 50,000.00 大单占 96%、开票缺口、0 元订单。
+      en: "Uses “Customer Credit Profile Demo”, 2–4 minutes. Says “insufficient data, no grade” and “Review”; 69 orders in total, 171,211.79; red flags: 60 orders unpaid / part-paid by order status, 150,690.79 (88.0%, labelled as not from collections), one 50,000.00 order is 96% of the last 12 months, invoicing gap, zero-value orders."
+  - text:
+      zh: 哪些订单还没付款？
+      en: Which orders are still unpaid?
+    expect:
+      zh: 列出付款状态为未付款的订单，最大一张 SO260606000348 · 50,000.00。
+      en: Lists unpaid orders; the largest is SO260606000348 at 50,000.00.
+shots:
+  - img: assets/fin-customer-credit-score/dashboard.webp
+    cap:
+      zh: Jeffery Li Pte Ltd 评分看板（Global 实测，缺数项标「无数据」）
+      en: Jeffery Li Pte Ltd score dashboard (real run on Global; missing items marked “no data”)
+  - img: assets/fin-customer-credit-score/profile.webp
+    cap:
+      zh: Jeffery Li Pte Ltd 信用画像（客户信用画像Demo，Global 实测）
+      en: Jeffery Li Pte Ltd credit profile (Customer Credit Profile Demo, real run on Global)
+updated: '2026-12-09'

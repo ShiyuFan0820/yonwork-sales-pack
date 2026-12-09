@@ -1,0 +1,96 @@
+# Demo playbook. Text is { zh, en } side by side; **bold** is kept as written. Images live in apps/demo/assets/.
+id: ana-product-sales-by-branch
+domain: analytics
+title:
+  zh: 月度产品销售看板
+  en: Monthly Product Sales Dashboard
+summary:
+  zh: 一句话把上个月的销售出库做成产品排行和门店分布看板
+  en: One sentence turns last month's sales issues into a product ranking and branch breakdown
+meta:
+  skill:
+    zh: 产品销售看板Demo
+    en: Product Sales Dashboard Demo
+  tenant: YonBIP Global
+  time:
+    zh: 20–40 秒
+    en: 20–40 s
+alert:
+  zh: 默认只看 **Yonyou Singapore PTE LTD**（SGD）。Global 里印尼组织是印尼盾，不能和新币混着加。
+  en: Defaults to **Yonyou Singapore PTE LTD** (SGD). Indonesian entities in Global use IDR and are not added in.
+prep:
+  - zh: YonWork 切到 **YonBIP Global**；在技能中心装好「产品销售看板Demo」，不用另外登录（技能自带 Global 演示应用）。
+    en: Switch YonWork to **YonBIP Global**; install “Product Sales Dashboard Demo” from the skill center. No extra login (the skill carries the Global demo app).
+  - zh: 新开一个对话再演示；看板在右侧预览打开。
+    en: Start a new chat. The dashboard opens in the right-hand preview.
+context:
+  - zh: 销售经理每月要看：哪些产品卖得好、在哪些门店卖。
+    en: 'Every month sales managers ask: which products sold best, and where?'
+  - zh: 数据在销售出库单里，一张单多行，按月汇总要导出再透视。
+    en: The data sits in sales issue documents, many lines each; a monthly view means export and pivot.
+pain:
+  - zh: 导出出库单、筛交易类型、按产品和门店做透视，每月重复半天。
+    en: 'Export, filter by transaction type, pivot by product and branch: half a day every month.'
+  - zh: 多个组织、多种币种混在一起，加错了没人发现。
+    en: Several entities and currencies mixed together; wrong totals go unnoticed.
+ai:
+  - zh: 一句话取**整月**销售出库，按产品排行，每个产品一页门店分布。
+    en: One sentence pulls a **full month** of sales issues, ranks products and gives each product a branch page.
+  - zh: 只算一个组织、一个币种；交易类型不对的单据整张排除，并写明排除了几张。
+    en: One entity, one currency; documents of other transaction types are excluded and counted.
+data:
+  notes:
+    - zh: 没造数据，用 Global 原有的销售出库单。2026 年 11 月 Yonyou Singapore 有 3 张，产品 4 个（CPU、RAM、PC fan、Harddisk），门店（部门）1 个。
+      en: No data created; existing Global sales issues. In November 2026 Yonyou Singapore has 3 documents, 4 products (CPU, RAM, PC fan, Harddisk) and 1 branch (department).
+    - zh: Global 数据量小，排行和门店分布只有一家门店，演示时重点讲「一句话出看板、口径一致」。
+      en: Global has little data (one branch), so focus on “one sentence, consistent basis”.
+  table:
+    head:
+      - zh: 2026-11（SGD）
+        en: Nov 2026 (SGD)
+      - zh: 值
+        en: Value
+      - zh: 在系统哪里对
+        en: Where to check
+    rows:
+      - - zh: 合计销售额
+          en: Total sales
+        - 15,598
+        - zh: 销售出库列表 · 11 月 · Yonyou Singapore
+          en: Sales issue list · Nov · Yonyou Singapore
+      - - zh: 第一名 CPU
+          en: Top product CPU
+        - zh: 8,886（57.0%）· 26 件
+          en: 8,886 (57.0%) · 26 pcs
+        - zh: 同上，按产品筛
+          en: Same list, filtered by product
+      - - zh: 单据数
+          en: Documents
+        - '3'
+        - zh: 交易类型「销售出库」
+          en: Transaction type “销售出库”
+prompts:
+  - text:
+      zh: 做一个 2026 年 11 月的产品销售看板
+      en: Build the product sales dashboard for November 2026.
+    expect:
+      zh: 几行结论（3 张单据、4 个产品、合计 15,598 新元）+ 右侧打开看板，CPU 第一。
+      en: A few lines (3 documents, 4 products, 15,598 total in Singapore dollars) and the dashboard opens; CPU ranks first.
+  - text:
+      zh: 换成 10 月
+      en: Now October.
+    expect:
+      zh: 10 月看板，合计 13,086 新元。
+      en: An October dashboard, 13,086 in Singapore dollars.
+  - text:
+      zh: 按数量排行
+      en: Rank by quantity instead.
+    expect:
+      zh: 同一个月，改按出库数量排。
+      en: Same month, ranked by quantity issued.
+shots:
+  - img: assets/ana-product-sales-by-branch/dashboard.webp
+    cap:
+      zh: 2026 年 11 月看板（Global 实测）
+      en: November 2026 dashboard (real run on Global)
+updated: '2026-12-09'

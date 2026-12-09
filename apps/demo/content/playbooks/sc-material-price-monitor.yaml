@@ -47,10 +47,10 @@ data:
   notes:
     - zh: 只看 **Yonyou Singapore PTE LTD**，币种新币（SGD）；读近 90 天已审核采购订单（模拟数据）。市场价、走势和新闻每次现查，结果和截图不会完全一样。
       en: 'Only **Yonyou Singapore PTE LTD**, in SGD; reads approved POs of the last 90 days (mock data). Prices, outlook and news are live, so results differ from the screenshot.'
-    - zh: 演示数据：3 个有国际市场价的原料物料 DEMO-PM-SUGAR / FLOUR / PALM（白砂糖、小麦面粉、棕榈油），2 张新币采购订单 YYPO-26110017、YYPO-26120001，备注 DEMO-价格监控。
-      en: 'Demo data: 3 raw materials with market benchmarks, DEMO-PM-SUGAR / FLOUR / PALM (white sugar, wheat flour, palm oil), and 2 SGD POs, YYPO-26110017 and YYPO-26120001, memo DEMO-价格监控.'
-    - zh: 12-09 实测：9 个物料、17 行订单；白砂糖比市场贵 22.7%，按目标价一年可省约 2 万新币；面粉、棕榈油在容差内；电脑配件等没有市场价，如实标出。
-      en: '9 Dec run: 9 items, 17 PO lines; white sugar 22.7% above market, worth roughly 20 thousand SGD a year at target price; flour and palm oil within tolerance; IT parts have no benchmark and are marked so.'
+    - zh: 演示数据：3 个有国际市场价的原料（Refined White Sugar、Wheat Flour - Bread Grade、RBD Palm Olein，编码 RM-SUG-0101 / RM-FLR-0102 / RM-OIL-0103），2 张新币采购订单 YYPO-26110017、YYPO-26120001（备注 DEMO-价格监控，方便清理）。
+      en: 'Demo data: 3 raw materials with market benchmarks (Refined White Sugar, Wheat Flour - Bread Grade, RBD Palm Olein; codes RM-SUG-0101 / RM-FLR-0102 / RM-OIL-0103) and 2 SGD POs, YYPO-26110017 and YYPO-26120001 (memo DEMO-价格监控 for clean-up).'
+    - zh: 12-09 实测：9 个物料、17 行订单；白砂糖比市场贵 22.7%，按目标价一年可省约 1.5 万新币；棕榈油在容差内；面粉、电脑配件等没找到市场价，如实标出。每次现查，能比的物料和金额会有出入。
+      en: '9 Dec run: 9 items, 17 PO lines; white sugar 22.7% above market, worth roughly 15 thousand SGD a year at target price; palm olein within tolerance; flour and IT parts had no benchmark and are marked so. Lookups are live, so covered items and amounts vary.'
 prompts:
   - tag: '1'
     text:

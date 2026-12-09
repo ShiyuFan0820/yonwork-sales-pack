@@ -1,0 +1,101 @@
+# Procurement spend health on YonBIP Global (skill demo-scm-pu-spend-health). Text is { zh, en } side by side.
+id: sc-procurement-analysis
+domain: supply-chain
+title:
+  zh: 采购支出健康度
+  en: Procurement Spend Health
+summary:
+  zh: 一句话给采购支出打分，讲清三条风险和下一步，看板里每个数字都能点到订单
+  en: One question scores procurement spend, names three risks and next steps; every number drills down to orders
+meta:
+  skill: Procurement Spend Health Analysis Demo
+  tenant: YonBIP Global
+  time:
+    zh: 20–30 秒
+    en: 20–30 s
+  au:
+    zh: 约 9
+    en: ~9
+alert:
+  zh: 分数读的是 Global 里的实时订单，演示前先自己问一遍，记下当天的分数再讲。寻源演示新生成的订单也会算进去，分数会跟着变。
+  en: The score reads live orders in Global, so ask once before the meeting and note the day's score. New orders from the sourcing demo are counted too, so the score moves.
+prep:
+  - zh: YonWork 切到 **YonBIP Global**，新开一个对话。技能「Procurement Spend Health Analysis Demo」已在 Global 技能中心上架，不用登录、不用造数据。
+    en: Switch YonWork to **YonBIP Global** and open a new chat. The skill "Procurement Spend Health Analysis Demo" is in the Global Skill Center; no login, no data to create.
+  - zh: 客户是英文环境就用英文问，回复和看板都是英文。
+    en: Ask in English and both the reply and the dashboard come back in English.
+context:
+  - zh: 月底采购经理要回头看：钱是不是压在少数供应商、少数品类上，买的东西有没有走合同。
+    en: At month-end the manager checks whether spend is concentrated on a few suppliers or categories and whether it is under contract.
+  - zh: 数据都在采购订单里，但要自己导出、做透视、算集中度。
+    en: The data is in the POs, but has to be exported, pivoted and calculated by hand.
+pain:
+  - zh: 导出几百行订单手算，半天起步，只能隔一段时间做一次。
+    en: Hundreds of rows by hand take half a day, so it is done rarely.
+  - zh: 每次口径不一样，月和月之间没法比。
+    en: The method changes each time, so months can't be compared.
+  - zh: 算出来的数追不回具体订单，说服力弱。
+    en: Numbers can't be traced back to orders.
+ai:
+  - zh: 一句话，AI 实时读系统里的采购订单，按官方「采购支出健康分析」模型打分（满分 100，低于 60 为高风险）。
+    en: 'One question: the AI reads live POs and scores them with the official spend-health model (out of 100, below 60 is high risk).'
+  - zh: 每条风险写清**现在多少、为什么是风险、下一步做什么**。
+    en: Each risk says **where it stands, why it matters and what to do**.
+  - zh: 生成看板，可切近 6 个月 / 近 12 个月 / 今年，每个数字都能点到具体订单。
+    en: A dashboard with last 6 months / last 12 months / year to date; every number drills down to the orders.
+data:
+  notes:
+    - zh: 不造数据：读组织 Yonyou Singapore PTE LTD 近 12 个月全部采购订单，币种 SGD。
+      en: 'No data created: reads all POs of Yonyou Singapore PTE LTD for the last 12 months, in SGD.'
+  table:
+    head:
+      - zh: 项目
+        en: Item
+      - zh: 11-27 实测结果
+        en: Result on 27 Nov
+    rows:
+      - - zh: 健康分
+          en: Health score
+        - zh: '**33 / 100，高风险**'
+          en: '**33 / 100, high risk**'
+      - - zh: 范围
+          en: Scope
+        - zh: 862,044.61 SGD，66 张订单，18 家供应商
+          en: 862,044.61 SGD, 66 orders, 18 suppliers
+      - - zh: 三条风险
+          en: Three risks
+        - zh: 过度依赖少数供应商（Gramedia 一家 50.3%）；96% 的支出没走合同；钱压在前三个品类（96.8%）
+          en: Too few suppliers (Gramedia alone 50.3%); 96% of spend off-contract; top three categories hold 96.8%
+prompts:
+  - tag: '1'
+    text:
+      zh: How healthy is our procurement spend this year?
+      en: How healthy is our procurement spend this year?
+    expect:
+      zh: 先给分数和高风险结论，再列三条风险（现在多少 / 为什么 / 下一步）；右侧打开「Procurement Spend Health」看板。
+      en: Score and high-risk verdict first, then three risks (now / why / next step); the Procurement Spend Health dashboard opens on the right.
+  - tag: '2'
+    text:
+      zh: Which supplier takes the biggest share?
+      en: Which supplier takes the biggest share?
+    expect:
+      zh: 按供应商排名，Gramedia 第一（约 50%），附 HHI 集中度。
+      en: Supplier ranking, Gramedia first (about 50%), with the HHI concentration figure.
+  - tag: ↳
+    copy: false
+    text:
+      zh: 在看板上点分数下面任一条风险
+      en: On the dashboard, click any risk under the score
+    expect:
+      zh: 列出这条风险背后的订单，证明数字从哪来。
+      en: Lists the orders behind that risk, showing where the number comes from.
+shots:
+  - img: assets/sc-procurement-analysis/result-1.webp
+    cap:
+      zh: 回复先给分数和三条风险，右侧是看板
+      en: The reply leads with the score and three risks; the dashboard is on the right
+  - img: assets/sc-procurement-analysis/dashboard.webp
+    cap:
+      zh: 看板全貌：分数、三条风险、基本数字、供应商和品类、趋势与合同覆盖；每块都能点到订单
+      en: 'The full dashboard: score, three risks, key figures, suppliers and categories, trend and contract coverage; every block drills down to orders'
+updated: '2026-12-09'

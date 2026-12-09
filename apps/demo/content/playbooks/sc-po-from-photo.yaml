@@ -1,0 +1,109 @@
+# PO from Photo on YonBIP Global (Singapore training camp, verified 2026-10). Text is { zh, en } side by side.
+id: sc-po-from-photo
+domain: supply-chain
+title:
+  zh: 拍照生成采购订单
+  en: PO from Photo
+summary:
+  zh: 拍一张供应商报价单，AI 匹配供应商和物料、核对金额，确认后才生成采购订单
+  en: Photograph a supplier quotation; AI matches supplier and items, checks the total and creates the PO only after you confirm
+meta:
+  skill: PO From Photo
+  tenant: YonBIP Global
+  au:
+    zh: 约 25
+    en: ~25
+alert:
+  zh: 第 2 句「Yes, proceed」会在 Global 里**真的生成一张采购订单**（状态 Open，未审批）。只想讲效果就停在预览那一步。
+  en: Prompt 2, "Yes, proceed", **really creates a PO** in Global (status Open, not approved). To show the idea only, stop at the preview.
+prep:
+  - zh: 技能「PO From Photo」：在 Capability Center › Skills 里搜索并安装（装过就跳过）。
+    en: 'Skill "PO From Photo": search for it in Capability Center › Skills and install (skip if installed).'
+  - zh: 把下面「演示数据」里的报价单打印出来，用手机拍一张（平放、光线好、整页入镜），传到电脑上。
+    en: Print the quotation under "Demo data", photograph it with a phone (flat, good light, whole page) and copy it to the laptop.
+  - zh: 点 **New Task**，在 **Skills** 里选 PO From Photo，点 **+** 附上照片。
+    en: Click **New Task**, pick PO From Photo under **Skills**, then click **+** and attach the photo.
+context:
+  - zh: 采购收到的供应商报价单、订单表、手写订单，多是纸质或照片。
+    en: Buyers receive supplier quotations, order forms and handwritten orders on paper or as photos.
+  - zh: 要一行行录进采购订单，再逐个查供应商和物料编码。
+    en: Each line is keyed into a PO, and every supplier and material code is looked up.
+pain:
+  - zh: 纸质单据靠手录，一张单要好几分钟。
+    en: Paper is keyed by hand, several minutes per document.
+  - zh: 报价单上没写编码的物料，要自己在系统里按名字找。
+    en: Items without a code on the quotation have to be searched for by name.
+  - zh: 数量、单价录错，到对账时才发现。
+    en: Wrong quantities or prices only surface at reconciliation.
+ai:
+  - zh: 读手机照片，自动扶正，逐行读出物料、数量、单价。
+    en: Reads the phone photo, straightens it and reads each line.
+  - zh: 供应商和物料逐一匹配到 YonBIP，**没有编码的也能按名称匹配**；单位换算、合计和报价单核对。
+    en: Matches supplier and items to YonBIP, **even an item with no code**; checks units and the total against the quotation.
+  - zh: 先出预览，人说确认才写入系统；订单走正常审批。
+    en: Shows a preview first and writes to the system only on your confirmation; the PO then follows normal approval.
+data:
+  notes:
+    - zh: 模拟报价单 QT-2026-205：供应商 Supplier Port → 买方 YONYOU OCR TEST1 PTE LTD，SGD，含税。供应商和物料都是 Global 里的测试档案。
+      en: 'Mock quotation QT-2026-205: Supplier Port → YONYOU OCR TEST1 PTE LTD, SGD, tax included. Supplier and items are test records in Global.'
+    - zh: 第 3 行「LED Desk Lamp」故意没写编码，演示 AI 按名称匹配到 FG-LIG-012。
+      en: Line 3 "LED Desk Lamp" has no code on purpose, so the AI visibly matches it to FG-LIG-012 by name.
+  table:
+    head:
+      - zh: 行
+        en: Line
+      - zh: 物料
+        en: Item
+      - zh: 数量
+        en: Qty
+    rows:
+      - - '1'
+        - FG-CAM-005 4K HD Webcam
+        - 10 PCS
+      - - '2'
+        - FG-SPK-010 AI Voice Smart Speaker
+        - 6 PCS
+      - - '3'
+        - zh: LED Desk Lamp（无编码）
+          en: LED Desk Lamp (no code)
+        - 20 PCS
+      - - '4'
+        - IGO02009 LAN Cables / Patch Cords
+        - 50 EA
+prompts:
+  - tag: '1'
+    text:
+      zh: Help me generate this Purchase Order into BIP system. Reply in English
+      en: Help me generate this Purchase Order into BIP system. Reply in English
+    expect:
+      zh: 「Purchase Order Preview」：组织、供应商、报价单号、4 行明细，合计 2,412.80 与报价单一致；照片在右侧。最后问是否创建。
+      en: '"Purchase Order Preview": org, supplier, quotation number, 4 lines; total 2,412.80 matches the quotation; the photo is on the right. It then asks whether to create the PO.'
+  - tag: '2'
+    text:
+      zh: Yes, proceed
+      en: Yes, proceed
+    expect:
+      zh: 返回新采购订单号（OCPO-…），状态 Open（未审批），备注里带报价单号。
+      en: Returns the new PO number (OCPO-…), status Open (not approved), quotation number in Remarks.
+  - tag: ↳
+    copy: false
+    text:
+      zh: 想换个演法：重新上传照片，确认前先说「Change the quantity of line 1 to 12.」
+      en: 'Another take: upload the photo again and before confirming say "Change the quantity of line 1 to 12."'
+    expect:
+      zh: 预览里第 1 行数量改成 12，合计重算。
+      en: Line 1 quantity becomes 12 in the preview and the total is recalculated.
+shots:
+  - img: assets/sc-po-from-photo/quotation.webp
+    cap:
+      zh: 演示用报价单（模拟数据），打印后拍照
+      en: The demo quotation (mock data); print it and take a photo
+  - img: assets/sc-po-from-photo/result-1.webp
+    cap:
+      zh: 预览：供应商和物料已匹配，合计和报价单一致
+      en: 'Preview: supplier and items matched, total matches the quotation'
+  - img: assets/sc-po-from-photo/result-2.webp
+    cap:
+      zh: 回复「Yes, proceed」后生成订单，状态 Open
+      en: After "Yes, proceed" the PO is created, status Open
+updated: '2026-12-09'

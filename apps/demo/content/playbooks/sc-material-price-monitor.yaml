@@ -1,0 +1,94 @@
+# Material Price Monitor on YonBIP Global (Singapore training camp skill). Text is { zh, en } side by side.
+id: sc-material-price-monitor
+domain: supply-chain
+title:
+  zh: 物料采购价格监控
+  en: Material Price Monitor
+summary:
+  zh: 采购价对比国际市场价，给出目标价、可省多少、价格风险和相关新闻
+  en: Prices paid vs the international market, with target prices, savings, price risk and news
+meta:
+  skill: Material Price Monitor
+  tenant: YonBIP Global
+  time:
+    zh: 约 5 分钟
+    en: About 5 min
+  au:
+    zh: 约 30
+    en: ~30
+alert:
+  zh: 要查市场价和新闻，跑得久。**演示前先跑好**，现场打开那条历史对话讲看板；现场只追问一两句。
+  en: It looks up market prices and news, so it runs long. **Run it before the meeting**, open that chat on site to walk through the dashboard, and only ask one or two follow-ups live.
+prep:
+  - zh: YonWork 切到 **YonBIP Global**；技能「Material Price Monitor」：在 Capability Center › Skills 里搜索并安装（装过就跳过）。
+    en: 'Switch YonWork to **YonBIP Global**; skill "Material Price Monitor": search for it in Capability Center › Skills and install (skip if installed).'
+  - zh: 点 **New Task**，在 **Skills** 里选 Material Price Monitor，发第 1 句，等它跑完。
+    en: Click **New Task**, pick Material Price Monitor under **Skills**, send prompt 1 and let it finish.
+context:
+  - zh: 采购和老板都想知道：物料是不是买贵了，该和谁重新谈价。
+    en: Buyers and owners want to know whether materials are overpriced and whom to renegotiate with.
+  - zh: 要把采购订单单价一条条和国际行情比，再看走势和新闻。
+    en: That means comparing each PO price with market quotes, then checking trends and news.
+pain:
+  - zh: 导订单、查行情、做表，一次要好几天，只能偶尔做。
+    en: Exporting orders, looking up prices and building the sheet takes days, so it is rare.
+  - zh: 很多物料没有现成的市场价，比不了就干脆不比。
+    en: Many items have no market benchmark, so they are skipped.
+  - zh: 算出差价也不知道先谈哪个，钱最多的那条可能排在后面。
+    en: Even with the gaps, it is unclear which to tackle first.
+ai:
+  - zh: 一句话：读 YonBIP 物料和采购订单，联网查国际市场价、走势和新闻。
+    en: 'One prompt: reads YonBIP materials and POs, then looks up international prices, outlook and news.'
+  - zh: 每个物料对比市场价、定目标价，算出**按目标价一年能省多少**；没有市场价的如实标出，不硬凑。
+    en: Compares each item with the market, sets a target price and works out **the yearly saving at target**; items with no benchmark are marked as such.
+  - zh: 生成可点击看板：行动按金额排序，点物料看明细。
+    en: Builds a clickable dashboard with actions ranked by money at stake; click any item for detail.
+data:
+  notes:
+    - zh: 只看 **Yonyou Singapore PTE LTD**，币种新币（SGD）；读近 90 天已审核采购订单（模拟数据）。市场价、走势和新闻每次现查，结果和截图不会完全一样。
+      en: 'Only **Yonyou Singapore PTE LTD**, in SGD; reads approved POs of the last 90 days (mock data). Prices, outlook and news are live, so results differ from the screenshot.'
+    - zh: 演示数据：3 个有国际市场价的原料物料 DEMO-PM-SUGAR / FLOUR / PALM（白砂糖、小麦面粉、棕榈油），2 张新币采购订单 YYPO-26110017、YYPO-26120001，备注 DEMO-价格监控。
+      en: 'Demo data: 3 raw materials with market benchmarks, DEMO-PM-SUGAR / FLOUR / PALM (white sugar, wheat flour, palm oil), and 2 SGD POs, YYPO-26110017 and YYPO-26120001, memo DEMO-价格监控.'
+    - zh: 12-09 实测：9 个物料、17 行订单；白砂糖比市场贵 22.7%，按目标价一年可省约 2 万新币；面粉、棕榈油在容差内；电脑配件等没有市场价，如实标出。
+      en: '9 Dec run: 9 items, 17 PO lines; white sugar 22.7% above market, worth roughly 20 thousand SGD a year at target price; flour and palm oil within tolerance; IT parts have no benchmark and are marked so.'
+prompts:
+  - tag: '1'
+    text:
+      zh: Help me check all materials of Yonyou Singapore PTE LTD and run a material price monitor in SGD. Reply in English
+      en: Help me check all materials of Yonyou Singapore PTE LTD and run a material price monitor in SGD. Reply in English
+    expect:
+      zh: 回复先给范围和结论（白砂糖高于市场、一年能省多少新币）；右侧打开「Material Price Monitor」看板。
+      en: Scope and headline first (white sugar above market, the yearly saving in SGD); the Material Price Monitor dashboard opens on the right.
+  - tag: '2'
+    text:
+      zh: Which supplier should I renegotiate with first?
+      en: Which supplier should I renegotiate with first?
+    expect:
+      zh: 按可省金额排出先谈的供应商和物料，说明理由。
+      en: Suppliers and items ranked by the saving at stake, with reasons.
+  - tag: ↳
+    copy: false
+    text:
+      zh: 在看板「All materials」里点任一物料
+      en: On the dashboard, open "All materials" and click any item
+    expect:
+      zh: 右侧弹出明细：付的价、市场价、目标价、按目标价一年省多少。
+      en: 'A detail panel: price paid, market price, target price and the yearly saving at target.'
+shots:
+  - img: assets/sc-material-price-monitor/result-1.webp
+    cap:
+      zh: 左边是结论，右边是看板的执行摘要
+      en: Headline on the left, the dashboard's executive summary on the right
+  - img: assets/sc-material-price-monitor/dashboard-1.webp
+    cap:
+      zh: 看板第 1 段：执行摘要、关键数字、建议行动、市场位置
+      en: 'Dashboard part 1: executive summary, key figures, recommended actions, market position'
+  - img: assets/sc-material-price-monitor/dashboard-2.webp
+    cap:
+      zh: 看板第 2 段：成本敞口和供应商集中度
+      en: 'Dashboard part 2: cost exposure and supplier concentration'
+  - img: assets/sc-material-price-monitor/dashboard-3.webp
+    cap:
+      zh: 看板第 3 段：全部物料明细、市场走势和新闻
+      en: 'Dashboard part 3: all materials, outlook and news'
+updated: '2026-12-09'

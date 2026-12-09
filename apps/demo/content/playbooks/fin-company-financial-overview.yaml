@@ -143,4 +143,8 @@ shots:
     cap:
       zh: 10 月看板（样例输出）
       en: October dashboard (sample output)
-updated: '2026-11-19'
+  - img: assets/fin-company-financial-overview/dashboard.webp
+    cap:
+      zh: 看板全貌：资金、收入利润、收支、应收应付、资产负债结构、固定资产、存货和预警
+      en: 'The full dashboard: cash, revenue and profit, cash flow, receivables and payables, balance sheet, fixed assets, inventory and alerts'
+updated: '2026-12-09'

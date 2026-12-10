@@ -39,6 +39,7 @@ workflows:
   - { id: sc-batch-doc-capture, price: null }
   - { id: sc-daily-fulfilment-queue, price: 3800 }
   - { id: sc-po-from-photo, price: null }
+  - { id: sc-sourcing-to-po, price: null }
 
 # The five workflows the estimator prices that are not in the public library (Q5: Quotation only, not in Cases).
 estimator_only:

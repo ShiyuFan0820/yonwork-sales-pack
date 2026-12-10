@@ -1,0 +1,139 @@
+# Sourcing to PO on YonBIP Global (skill demo-scm-pu-sourcing-to-po). Text is { zh, en } side by side.
+id: sc-sourcing-to-po
+domain: supply-chain
+title:
+  zh: 采购寻源到下单
+  en: Sourcing to Purchase Order
+summary:
+  zh: 几句话走完寻源：查需求、建议供应商、发询价、读回信比价、推荐定标、生成采购订单
+  en: 'A few sentences run the whole sourcing chain: request, suppliers, RFQ, quotes from email, recommendation, award and purchase order'
+meta:
+  skill:
+    zh: 采购寻源到下单Demo
+    en: Sourcing to Purchase Order Demo
+  tenant: YonBIP Global
+  time:
+    zh: 每句 10–30 秒，整段约 5 分钟
+    en: 10–30 s per sentence, about 5 min in all
+alert:
+  zh: 第 3 步发询价会从**你配置的邮箱**给供应商发邮件，第 4 步要读供应商的**回信**。演示用的供应商邮箱目前是回旋炮自己的，别人现场跑到这两步需要他配合回信。没把握就**放案例页的演示视频**（点上面「查看此场景」），或只现场跑第 1、2 步。
+  en: Step 3 emails the suppliers **from your configured mailbox**, and step 4 reads their **replies**. The demo supplier mailboxes currently belong to Fanfan, so a live run of these two steps needs him to reply. If unsure, **play the demo video** on the case page (“See this case” above), or run only steps 1–2 live.
+prep:
+  - zh: YonWork 切到 **YonBIP Global**，在技能中心装好「采购寻源到下单Demo」；新开一个对话。
+    en: Switch YonWork to **YonBIP Global**, install “Sourcing to Purchase Order Demo” from the skill center and open a new chat.
+  - zh: Global 里不一定有待处理的采购需求。演示前先说一句 **Prepare demo requirement**，技能会建好一张需求。
+    en: Global may have no open purchase request. Before the demo say **Prepare demo requirement** and the skill creates one.
+  - zh: 要跑发询价这一步，先说 **Open the mailbox settings**，在打开的文件里填好公司邮箱密码并保存。
+    en: To run the RFQ step, first say **Open the mailbox settings**, fill in the company mailbox password in the file that opens, and save.
+context:
+  - zh: 采购需求审批后，采购员要建询价单、逐家发邮件询价、收报价、比价、定标，再下推采购订单。
+    en: After a purchase request is approved, the buyer builds the RFQ, emails each supplier, collects quotes, compares, awards and raises the PO.
+  - zh: 每一步系统里都有单据，但要一个个菜单去点，中间还要来回收发邮件。
+    en: Every step has a document in the system, but it means clicking through menus and going back and forth over email.
+pain:
+  - zh: 询价单从需求重新录入，再逐家发邮件。
+    en: The RFQ is re-keyed from the request and each supplier is emailed one by one.
+  - zh: 回信里的单价和交期要手工抄进系统、自己排比价表，容易抄错。
+    en: Prices and lead times from replies are copied into the system by hand and compared in a sheet; typos slip in.
+  - zh: 比价只看价格，交期赶不赶得上、比上次贵了多少要另外去查。
+    en: Comparison looks at price only; whether delivery meets the need-by date and how it compares with the last price are checked separately.
+ai:
+  - zh: 从系统里找出待寻源的需求，按供应商档案和历史订单建议供过这款货的供应商。
+    en: Finds the open request and suggests suppliers who have sold this item, from the supplier list and past orders.
+  - zh: 建询价单、发布，并从采购员邮箱给每家发询价邮件；读回信里的报价录进系统。
+    en: Creates and publishes the RFQ, emails each supplier from the buyer's mailbox, and records the quotes from their replies.
+  - zh: 按**价格、交期能否赶上需求日、和上次成交价对比**推荐，每条理由有出处；人说了才定标、下单，订单只保存不提交。
+    en: Recommends on **price, delivery against the need-by date and the last price paid**, each reason with its source; awards and raises the PO only when told, and the PO is saved, not submitted.
+data:
+  notes:
+    - zh: 11-27 实跑（视频就是这一段）：需求 PurTask-2611-000081，Lenovo Server × 2，12 月 15 日要；三家供应商 STARHUB、LUMENS、SystemCare 都是 Global 演示档案。
+      en: 'The 27 Nov run (the video): request PurTask-2611-000081, Lenovo Server × 2, needed by 15 Dec; the three suppliers STARHUB, LUMENS and SystemCare are demo records in Global.'
+  table:
+    head:
+      - zh: 供应商
+        en: Supplier
+      - zh: 两台合计（含税）
+        en: Total for 2 (tax incl.)
+      - zh: 交期
+        en: Delivery
+      - zh: 结果
+        en: Result
+    rows:
+      - - SystemCare
+        - 3,900 SGD
+        - zh: 12-27 到，赶不上 12-15
+          en: 27 Dec, misses 15 Dec
+        - zh: 最便宜但排除
+          en: Cheapest, excluded
+      - - STARHUB
+        - 6,200 SGD
+        - zh: 12-07 到
+          en: 7 Dec
+        - zh: 比上次贵 3.3%
+          en: 3.3% above last price
+      - - LUMENS
+        - 4,000 SGD
+        - zh: 12-04 到
+          en: 4 Dec
+        - zh: '**推荐**，和上次成交价一样'
+          en: '**Recommended**, same as last price'
+prompts:
+  - tag: '1'
+    text:
+      zh: Show me the pending purchase requests.
+      en: Show me the pending purchase requests.
+    expect:
+      zh: 列出审批通过、等待寻源的需求：需求号、物料、数量、需求日期。
+      en: 'Lists approved requests waiting for sourcing: number, item, quantity, need-by date.'
+  - tag: '2'
+    text:
+      zh: Which suppliers can supply this?
+      en: Which suppliers can supply this?
+    expect:
+      zh: 建议 3 家供过这款货的供应商，带下单次数和最近一次日期。
+      en: Three suppliers who have sold this item, with order counts and last order dates.
+  - tag: '3'
+    text:
+      zh: Invite all three and send out the RFQ.
+      en: Invite all three and send out the RFQ.
+    expect:
+      zh: 询价单（XJD…）建好并发布，同时给每家发了询价邮件（收件地址打码显示）。
+      en: The RFQ (XJD…) is created and published, and each supplier gets an RFQ email (addresses shown masked).
+  - tag: '4'
+    text:
+      zh: Collect the quotes from the supplier emails.
+      en: Collect the quotes from the supplier emails.
+    expect:
+      zh: 读回信、录进询价单，出汇总表：单价、交期、能否赶上需求日、付款、质保、和上次成交价比。
+      en: 'Reads the replies, records them on the RFQ and shows a summary: price, delivery, on time or not, payment, warranty, against last price.'
+  - tag: '5'
+    text:
+      zh: Which one do you recommend?
+      en: Which one do you recommend?
+    expect:
+      zh: 推荐 LUMENS，并说明为什么排除最便宜的 SystemCare、为什么不选 STARHUB。
+      en: Recommends LUMENS and says why the cheapest (SystemCare) is excluded and why not STARHUB.
+  - tag: '6'
+    text:
+      zh: OK, award it to LUMENS.
+      en: OK, award it to LUMENS.
+    expect:
+      zh: 定标给 LUMENS，定标单已审批。
+      en: Awarded to LUMENS; the award is approved.
+  - tag: '7'
+    text:
+      zh: Create the purchase order.
+      en: Create the purchase order.
+    expect:
+      zh: 生成采购订单（YYPO-…），关联询价单和需求；只保存，不提交。
+      en: A purchase order (YYPO-…) is created, linked to the RFQ and the request; saved, not submitted.
+shots:
+  - img: assets/sc-sourcing-to-po/recommend.webp
+    cap:
+      zh: 推荐不只看价格：最便宜的交期赶不上被排除，另一家比上次贵 3.3%
+      en: 'The recommendation is not just price: the cheapest misses the need-by date, another is 3.3% above last time'
+  - img: assets/sc-sourcing-to-po/po.webp
+    cap:
+      zh: 最后一句生成采购订单，带来源询价单和需求号，只保存不提交
+      en: The last sentence creates the PO, linked to its RFQ and request, saved and not submitted
+updated: '2026-12-10'

@@ -43,6 +43,11 @@ ai:
   - zh: 先出预览，人说确认才写入系统；订单走正常审批。
     en: Shows a preview first and writes to the system only on your confirmation; the PO then follows normal approval.
 data:
+  files:
+    - path: assets/sc-po-from-photo/demo-quotation.pdf
+      name:
+        zh: 下载演示报价单 QT-2026-205.pdf
+        en: Download demo quotation QT-2026-205.pdf
   notes:
     - zh: 模拟报价单 QT-2026-205：供应商 Supplier Port → 买方 YONYOU OCR TEST1 PTE LTD，SGD，含税。供应商和物料都是 Global 里的测试档案。
       en: 'Mock quotation QT-2026-205: Supplier Port → YONYOU OCR TEST1 PTE LTD, SGD, tax included. Supplier and items are test records in Global.'

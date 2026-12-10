@@ -14,7 +14,9 @@ meta:
   time:
     zh: 20–60 秒
     en: 20–60 s
-  au: ~12
+  au:
+    zh: 约 12
+    en: ~12
 alert:
   zh: 出看板要 20–60 秒，发完提示词先讲背景和痛点，讲完正好出结果。
   en: The dashboard takes 20–60 seconds. Talk through context and pain while it runs.

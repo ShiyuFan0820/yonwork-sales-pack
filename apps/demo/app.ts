@@ -44,7 +44,7 @@ export default function createDemo(): PackApp {
       const c = caseOf(p.id), m = p.meta || {};
       return `<a class="dm-card" href="#/demo/${esc(p.id)}"><div class="vis">${c ? visualSvg(c.visual) : ""}</div><div class="b">
         <span class="area">${esc(domainName(p.domain))}</span><h3>${esc(tx(p.title))}</h3><p>${md(p.summary)}</p>
-        <div class="meta"><span>${esc(L("Tenant", "租户"))} <b>${esc(tx(m.tenant))}</b></span><span>AU <b>${esc(tx(m.au))}</b></span></div></div></a>`;
+        <div class="meta"><span>${esc(L("Tenant", "租户"))} <b>${esc(tx(m.tenant))}</b></span>${tx(m.au) ? `<span>AU <b>${esc(tx(m.au))}</b></span>` : ""}</div></div></a>`;
     }).join("");
     return `<div class="wrap page dm">
       <header class="dm-head"><div class="eyebrow">${L("Demo", "演示")}</div><h1 class="h-title">${L("Sign in, learn YonWork, run a playbook live", "登录、认识 YonWork、照手册现场演示")}</h1>
@@ -87,9 +87,10 @@ export default function createDemo(): PackApp {
     const table = (t: any) => t ? `<div class="dm-tw"><table class="dm-table"><thead><tr>${t.head.map((h: Txt) => `<th>${md(h)}</th>`).join("")}</tr></thead>
       <tbody>${t.rows.map((r: Txt[]) => `<tr>${r.map(c => `<td>${md(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
     const files = (f: any[]) => f?.length ? `<p class="dm-files">${f.map(x => `<a class="btn sm" href="${esc(FILE["./" + x.path] || "")}" download>${md(x.name)}</a>`).join(" ")}</p>` : "";
-    const prompts = (p.prompts || []).map((x: any, k: number) => {
+    let step = 0; // untagged prompts are numbered 1, 2, 3…; a tagged one (e.g. ↳) doesn't use up a number
+    const prompts = (p.prompts || []).map((x: any) => {
       const copy = x.copy !== false;
-      return `<li class="dm-prompt${copy ? "" : " nocopy"}"><span class="tag">${esc(x.tag || String(k + 1))}</span>
+      return `<li class="dm-prompt${copy ? "" : " nocopy"}"><span class="tag">${esc(x.tag || String(++step))}</span>
         <div class="txt"><p class="say">${md(x.text)}</p>${x.expect ? `<p class="exp"><b>${L("Expected", "预期结果")}</b> ${md(x.expect)}</p>` : ""}</div>
         ${copy ? `<button class="btn sm dm-copy" data-copy="${esc(tx(x.text))}">${L("Copy", "复制")}</button>` : ""}</li>`;
     }).join("");

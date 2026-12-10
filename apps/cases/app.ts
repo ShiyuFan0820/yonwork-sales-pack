@@ -88,7 +88,7 @@ export default function createCases(): PackApp {
       </div>
       <div class="box c-box c-flow">
         <div class="h"><span>${u.flow}</span><span class="lg"><span><i class="k-ai"></i>${u.ai}</span><span><i class="k-ex"></i>${u.manual}</span></span></div>
-        <div class="flow-scroll"><div class="flow" style="grid-template-columns:var(--lane-w) repeat(${n},minmax(100px,1fr));min-width:calc(var(--lane-w) + ${n} * (100px + var(--gap)))" data-minw="calc(var(--lane-w) + ${n} * (100px + var(--gap)))">
+        <div class="flow-scroll"><div class="flow" style="grid-template-columns:var(--lane-w) repeat(${n},minmax(var(--col),1fr));min-width:calc(var(--lane-w) + ${n} * (var(--col) + var(--gap)))" data-minw="calc(var(--lane-w) + ${n} * (var(--col) + var(--gap)))">
           ${["user", "ai", "erp"].map((l, r) => `<div class="lane-bg ${l}" style="grid-row:${r + 1}"></div><div class="lane-lbl ${l}" style="grid-row:${r + 1}">${esc(r < 2 ? u.lanes[r] : c.system || "ERP")}</div>`).join("")}
           ${t.flow.map((f, k) => `<div class="node ${f.lane} ${f.type || ""}" data-lane="${f.lane}" style="grid-row:${LN[f.lane]};grid-column:${k + 2};animation-delay:${animate ? k * 60 : 0}ms">
             <div class="nd"><span class="top"><span class="i">${k + 1}</span>${f.edge ? `<span class="edge" title="${esc(f.edge)}">${esc(f.edge)}</span>` : ""}</span>${f.type && u.types[f.type] ? `<span class="chip">${u.types[f.type]}</span>` : ""}<b>${esc(f.step)}</b>${f.note ? `<small>${esc(f.note)}</small>` : ""}</div></div>`).join("")}

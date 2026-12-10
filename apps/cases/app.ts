@@ -88,7 +88,7 @@ export default function createCases(): PackApp {
       </div>
       <div class="box c-box c-flow">
         <div class="h"><span>${u.flow}</span><span class="lg"><span><i class="k-ai"></i>${u.ai}</span><span><i class="k-ex"></i>${u.manual}</span></span></div>
-        <div class="flow-scroll"><div class="flow" style="grid-template-columns:72px repeat(${n},minmax(100px,1fr));min-width:${72 + n * 126}px" data-minw="${72 + n * 126}">
+        <div class="flow-scroll"><div class="flow" style="grid-template-columns:var(--lane-w) repeat(${n},minmax(100px,1fr));min-width:calc(var(--lane-w) + ${n} * (100px + var(--gap)))" data-minw="calc(var(--lane-w) + ${n} * (100px + var(--gap)))">
           ${["user", "ai", "erp"].map((l, r) => `<div class="lane-bg ${l}" style="grid-row:${r + 1}"></div><div class="lane-lbl ${l}" style="grid-row:${r + 1}">${esc(r < 2 ? u.lanes[r] : c.system || "ERP")}</div>`).join("")}
           ${t.flow.map((f, k) => `<div class="node ${f.lane} ${f.type || ""}" data-lane="${f.lane}" style="grid-row:${LN[f.lane]};grid-column:${k + 2};animation-delay:${animate ? k * 60 : 0}ms">
             <div class="nd"><span class="top"><span class="i">${k + 1}</span>${f.edge ? `<span class="edge" title="${esc(f.edge)}">${esc(f.edge)}</span>` : ""}</span>${f.type && u.types[f.type] ? `<span class="chip">${u.types[f.type]}</span>` : ""}<b>${esc(f.step)}</b>${f.note ? `<small>${esc(f.note)}</small>` : ""}</div></div>`).join("")}
@@ -105,11 +105,16 @@ export default function createCases(): PackApp {
     root.querySelectorAll<HTMLElement>(".flow").forEach(fl => {
       const svg = fl.querySelector("svg.links"); if (!svg) return;
       // Widen the diagram only when a step's number + incoming-arrow label really doesn't fit its box (measured, not guessed).
-      fl.style.minWidth = fl.dataset.minw + "px";
+      fl.style.minWidth = fl.dataset.minw!;
       const n = fl.querySelectorAll(".nd").length;
       const short = Math.max(0, ...[...fl.querySelectorAll<HTMLElement>(".nd")].map(d => {
         const top = d.querySelector<HTMLElement>(".top"); return top ? top.offsetLeft + top.scrollWidth + 2 - d.clientWidth : 0; }));
       if (short > 0) fl.style.minWidth = Math.ceil(fl.offsetWidth + short * n) + "px";
+      // When the diagram is wider than its card, show the scrollbar and fade the right edge so hidden steps are obvious.
+      const sc = fl.parentElement!;
+      const edge = () => sc.classList.toggle("more", sc.scrollLeft + sc.clientWidth < sc.scrollWidth - 2);
+      sc.onscroll = edge; requestAnimationFrame(edge); setTimeout(edge, 900);
+      if (!sc.dataset.ro) { sc.dataset.ro = "1"; const ro = new ResizeObserver(() => sc.onscroll?.(new Event("scroll"))); ro.observe(sc); ro.observe(fl); }
       const nodes = [...fl.querySelectorAll<HTMLElement>(".node")].map(n => {
         const d = n.querySelector<HTMLElement>(".nd")!;
         return { x: n.offsetLeft, y: n.offsetTop + d.offsetTop, w: n.offsetWidth, h: d.offsetHeight, lane: n.dataset.lane,
